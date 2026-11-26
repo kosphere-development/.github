@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>An AI company building tools that work <i>with</i> developers, not instead of them.</b><br>
-  <a href="https://kosphere-development.github.io/.github/">Website</a>
+  <a href="https://kosphere.com">kosphere.com</a>
 </p>
 
 ---

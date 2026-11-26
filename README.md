@@ -8,14 +8,18 @@ Public profile and website of the **koSphere** organization.
 | [`index.html`](index.html) | The official koSphere website, served by GitHub Pages |
 | [`assets/`](assets/) | Logo, favicon and social preview image |
 
-## Deploying the website
+## Website
 
-The site is a single static `index.html` with no build step.
+The site is a single static `index.html` with no build step, published by GitHub Pages from `main`, folder `/ (root)`, at **https://kosphere.com**.
 
-1. Go to **Settings → Pages** in this repository.
-2. Under **Build and deployment**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
-3. Save. The site will appear at `https://kosphere-development.github.io/.github/` within a minute or two.
+The [`CNAME`](CNAME) file holds the custom domain. DNS for `kosphere.com` (GoDaddy) must have:
 
-To serve it at the root address `https://kosphere-development.github.io/` instead, move `index.html` and `assets/` to a repository named `kosphere-development.github.io`. To use your own domain, add it under **Settings → Pages → Custom domain**.
+| Type | Name | Value |
+|---|---|---|
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `kosphere-development.github.io.` |
 
 Brand source material (logo prompt, colours, name story) lives in the internal docs repository `kosphere-development-docs`.
