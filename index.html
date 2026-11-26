@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>koSphere</title>
+<meta name="description" content="koSphere is an AI company building apps, AI skills and developer tools that work with developers, not instead of them.">
+<meta name="theme-color" content="#0b0b2a">
+<meta property="og:title" content="koSphere">
+<meta property="og:description" content="Collaborative intelligence: apps, AI skills and developer tools that work with you.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-image.jpg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f7fc;
+    --bg-elev: #ffffff;
+    --ink: #14134a;
+    --ink-soft: #4a4a72;
+    --ink-mute: #7a7a9a;
+    --line: rgba(20, 19, 74, 0.10);
+    --cyan: #19c3e6;
+    --blue: #2f5bff;
+    --violet: #7b3cf0;
+    --magenta: #d63ad6;
+    --grad: linear-gradient(100deg, var(--cyan) 0%, var(--blue) 35%, var(--violet) 68%, var(--magenta) 100%);
+    --card-shadow: 0 1px 2px rgba(20,19,74,.05), 0 8px 24px rgba(20,19,74,.06);
+    --hero-bg: radial-gradient(1200px 600px at 75% 10%, rgba(123,60,240,.12), transparent 60%),
+               radial-gradient(900px 500px at 10% 30%, rgba(25,195,230,.12), transparent 60%);
+    --net: 47, 91, 255;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #08081f;
+      --bg-elev: #11113a;
+      --ink: #eeeefe;
+      --ink-soft: #b4b4d8;
+      --ink-mute: #8282a8;
+      --line: rgba(238, 238, 254, 0.10);
+      --card-shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+      --hero-bg: radial-gradient(1200px 600px at 75% 10%, rgba(123,60,240,.28), transparent 60%),
+                 radial-gradient(900px 500px at 10% 30%, rgba(25,195,230,.18), transparent 60%);
+      --net: 120, 160, 255;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #08081f;
+    --bg-elev: #11113a;
+    --ink: #eeeefe;
+    --ink-soft: #b4b4d8;
+    --ink-mute: #8282a8;
+    --line: rgba(238, 238, 254, 0.10);
+    --card-shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    --hero-bg: radial-gradient(1200px 600px at 75% 10%, rgba(123,60,240,.28), transparent 60%),
+               radial-gradient(900px 500px at 10% 30%, rgba(25,195,230,.18), transparent 60%);
+    --net: 120, 160, 255;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  /* language switching */
+  html[data-lang="en"] [lang="uk"] { display: none !important; }
+  html[data-lang="uk"] [lang="en"] { display: none !important; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 720px) { .wrap { padding: 0 32px; } }
+
+  /* header */
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -0.01em; }
+  .brand img { width: 34px; height: 34px; border-radius: 50%; }
+  nav.links { display: none; gap: 28px; font-weight: 600; font-size: 15px; }
+  nav.links a { text-decoration: none; color: var(--ink-soft); }
+  nav.links a:hover { color: var(--ink); }
+  @media (min-width: 820px) { nav.links { display: flex; } }
+  .controls { display: flex; gap: 8px; align-items: center; }
+  .chip {
+    border: 1px solid var(--line); background: var(--bg-elev); color: var(--ink);
+    height: 36px; min-width: 36px; padding: 0 12px; border-radius: 999px;
+    font-family: inherit; font-weight: 600; font-size: 14px; line-height: 1; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .chip:hover { border-color: color-mix(in srgb, var(--blue) 50%, var(--line)); }
+  .chip svg { width: 16px; height: 16px; }
+
+  /* hero */
+  .hero { position: relative; background: var(--hero-bg); overflow: hidden; }
+  #net { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .hero .wrap {
+    position: relative; display: grid; gap: 40px; align-items: center;
+    padding-top: 72px; padding-bottom: 88px;
+  }
+  @media (min-width: 900px) { .hero .wrap { grid-template-columns: 1.25fr 1fr; padding-top: 110px; padding-bottom: 130px; } }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-soft);
+    padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--bg-elev) 70%, transparent);
+  }
+  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--grad); }
+  h1 {
+    font-size: clamp(40px, 7vw, 76px); line-height: 1.04; letter-spacing: -0.035em;
+    margin: 22px 0 20px; font-weight: 800;
+  }
+  .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(18px, 2.2vw, 21px); color: var(--ink-soft); max-width: 34em; margin: 0 0 32px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px;
+    border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none;
+    border: 1px solid var(--line); background: var(--bg-elev); color: var(--ink);
+  }
+  .btn.primary { background: var(--grad); color: #fff; border: 0; box-shadow: 0 8px 28px rgba(123,60,240,.35); }
+  .btn:hover { transform: translateY(-1px); }
+  .btn svg { width: 18px; height: 18px; }
+
+  .orb { position: relative; justify-self: center; width: min(78vw, 420px); aspect-ratio: 1; }
+  .orb::before {
+    content: ""; position: absolute; inset: -12%; border-radius: 50%;
+    background: radial-gradient(circle at 30% 35%, rgba(25,195,230,.45), transparent 55%),
+                radial-gradient(circle at 72% 65%, rgba(214,58,214,.45), transparent 55%);
+    filter: blur(40px);
+  }
+  .orb img { position: relative; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; animation: float 7s ease-in-out infinite; }
+  @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+
+  /* sections */
+  section.block { padding: 96px 0; border-top: 1px solid var(--line); }
+  .kicker { font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 12px; }
+  .kicker span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h2 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 16px; font-weight: 800; }
+  .sub { color: var(--ink-soft); max-width: 40em; margin: 0 0 48px; font-size: 18px; }
+
+  .grid { display: grid; gap: 20px; }
+  @media (min-width: 720px) { .grid.two { grid-template-columns: 1fr 1fr; } .grid.four { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1040px) { .grid.four { grid-template-columns: repeat(4, 1fr); } .grid.three { grid-template-columns: repeat(3, 1fr); } }
+
+  .card {
+    background: var(--bg-elev); border: 1px solid var(--line); border-radius: 20px;
+    padding: 28px; box-shadow: var(--card-shadow); position: relative; overflow: hidden;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 21px; letter-spacing: -0.015em; }
+  .card p { margin: 0; color: var(--ink-soft); font-size: 16px; }
+  .icon {
+    width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+    background: var(--grad); color: #fff; margin-bottom: 20px;
+  }
+  .icon svg { width: 24px; height: 24px; }
+  .status {
+    display: inline-block; margin-top: 18px; font-size: 13px; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-soft);
+  }
+  .status.live { color: #0f9d6b; border-color: rgba(15,157,107,.35); background: rgba(15,157,107,.08); }
+
+  /* name story */
+  .name-card { padding: 36px; }
+  .big-word { font-size: 56px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin-bottom: 16px; }
+  .name-card ul { margin: 16px 0 0; padding-left: 20px; color: var(--ink-soft); }
+  .name-card li { margin-bottom: 6px; }
+  .name-card strong { color: var(--ink); }
+
+  /* products */
+  .product { display: grid; gap: 28px; }
+  @media (min-width: 900px) { .product { grid-template-columns: 1fr 1.4fr; align-items: start; } }
+  .modules { display: grid; gap: 12px; }
+  @media (min-width: 560px) { .modules { grid-template-columns: 1fr 1fr; } }
+  .module { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--bg); }
+  .module b { font-size: 16px; display: block; margin-bottom: 2px; }
+  .module span { color: var(--ink-soft); font-size: 15px; }
+  .module code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
+
+  /* principles */
+  .principle { border-left: 3px solid; border-image: var(--grad) 1; padding: 4px 0 4px 20px; }
+  .principle h3 { margin: 0 0 6px; font-size: 19px; }
+  .principle p { margin: 0; color: var(--ink-soft); font-size: 16px; }
+
+  /* cta band */
+  .band {
+    border-radius: 28px; padding: 56px 28px; text-align: center; color: #fff;
+    background: linear-gradient(120deg, #0d0d3a 0%, #1b1b6b 40%, #4a1f8f 75%, #8a2a9c 100%);
+    position: relative; overflow: hidden;
+  }
+  .band::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(500px 200px at 20% 0%, rgba(25,195,230,.35), transparent 70%),
+                radial-gradient(500px 220px at 85% 100%, rgba(214,58,214,.4), transparent 70%);
+    pointer-events: none;
+  }
+  .band > * { position: relative; z-index: 1; }
+  .band h2 { color: #fff; }
+  .band p { color: rgba(255,255,255,.8); max-width: 36em; margin: 0 auto 28px; font-size: 18px; }
+  .band .btn { background: #fff; color: #14134a; border: 0; }
+
+  footer { padding: 40px 0 56px; color: var(--ink-mute); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+  footer a { color: var(--ink-soft); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orb img { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="koSphere home">
+      <img src="assets/favicon.png" alt="" width="34" height="34">
+      <span>koSphere</span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#about"><span lang="en">About</span><span lang="uk">Про нас</span></a>
+      <a href="#build"><span lang="en">What we build</span><span lang="uk">Що ми робимо</span></a>
+      <a href="#products"><span lang="en">Products</span><span lang="uk">Продукти</span></a>
+      <a href="#contact"><span lang="en">Contact</span><span lang="uk">Контакти</span></a>
+    </nav>
+    <div class="controls">
+      <button class="chip" id="langBtn" type="button" aria-label="Switch language">
+        <span lang="en">UA</span><span lang="uk">EN</span>
+      </button>
+      <button class="chip" id="themeBtn" type="button" aria-label="Toggle colour theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>
+          <span lang="en">AI company</span><span lang="uk">AI-компанія</span>
+        </span>
+        <h1>
+          <span lang="en">Intelligence that works <span class="grad-text">with you</span>, not instead of you.</span>
+          <span lang="uk">Інтелект, що працює <span class="grad-text">разом із вами</span>, а не замість вас.</span>
+        </h1>
+        <p class="lead">
+          <span lang="en">koSphere builds apps, AI skills and developer tools around your code: a second pair of eyes, a mentor and a safety net, all in one sphere.</span>
+          <span lang="uk">koSphere створює застосунки, AI-навички та інструменти для розробників навколо вашого коду: другий погляд, наставник і страховка в одній сфері.</span>
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#build">
+            <span lang="en">See what we build</span><span lang="uk">Що ми створюємо</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn" href="https://github.com/kosphere-development" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+      <div class="orb">
+        <img src="assets/logo-icon.png" alt="koSphere logo: the letters kS inside a glowing neural-network sphere" width="512" height="512">
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / NAME -->
+  <section class="block" id="about">
+    <div class="wrap">
+      <p class="kicker"><span lang="en">About us</span><span lang="uk">Про нас</span></p>
+      <h2>
+        <span lang="en">Two words, one idea.</span>
+        <span lang="uk">Два слова, одна ідея.</span>
+      </h2>
+      <p class="sub">
+        <span lang="en">Our name joins Latin roots with modern IT language. It says what we do and how we do it.</span>
+        <span lang="uk">Наша назва поєднує латинську класику із сучасною IT-мовою. Вона пояснює, що і як ми робимо.</span>
+      </p>
+      <div class="grid two">
+        <div class="card name-card">
+          <div class="big-word grad-text">ko</div>
+          <p>
+            <span lang="en">From the Latin <em>cum</em>, “together”, as in <em>co-pilot</em> and <em>collaboration</em>.</span>
+            <span lang="uk">Від латинського <em>cum</em>, «разом», як у <em>co-pilot</em> чи <em>collaboration</em>.</span>
+          </p>
+          <ul>
+            <li lang="en"><strong>Collaborative Intelligence.</strong> We don't replace the developer. We work together.</li>
+            <li lang="uk"><strong>Колаборативний інтелект.</strong> Ми не замінюємо розробника, ми працюємо разом.</li>
+            <li lang="en"><strong>Knowledge-Oriented.</strong> We focus on passing knowledge on inside the team.</li>
+            <li lang="uk"><strong>Орієнтація на знання.</strong> Акцент на передачі знань усередині команди.</li>
+          </ul>
+        </div>
+        <div class="card name-card">
+          <div class="big-word grad-text">Sphere</div>
+          <p>
+            <span lang="en">A symbol of wholeness. In mathematics, a sphere is every point at the same distance from its centre.</span>
+            <span lang="uk">Символ цілісності. У математиці сфера — це всі точки, рівновіддалені від центру.</span>
+          </p>
+          <ul>
+            <li lang="en"><strong>The centre</strong> is your source code.</li>
+            <li lang="uk"><strong>Центр</strong> — це ваш вихідний код.</li>
+            <li lang="en"><strong>The sphere</strong> is protection and support from every side.</li>
+            <li lang="uk"><strong>Сфера</strong> — захист і підтримка з усіх боків.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE BUILD -->
+  <section class="block" id="build">
+    <div class="wrap">
+      <p class="kicker"><span lang="en">What we build</span><span lang="uk">Що ми робимо</span></p>
+      <h2>
+        <span lang="en">Four directions, one sphere.</span>
+        <span lang="uk">Чотири напрями, одна сфера.</span>
+      </h2>
+      <p class="sub">
+        <span lang="en">From apps in your pocket to tools inside your pull requests.</span>
+        <span lang="uk">Від застосунків у кишені до інструментів у ваших pull request.</span>
+      </p>
+      <div class="grid four">
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+          <h3><span lang="en">iOS apps</span><span lang="uk">iOS-застосунки</span></h3>
+          <p>
+            <span lang="en">Apps for iPhone, iPad and Mac, built with our own Claude Code kit for testing, iCloud sync and App Store releases.</span>
+            <span lang="uk">Застосунки для iPhone, iPad і Mac, зроблені з нашим набором для Claude Code: тести, синхронізація iCloud, випуски в App Store.</span>
+          </p>
+          <span class="status live"><span lang="en">Debit Credit · in TestFlight</span><span lang="uk">Debit Credit · у TestFlight</span></span>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.8 1.9L22 18l-2.2.9L19 21l-.8-2.1L16 18l2.2-1.1z"/></svg></div>
+          <h3><span lang="en">AI skills</span><span lang="uk">AI-навички</span></h3>
+          <p>
+            <span lang="en">Claude skills, MCP servers, agents and prompt sets that teach AI assistants how your team works.</span>
+            <span lang="uk">Claude skills, MCP-сервери, агенти та набори промптів, що вчать AI-асистентів працювати так, як ваша команда.</span>
+          </p>
+          <span class="status"><span lang="en">In progress</span><span lang="uk">У роботі</span></span>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 3-3 4-7 4.5"/></svg></div>
+          <h3><span lang="en">GitHub apps</span><span lang="uk">Застосунки для GitHub</span></h3>
+          <p>
+            <span lang="en">GitHub Apps, Actions, code review bots and <code>gh</code> CLI extensions that live where your code lives.</span>
+            <span lang="uk">GitHub Apps, Actions, боти для code review і розширення <code>gh</code>, що живуть там, де живе ваш код.</span>
+          </p>
+          <span class="status"><span lang="en">In progress</span><span lang="uk">У роботі</span></span>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.75 4.75 0 0 1-.5 9.5z"/></svg></div>
+          <h3>SaaS</h3>
+          <p>
+            <span lang="en">Subscription web services for development teams: code review, project management, dashboards and APIs.</span>
+            <span lang="uk">Вебсервіси за підпискою для команд розробки: перевірка коду, керування проєктами, дашборди та API.</span>
+          </p>
+          <span class="status"><span lang="en">koViewer · Orbit, in concept</span><span lang="uk">koViewer · Orbit, концепція</span></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="block" id="products">
+    <div class="wrap">
+      <p class="kicker"><span lang="en">On the roadmap</span><span lang="uk">У планах</span></p>
+      <h2>
+        <span lang="en">Products we are shaping.</span>
+        <span lang="uk">Продукти, які ми готуємо.</span>
+      </h2>
+      <p class="sub">
+        <span lang="en">Early concepts. Follow us on GitHub to see them grow.</span>
+        <span lang="uk">Ранні концепції. Стежте за нами на GitHub, щоб бачити, як вони ростуть.</span>
+      </p>
+
+      <div class="card" style="margin-bottom:20px">
+        <div class="product">
+          <div>
+            <h3 style="font-size:28px">koViewer Suite</h3>
+            <p>
+              <span lang="en">A family of AI code review tools. Each module closes one specific pain for a developer or a business, together they act like a virtual CTO.</span>
+              <span lang="uk">Лінійка AI-інструментів для перевірки коду. Кожен модуль закриває конкретний біль розробника чи бізнесу, а разом вони працюють як віртуальний CTO.</span>
+            </p>
+          </div>
+          <div class="modules">
+            <div class="module"><b><code>ko secure</code></b>
+              <span lang="en">Finds leaked keys, SQL injections and vulnerable dependencies.</span>
+              <span lang="uk">Знаходить витоки ключів, SQL-ін'єкції та вразливі залежності.</span></div>
+            <div class="module"><b><code>ko speed</code></b>
+              <span lang="en">Spots heavy database queries, extra re-renders and memory leaks.</span>
+              <span lang="uk">Шукає важкі запити до БД, зайві ререндери та витоки пам'яті.</span></div>
+            <div class="module"><b><code>ko mentor</code></b>
+              <span lang="en">Explains to juniors <em>why</em> code is bad, with links to the docs.</span>
+              <span lang="uk">Пояснює джунам, <em>чому</em> код поганий, і дає посилання на документацію.</span></div>
+            <div class="module"><b><code>ko doc</code></b>
+              <span lang="en">Writes READMEs and API documentation from your code.</span>
+              <span lang="uk">Пише README та API-документацію на основі коду.</span></div>
+            <div class="module"><b><code>ko debt</code></b>
+              <span lang="en">Highlights code that has grown too complex to maintain.</span>
+              <span lang="uk">Підсвічує ділянки коду, що стали надто складними.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="product">
+          <div>
+            <h3 style="font-size:28px">Orbit</h3>
+            <p>
+              <span lang="en">Project management where everything is a document.</span>
+              <span lang="uk">Керування проєктами, де все є документом.</span>
+            </p>
+          </div>
+          <div class="modules">
+            <div class="module"><b><span lang="en">Git-backed</span><span lang="uk">На основі git</span></b>
+              <span lang="en">Configuration lives in your private repository, so every change has a history.</span>
+              <span lang="uk">Конфігурація лежить у вашому приватному репозиторії, тож кожна зміна має історію.</span></div>
+            <div class="module"><b><span lang="en">Access control</span><span lang="uk">Права доступу</span></b>
+              <span lang="en">Hand out permissions to your team the way you already do in git.</span>
+              <span lang="uk">Роздавайте права команді так само, як ви вже робите це в git.</span></div>
+            <div class="module"><b>Timeline</b>
+              <span lang="en">Projects, milestones and risk status on one screen.</span>
+              <span lang="uk">Проєкти, етапи й ризики на одному екрані.</span></div>
+            <div class="module"><b><span lang="en">Environments</span><span lang="uk">Оточення</span></b>
+              <span lang="en">Staging and production, with links to code, docs, design and secrets.</span>
+              <span lang="uk">Staging і production з посиланнями на код, документи, дизайн і секрети.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section class="block">
+    <div class="wrap">
+      <p class="kicker"><span lang="en">How we work</span><span lang="uk">Як ми працюємо</span></p>
+      <h2>
+        <span lang="en">Our principles.</span>
+        <span lang="uk">Наші принципи.</span>
+      </h2>
+      <div class="grid three" style="margin-top:40px">
+        <div class="principle">
+          <h3><span lang="en">Together, not instead</span><span lang="uk">Разом, а не замість</span></h3>
+          <p><span lang="en">AI is a partner that gives a second look. The final call stays with people.</span><span lang="uk">AI — напарник, що дає другий погляд. Останнє слово лишається за людьми.</span></p>
+        </div>
+        <div class="principle">
+          <h3><span lang="en">Knowledge first</span><span lang="uk">Знання передусім</span></h3>
+          <p><span lang="en">Every tool should leave the team smarter, not just the code cleaner.</span><span lang="uk">Кожен інструмент має робити команду розумнішою, а не лише код чистішим.</span></p>
+        </div>
+        <div class="principle">
+          <h3><span lang="en">Code at the centre</span><span lang="uk">Код у центрі</span></h3>
+          <p><span lang="en">Your source code is the centre of the sphere. We protect it from every side.</span><span lang="uk">Ваш код — центр сфери. Ми захищаємо його з усіх боків.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="band">
+        <h2>
+          <span lang="en">Let's build together.</span>
+          <span lang="uk">Створюймо разом.</span>
+        </h2>
+        <p>
+          <span lang="en">Follow koSphere on GitHub for releases and updates, or open an issue in any of our public repositories.</span>
+          <span lang="uk">Стежте за koSphere на GitHub, щоб бачити релізи й оновлення, або відкрийте issue в будь-якому нашому публічному репозиторії.</span>
+        </p>
+        <a class="btn" href="https://github.com/kosphere-development" rel="noopener">
+          <span lang="en">koSphere on GitHub</span><span lang="uk">koSphere на GitHub</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> koSphere</span>
+    <a href="https://github.com/kosphere-development" rel="noopener">github.com/kosphere-development</a>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    function store(key, val) {
+      try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); } catch (e) { return null; }
+    }
+
+    // language
+    function setLang(l) { root.setAttribute('data-lang', l); root.setAttribute('lang', l); }
+    var savedLang = store('ks-lang');
+    var navLang = (navigator.language || 'en').toLowerCase();
+    setLang(savedLang || (/^(uk|ru)/.test(navLang) ? 'uk' : 'en'));
+    document.getElementById('langBtn').addEventListener('click', function () {
+      var next = root.getAttribute('data-lang') === 'en' ? 'uk' : 'en';
+      setLang(next); store('ks-lang', next);
+    });
+
+    // theme
+    var savedTheme = store('ks-theme');
+    if (savedTheme) root.setAttribute('data-theme', savedTheme);
+    function isDark() {
+      var t = root.getAttribute('data-theme');
+      if (t) return t === 'dark';
+      return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    document.getElementById('themeBtn').addEventListener('click', function () {
+      var next = isDark() ? 'light' : 'dark';
+      root.setAttribute('data-theme', next); store('ks-theme', next);
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // neural network background in the hero
+    var canvas = document.getElementById('net');
+    var ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) return;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var nodes = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function resize() {
+      var r = canvas.getBoundingClientRect();
+      W = r.width; H = r.height;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.round(Math.min(70, Math.max(24, W * H / 16000)));
+      nodes = [];
+      for (var i = 0; i < count; i++) {
+        nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25 });
+      }
+    }
+    function draw() {
+      var rgb = getComputedStyle(root).getPropertyValue('--net').trim() || '47,91,255';
+      ctx.clearRect(0, 0, W, H);
+      var max = 140;
+      for (var i = 0; i < nodes.length; i++) {
+        var a = nodes[i];
+        if (!reduce) {
+          a.x += a.vx; a.y += a.vy;
+          if (a.x < 0 || a.x > W) a.vx *= -1;
+          if (a.y < 0 || a.y > H) a.vy *= -1;
+        }
+        for (var j = i + 1; j < nodes.length; j++) {
+          var b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
+          if (d < max) {
+            ctx.strokeStyle = 'rgba(' + rgb + ',' + (0.18 * (1 - d / max)).toFixed(3) + ')';
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = 'rgba(' + rgb + ',0.45)';
+        ctx.beginPath(); ctx.arc(a.x, a.y, 1.6, 0, Math.PI * 2); ctx.fill();
+      }
+      if (!reduce) requestAnimationFrame(draw);
+    }
+    resize(); draw();
+    var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { resize(); if (reduce) draw(); }, 150); });
+  })();
+</script>
+</body>
+</html>
