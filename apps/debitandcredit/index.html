@@ -222,6 +222,14 @@
       section { padding: 52px 0; }
       .stack .shot:nth-child(2) { width: 70%; right: -2%; }
     }
+
+    /* Home button back to kosphere.com */
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .home { display: inline-flex; align-items: center; gap: 8px; flex: none; padding: 5px 12px 5px 5px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); text-decoration: none; font-weight: 700; font-size: 14px; }
+    .home:hover { color: var(--text); }
+    .home img { width: 24px; height: 24px; border-radius: 50%; display: block; }
+    .home svg { width: 14px; height: 14px; }
+    @media (max-width: 520px) { .home span { display: none; } .home { padding: 5px; } .home svg { display: none; } }
   
     /* Debit Credit additions */
     .logo img { width: 30px; height: 30px; border-radius: 8px; }
@@ -248,6 +256,14 @@
     @media (max-width: 720px) { .plans { grid-template-columns: 1fr; } }
     @media (max-width: 520px) { .nav-links .btn { display: none; } }
 
+    /* Home button back to kosphere.com */
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .home { display: inline-flex; align-items: center; gap: 8px; flex: none; padding: 5px 12px 5px 5px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); text-decoration: none; font-weight: 700; font-size: 14px; }
+    .home:hover { color: var(--text); }
+    .home img { width: 24px; height: 24px; border-radius: 50%; display: block; }
+    .home svg { width: 14px; height: 14px; }
+    @media (max-width: 520px) { .home span { display: none; } .home { padding: 5px; } .home svg { display: none; } }
+
     /* Lightbox (lightbox.js) */
     .lightbox { border: 0; padding: 0; margin: 0; max-width: none; max-height: none; width: 100vw; height: 100vh; height: 100dvh; background: rgba(0,0,0,.92); color: #fff; outline: none; }
     .lightbox[open] { display: flex; align-items: center; justify-content: center; }
@@ -265,7 +281,10 @@
 <body>
   <header>
     <div class="wrap nav">
-      <a href="../../" class="logo"><img src="icon/icon.svg" alt="" width="30" height="30">Debit Credit</a>
+      <div class="brand">
+        <a class="home" href="../../" title="На головну koSphere" aria-label="На головну koSphere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><img src="../../assets/favicon.png" alt="" width="24" height="24"><span>koSphere</span></a>
+        <a href="./" class="logo"><img src="icon/icon.svg" alt="" width="30" height="30">Debit Credit</a>
+      </div>
       <nav class="nav-links">
         <a href="#features">Можливості</a>
         <a href="#pro">Pro</a>
@@ -562,6 +581,7 @@
     }
   </script>
   <script>window.I18N_EN={
+"На головну koSphere": "koSphere home",
 "Можливості": "Features",
 "Приватність": "Privacy",
 "Написати нам": "Contact us",

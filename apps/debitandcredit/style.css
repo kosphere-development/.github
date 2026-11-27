@@ -107,3 +107,8 @@ footer { padding: 24px 16px 48px; color: var(--muted); font-size: 0.9rem; }
 .lightbox .lb-next { margin-right: 8px; }
 .lightbox .lb-close { position: absolute; top: 12px; right: 12px; }
 @media (max-width: 639px) { .lightbox .lb-prev, .lightbox .lb-next { display: none; } }
+
+/* Links back to kosphere.com and the app page */
+header.band .home-link { margin: 0 0 20px; font-size: 0.95rem; }
+header.band .home-link a { color: #ffffff; text-decoration: none; opacity: 0.85; }
+header.band .home-link a:hover { opacity: 1; text-decoration: underline; }
