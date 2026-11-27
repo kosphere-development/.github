@@ -158,8 +158,7 @@
   .sub { color: var(--ink-soft); max-width: 40em; margin: 0 0 48px; font-size: 18px; }
 
   .grid { display: grid; gap: 20px; }
-  @media (min-width: 720px) { .grid.two { grid-template-columns: 1fr 1fr; } .grid.four { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1040px) { .grid.four { grid-template-columns: repeat(4, 1fr); } .grid.three { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 720px) { .grid.two { grid-template-columns: 1fr 1fr; } }
 
   .card {
     background: var(--bg-elev); border: 1px solid var(--line); border-radius: 20px;
@@ -167,17 +166,6 @@
   }
   .card h3 { margin: 0 0 8px; font-size: 21px; letter-spacing: -0.015em; }
   .card p { margin: 0; color: var(--ink-soft); font-size: 16px; }
-  .icon {
-    width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
-    background: var(--grad); color: #fff; margin-bottom: 20px;
-  }
-  .icon svg { width: 24px; height: 24px; }
-  .status {
-    display: inline-block; margin-top: 18px; font-size: 13px; font-weight: 700;
-    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-soft);
-  }
-  .status.live { color: #0f9d6b; border-color: rgba(15,157,107,.35); background: rgba(15,157,107,.08); }
-
   /* name story */
   .name-card { padding: 36px; }
   .big-word { font-size: 56px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin-bottom: 16px; }
@@ -194,11 +182,6 @@
   .module b { font-size: 16px; display: block; margin-bottom: 2px; }
   .module span { color: var(--ink-soft); font-size: 15px; }
   .module code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
-
-  /* principles */
-  .principle { border-left: 3px solid; border-image: var(--grad) 1; padding: 4px 0 4px 20px; }
-  .principle h3 { margin: 0 0 6px; font-size: 19px; }
-  .principle p { margin: 0; color: var(--ink-soft); font-size: 16px; }
 
   /* cta band */
   .band {
@@ -238,7 +221,6 @@
     </a>
     <nav class="links" aria-label="Main">
       <a href="#about"><span lang="en">About</span><span lang="uk">Про нас</span></a>
-      <a href="#build"><span lang="en">What we build</span><span lang="uk">Що ми робимо</span></a>
       <a href="#products"><span lang="en">Products</span><span lang="uk">Продукти</span></a>
       <a href="#contact"><span lang="en">Contact</span><span lang="uk">Контакти</span></a>
     </nav>
@@ -271,8 +253,8 @@
           <span lang="uk">koSphere створює застосунки, AI-навички та інструменти для розробників навколо вашого коду: другий погляд, наставник і страховка в одній сфері.</span>
         </p>
         <div class="cta">
-          <a class="btn primary" href="#build">
-            <span lang="en">See what we build</span><span lang="uk">Що ми створюємо</span>
+          <a class="btn primary" href="#products">
+            <span lang="en">See our products</span><span lang="uk">Наші продукти</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a class="btn" href="https://github.com/kosphere-development" rel="noopener">
@@ -326,59 +308,6 @@
             <li lang="uk"><strong>Сфера</strong> — захист і підтримка з усіх боків.</li>
           </ul>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHAT WE BUILD -->
-  <section class="block" id="build">
-    <div class="wrap">
-      <p class="kicker"><span lang="en">What we build</span><span lang="uk">Що ми робимо</span></p>
-      <h2>
-        <span lang="en">Four directions, one sphere.</span>
-        <span lang="uk">Чотири напрями, одна сфера.</span>
-      </h2>
-      <p class="sub">
-        <span lang="en">From apps in your pocket to tools inside your pull requests.</span>
-        <span lang="uk">Від застосунків у кишені до інструментів у ваших pull request.</span>
-      </p>
-      <div class="grid four">
-        <article class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
-          <h3><span lang="en">iOS apps</span><span lang="uk">iOS-застосунки</span></h3>
-          <p>
-            <span lang="en">Apps for iPhone, iPad and Mac, built with our own Claude Code kit for testing, iCloud sync and App Store releases.</span>
-            <span lang="uk">Застосунки для iPhone, iPad і Mac, зроблені з нашим набором для Claude Code: тести, синхронізація iCloud, випуски в App Store.</span>
-          </p>
-          <span class="status live"><span lang="en">Debit Credit · in TestFlight</span><span lang="uk">Debit Credit · у TestFlight</span></span>
-        </article>
-        <article class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.8 1.9L22 18l-2.2.9L19 21l-.8-2.1L16 18l2.2-1.1z"/></svg></div>
-          <h3><span lang="en">AI skills</span><span lang="uk">AI-навички</span></h3>
-          <p>
-            <span lang="en">Claude skills, MCP servers, agents and prompt sets that teach AI assistants how your team works.</span>
-            <span lang="uk">Claude skills, MCP-сервери, агенти та набори промптів, що вчать AI-асистентів працювати так, як ваша команда.</span>
-          </p>
-          <span class="status"><span lang="en">In progress</span><span lang="uk">У роботі</span></span>
-        </article>
-        <article class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 3-3 4-7 4.5"/></svg></div>
-          <h3><span lang="en">GitHub apps</span><span lang="uk">Застосунки для GitHub</span></h3>
-          <p>
-            <span lang="en">GitHub Apps, Actions, code review bots and <code>gh</code> CLI extensions that live where your code lives.</span>
-            <span lang="uk">GitHub Apps, Actions, боти для code review і розширення <code>gh</code>, що живуть там, де живе ваш код.</span>
-          </p>
-          <span class="status"><span lang="en">In progress</span><span lang="uk">У роботі</span></span>
-        </article>
-        <article class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.75 4.75 0 0 1-.5 9.5z"/></svg></div>
-          <h3>SaaS</h3>
-          <p>
-            <span lang="en">Subscription web services for development teams: code review, project management, dashboards and APIs.</span>
-            <span lang="uk">Вебсервіси за підпискою для команд розробки: перевірка коду, керування проєктами, дашборди та API.</span>
-          </p>
-          <span class="status"><span lang="en">koViewer · Orbit, in concept</span><span lang="uk">koViewer · Orbit, концепція</span></span>
-        </article>
       </div>
     </div>
   </section>
@@ -448,31 +377,6 @@
               <span lang="en">Staging and production, with links to code, docs, design and secrets.</span>
               <span lang="uk">Staging і production з посиланнями на код, документи, дизайн і секрети.</span></div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRINCIPLES -->
-  <section class="block">
-    <div class="wrap">
-      <p class="kicker"><span lang="en">How we work</span><span lang="uk">Як ми працюємо</span></p>
-      <h2>
-        <span lang="en">Our principles.</span>
-        <span lang="uk">Наші принципи.</span>
-      </h2>
-      <div class="grid three" style="margin-top:40px">
-        <div class="principle">
-          <h3><span lang="en">Together, not instead</span><span lang="uk">Разом, а не замість</span></h3>
-          <p><span lang="en">AI is a partner that gives a second look. The final call stays with people.</span><span lang="uk">AI — напарник, що дає другий погляд. Останнє слово лишається за людьми.</span></p>
-        </div>
-        <div class="principle">
-          <h3><span lang="en">Knowledge first</span><span lang="uk">Знання передусім</span></h3>
-          <p><span lang="en">Every tool should leave the team smarter, not just the code cleaner.</span><span lang="uk">Кожен інструмент має робити команду розумнішою, а не лише код чистішим.</span></p>
-        </div>
-        <div class="principle">
-          <h3><span lang="en">Code at the centre</span><span lang="uk">Код у центрі</span></h3>
-          <p><span lang="en">Your source code is the centre of the sphere. We protect it from every side.</span><span lang="uk">Ваш код — центр сфери. Ми захищаємо його з усіх боків.</span></p>
         </div>
       </div>
     </div>
