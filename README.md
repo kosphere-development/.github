@@ -22,4 +22,4 @@ The [`CNAME`](CNAME) file holds the custom domain. DNS for `kosphere.com` (GoDad
 | A | `@` | `185.199.111.153` |
 | CNAME | `www` | `kosphere-development.github.io.` |
 
-Brand source material (logo prompt, colours, name story) lives in the internal docs repository `kosphere-development-docs`.
+Brand source material (logo prompt, colours, name story) lives in the internal docs repository `kosphere_development_docs`.
