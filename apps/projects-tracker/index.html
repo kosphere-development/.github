@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects Tracker — koSphere</title>
+  <meta name="description" content="Projects Tracker — планувальник портфеля проєктів. Весь портфель на одному таймлайні, без сервера і бази даних: дані живуть у вашому GitHub.">
+  <meta property="og:title" content="Projects Tracker — весь портфель проєктів на одному таймлайні">
+  <meta property="og:description" content="Хто над чим працює, на якому етапі кожен проєкт, що стартує чи завершується найближчим часом. Без сервера: дані — YAML у вашому GitHub.">
+  <meta property="og:image" content="https://kosphere.com/apps/projects-tracker/images/01-timeline.jpg">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f7fb;
+      --surface: #ffffff;
+      --surface-2: #f0f0f7;
+      --text: #12121a;
+      --muted: #5c5c70;
+      --border: #e4e4ee;
+      --accent: #5b5bf0;
+      --accent-2: #9b5bf0;
+      --accent-soft: rgba(91, 91, 240, .10);
+      --ok: #1f9d55;
+      --warn: #d97706;
+      --bad: #dc2626;
+      --code-bg: #12121c;
+      --code-text: #d8d8ec;
+      --shadow: 0 1px 2px rgba(18,18,26,.04), 0 12px 32px rgba(18,18,26,.08);
+      --glow: rgba(91, 91, 240, .18);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0d0d14; --surface: #15151f; --surface-2: #1c1c29; --text: #f0f0f7; --muted: #9a9ab0;
+        --border: #2a2a3a; --accent: #7b7bff; --accent-2: #b07bff; --accent-soft: rgba(123,123,255,.14);
+        --ok: #3ccf7f; --warn: #f59e0b; --bad: #f87171; --code-bg: #0a0a12; --code-text: #d8d8ec;
+        --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.4); --glow: rgba(123,123,255,.22);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0d0d14; --surface: #15151f; --surface-2: #1c1c29; --text: #f0f0f7; --muted: #9a9ab0;
+      --border: #2a2a3a; --accent: #7b7bff; --accent-2: #b07bff; --accent-soft: rgba(123,123,255,.14);
+      --ok: #3ccf7f; --warn: #f59e0b; --bad: #f87171; --code-bg: #0a0a12; --code-text: #d8d8ec;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.4); --glow: rgba(123,123,255,.22);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; text-decoration: none; white-space: nowrap; }
+    .logo-mark { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; color: #fff; font-size: 15px; }
+    .logo small { font-weight: 500; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .theme-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); width: 36px; height: 36px; border-radius: 10px; cursor: pointer; font-size: 16px; flex: none; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 15px;
+      text-decoration: none; border: 1px solid transparent; transition: transform .15s, box-shadow .15s; white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 8px 24px var(--glow); }
+    .btn-ghost { background: var(--surface); border-color: var(--border); }
+    .btn-sm { padding: 8px 14px; font-size: 14px; border-radius: 10px; }
+
+    /* Hero */
+    .hero { position: relative; padding: 80px 0 40px; text-align: center; }
+    .hero::before {
+      content: ""; position: absolute; inset: -120px 0 auto; height: 620px; z-index: -1;
+      background: radial-gradient(60% 50% at 50% 30%, var(--glow), transparent 70%);
+    }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; }
+    .hero h1 { font-size: clamp(36px, 6.4vw, 68px); line-height: 1.06; letter-spacing: -0.035em; margin: 20px auto 20px; max-width: 900px; font-weight: 800; }
+    .grad { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero .lead { font-size: clamp(16px, 2vw, 20px); color: var(--muted); max-width: 680px; margin: 0 auto 32px; }
+    .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-top: 28px; font-size: 14px; color: var(--muted); }
+    .chips span::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+
+    .browser {
+      margin: 56px auto 0; max-width: 1080px; border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--surface);
+      box-shadow: 0 30px 80px -20px var(--glow), var(--shadow);
+    }
+    .browser-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+    .browser-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--border); }
+    .browser-bar i:nth-child(1) { background: #ff5f57; } .browser-bar i:nth-child(2) { background: #febc2e; } .browser-bar i:nth-child(3) { background: #28c840; }
+    .browser-bar .url { margin-left: 12px; flex: 1; max-width: 340px; font-size: 12px; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 7px; padding: 3px 10px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .browser img { display: block; width: 100%; height: auto; }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .eyebrow { font-size: 13px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
+    h2 { font-size: clamp(28px, 4.2vw, 44px); letter-spacing: -0.025em; line-height: 1.12; margin: 10px 0 14px; }
+    .center { text-align: center; }
+    .sub { color: var(--muted); font-size: 17px; max-width: 640px; margin: 0; }
+    .center .sub { margin: 0 auto; }
+
+    /* Pains */
+    .pains { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; margin-top: 40px; }
+    .pain { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; }
+    .pain .q { font-weight: 700; font-size: 17px; margin: 12px 0 8px; }
+    .pain p { margin: 0; color: var(--muted); font-size: 15px; }
+    .pain .a { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border); color: var(--text); font-size: 15px; }
+    .pain .a b { color: var(--accent); }
+    .emoji { font-size: 26px; }
+
+    /* Feature rows */
+    .feature { display: grid; grid-template-columns: 1fr 1.35fr; gap: 56px; align-items: center; padding: 40px 0; }
+    .feature.rev { grid-template-columns: 1.35fr 1fr; }
+    .feature.rev .feature-text { order: 2; }
+    .feature h3 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.02em; line-height: 1.15; margin: 8px 0 12px; }
+    .feature-text > p { color: var(--muted); margin: 0 0 18px; font-size: 16.5px; }
+    .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 15px; }
+    .checks li { display: flex; gap: 12px; }
+    .checks li::before { content: ""; flex: none; margin-top: 3px; width: 18px; height: 18px; border-radius: 6px; background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237b7bff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 12px no-repeat; }
+    .shot { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); background: var(--surface); }
+    .shot img { display: block; width: 100%; height: auto; }
+    .stack { position: relative; padding-bottom: 12%; }
+    .stack .shot:nth-child(2) { position: absolute; width: 58%; right: -4%; bottom: 0; box-shadow: 0 20px 50px -10px rgba(0,0,0,.35); }
+
+    /* Data section */
+    .data {
+      background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 10%, var(--surface)), var(--surface));
+      border: 1px solid var(--border); border-radius: 28px; padding: clamp(28px, 5vw, 56px);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+    }
+    .code {
+      background: var(--code-bg); color: var(--code-text); border-radius: 16px; padding: 22px 24px;
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: 13.5px; line-height: 1.75;
+      overflow-x: auto; box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,.06);
+      white-space: pre;
+    }
+    .code-title { white-space: normal; }
+    .code .c { color: #6f6f8f; }
+    .code .k { color: #a5a5ff; }
+    .code .s { color: #8be0b5; }
+    .code .f { color: #ffd38a; }
+    .code-title { display: flex; gap: 6px; margin-bottom: 14px; }
+    .code-title i { width: 10px; height: 10px; border-radius: 50%; background: #333348; }
+    .perks { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 28px; }
+    .perk b { display: block; margin-bottom: 4px; font-size: 15.5px; }
+    .perk span { color: var(--muted); font-size: 14.5px; }
+    .perk .ico { width: 38px; height: 38px; border-radius: 11px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 12px; }
+    .perk .ico svg { width: 20px; height: 20px; }
+
+    /* Problem kinds */
+    .kinds { display: grid; gap: 10px; margin-top: 20px; }
+    .kind { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 14.5px; }
+    .kind .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; margin-top: 7px; }
+    .kind b { display: block; }
+    .kind span { color: var(--muted); }
+
+    /* Mobile */
+    .phones { display: flex; gap: 22px; justify-content: center; }
+    .phone { width: min(42%, 240px); border-radius: 30px; padding: 8px; background: #0b0b10; box-shadow: 0 24px 60px -16px rgba(0,0,0,.45); border: 1px solid #2a2a36; }
+    .phone img { display: block; width: 100%; border-radius: 23px; }
+    .phone:nth-child(2) { transform: translateY(36px); }
+
+    /* Audience */
+    .aud { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px; margin-top: 40px; }
+    .aud-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 26px; }
+    .aud-card h4 { margin: 14px 0 8px; font-size: 18px; }
+    .aud-card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    /* FAQ */
+    .faq { max-width: 780px; margin: 36px auto 0; display: grid; gap: 12px; }
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 0 20px; }
+    summary { cursor: pointer; list-style: none; padding: 18px 0; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 22px; line-height: 1; transition: transform .2s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { margin: 0 0 18px; color: var(--muted); }
+
+    /* Final CTA */
+    .final {
+      position: relative; overflow: hidden; text-align: center; color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-radius: 28px;
+      padding: clamp(40px, 7vw, 72px) 24px;
+    }
+    .final::after { content: ""; position: absolute; inset: auto -10% -60% -10%; height: 120%; background: radial-gradient(closest-side, rgba(255,255,255,.18), transparent); pointer-events: none; }
+    .final h2 { color: #fff; margin-top: 0; }
+    .final p { opacity: .92; max-width: 560px; margin: 0 auto 28px; font-size: 17px; }
+    .final .btn-white { background: #fff; color: #2a2a6a; }
+    .final .btn-outline { border-color: rgba(255,255,255,.5); color: #fff; }
+
+    footer { padding: 36px 0 48px; color: var(--muted); font-size: 14px; }
+    .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 24px; }
+    .foot a { text-decoration: none; } .foot a:hover { color: var(--text); }
+
+    /* Reveal on scroll (only when JS adds .js) */
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+    @media (max-width: 900px) {
+      .feature, .feature.rev, .data { grid-template-columns: 1fr; gap: 28px; }
+      .feature.rev .feature-text { order: 0; }
+      .nav-links a:not(.btn) { display: none; }
+    }
+    @media (max-width: 520px) {
+      .perks { grid-template-columns: 1fr; }
+      .hero { padding-top: 48px; }
+      section { padding: 52px 0; }
+      .stack .shot:nth-child(2) { width: 70%; right: -2%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="../../" class="logo">Projects Tracker</a>
+      <nav class="nav-links">
+        <a href="#features">Можливості</a>
+        <a href="#data">Дані</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="https://tracker.kosphere.com" target="_blank" rel="noopener">Спробувати</a>
+        <button class="theme-btn" id="themeBtn" aria-label="Перемкнути тему">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <div class="hero">
+      <div class="wrap">
+        <span class="pill">✦ Projects Tracker від koSphere</span>
+        <h1>Весь портфель проєктів — <span class="grad">на одному таймлайні</span></h1>
+        <p class="lead">Хто над чим працює, на якому етапі кожен проєкт, що стартує чи завершується найближчими днями, де живе кожне середовище — і кого про що спитати сьогодні.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://tracker.kosphere.com" target="_blank" rel="noopener">Відкрити live demo →</a>
+          <a class="btn btn-ghost" href="#features">Подивитися можливості</a>
+        </div>
+        <div class="chips">
+          <span>Без сервера</span><span>Без бази даних</span><span>Дані — у вашому GitHub</span><span>Працює на телефоні</span>
+        </div>
+        <div class="browser">
+          <div class="browser-bar"><i></i><i></i><i></i><span class="url">tracker.kosphere.com</span></div>
+          <img src="images/01-timeline.jpg" alt="Таймлайн Projects Tracker: кожен проєкт — рядок, кожен етап — кольорова смуга" width="1600" height="1000">
+        </div>
+      </div>
+    </div>
+
+    <!-- PAINS -->
+    <section>
+      <div class="wrap center">
+        <div class="eyebrow">Знайомо?</div>
+        <h2>Коли проєктів десяток, усе розповзається</h2>
+        <p class="sub">Дати — в одній таблиці, команди — в іншій, посилання на середовища — десь у wiki. Projects Tracker збирає це в одне місце.</p>
+        <div class="pains" style="text-align:left">
+          <div class="pain reveal">
+            <div class="emoji">📅</div>
+            <div class="q">«Коли в нас UAT на Atlas?»</div>
+            <p>Таблиця з датами застаріла ще минулого тижня, а календарі в кожного свої.</p>
+            <div class="a"><b>→</b> Один таймлайн усіх етапів з лінією «сьогодні» і списком того, що стартує чи завершується за 14 днів.</div>
+          </div>
+          <div class="pain reveal">
+            <div class="emoji">🧑‍🤝‍🧑</div>
+            <div class="q">«Хто QA на цьому проєкті?»</div>
+            <p>Щоб дізнатися, хто за що відповідає, доводиться питати в чаті.</p>
+            <div class="a"><b>→</b> Команда за ролями на кожному проєкті й навіть на окремому етапі, з контактами в один клік.</div>
+          </div>
+          <div class="pain reveal">
+            <div class="emoji">🔗</div>
+            <div class="q">«Де той Grafana для PROD?»</div>
+            <p>Посилання на середовища, дашборди й пайплайни розкидані по закладках.</p>
+            <div class="a"><b>→</b> DEV, UAT, PROD з усіма посиланнями на сторінці проєкту — і глобальний пошук по них.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" style="padding-top:24px">
+      <div class="wrap">
+        <div class="center">
+          <div class="eyebrow">Можливості</div>
+          <h2>Усе, що потрібно для керування портфелем</h2>
+        </div>
+
+        <div class="feature reveal">
+          <div class="feature-text">
+            <div class="eyebrow">Таймлайн</div>
+            <h3>Бачите весь портфель з першого погляду</h3>
+            <p>Кожен проєкт — рядок, кожен етап — кольорова смуга на спільному календарі. Пройдена частина зафарбована, тож прогрес видно одразу.</p>
+            <ul class="checks">
+              <li>Масштаб Місяць / Квартал / Рік, зум і прокрутка жестами</li>
+              <li>Перетягніть смугу, щоб змінити дати — одне збереження, один коміт</li>
+              <li>Фільтри за типом етапу (UAT, Go-live…) і за людиною</li>
+              <li>Блок «Наступні 14 днів»: що стартує й завершується найближчим часом</li>
+            </ul>
+          </div>
+          <div class="stack">
+            <figure class="shot"><img src="images/02-timeline-stage-details.jpg" alt="Картка етапу з датами, командою і посиланнями" loading="lazy"></figure>
+            <figure class="shot"><img src="images/03-timeline-filter.jpg" alt="Фільтр таймлайну за етапом" loading="lazy"></figure>
+          </div>
+        </div>
+
+        <div class="feature rev reveal">
+          <div class="feature-text">
+            <div class="eyebrow">Проєкти</div>
+            <h3>Стан портфеля — у чотирьох числах</h3>
+            <p>Всього проєктів, в активному етапі, стартують за 14 днів, завершуються за 14 днів. Клік по лічильнику — і таблиця показує тільки ці проєкти.</p>
+            <ul class="checks">
+              <li>Лідери проєкту — люди в основних ролях</li>
+              <li>Поточний етап з датами і наступний етап</li>
+            </ul>
+          </div>
+          <figure class="shot"><img src="images/05-projects-counter-filter.jpg" alt="Список проєктів, відфільтрований лічильником" loading="lazy"></figure>
+        </div>
+
+        <div class="feature reveal">
+          <div class="feature-text">
+            <div class="eyebrow">Сторінка проєкту</div>
+            <h3>Усе про проєкт — на одній сторінці</h3>
+            <p>Опис, власний таймлайн, етапи з коментарями, команда за ролями і середовища з усіма посиланнями — Grafana, Azure, GitHub, CI, дизайни, runbooks.</p>
+            <ul class="checks">
+              <li>Секції посилань, які ви називаєте самі: Jira, Knowledge, Design…</li>
+              <li>Окрема команда для етапу — наприклад, інші QA на UAT2</li>
+              <li>Кнопка «Редагувати» для кожної частини; зміни не перезапишуть чужі</li>
+            </ul>
+          </div>
+          <div class="stack">
+            <figure class="shot"><img src="images/06-project.jpg" alt="Сторінка проєкту з етапами, командою і середовищами" loading="lazy"></figure>
+            <figure class="shot"><img src="images/23-project-links.jpg" alt="Секції посилань проєкту" loading="lazy"></figure>
+          </div>
+        </div>
+
+        <div class="feature rev reveal">
+          <div class="feature-text">
+            <div class="eyebrow">Нотатки</div>
+            <h3>Що кого спитати — по днях</h3>
+            <p>Стрічка днів показує, наскільки завантажений кожен день: від зеленого до червоного. Кожна нотатка прив'язана до людини й проєкту.</p>
+            <ul class="checks">
+              <li>Ключі на кшталт ATLAS-131 автоматично стають посиланнями на Jira</li>
+              <li>На сторінці людини — її відкриті нотатки: що спитати при зустрічі</li>
+              <li>Особисті нотатки можна тримати в окремому приватному репозиторії</li>
+            </ul>
+          </div>
+          <figure class="shot"><img src="images/09-notes.jpg" alt="Нотатки по днях зі стрічкою завантаженості" loading="lazy"></figure>
+        </div>
+
+        <div class="feature reveal">
+          <div class="feature-text">
+            <div class="eyebrow">Люди та пошук</div>
+            <h3>Знайдіть людину, проєкт чи посилання за секунду</h3>
+            <p>Сторінка людини показує її ролі, проєкти на таймлайні та контакти. Один пошук у шапці знаходить проєкти, людей і посилання — і відкриває їх одразу.</p>
+            <ul class="checks">
+              <li>Пошук за назвою, URL, середовищем чи проєктом</li>
+              <li>Працює з клавіатури: стрілки та Enter</li>
+            </ul>
+          </div>
+          <div class="stack">
+            <figure class="shot"><img src="images/08-person.jpg" alt="Сторінка людини з проєктами і таймлайном" loading="lazy"></figure>
+            <figure class="shot"><img src="images/10-search.jpg" alt="Глобальний пошук" loading="lazy"></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATA -->
+    <section id="data">
+      <div class="wrap">
+        <div class="data reveal">
+          <div>
+            <div class="eyebrow">Ваші дані — ваші</div>
+            <h2>Без сервера. Без бази даних. Тільки ваш GitHub.</h2>
+            <p class="sub">Усі дані — звичайні YAML-файли у репозиторії, яким володієте ви. Застосунок читає їх і комітить зміни прямо з браузера.</p>
+            <div class="perks">
+              <div class="perk">
+                <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+                <b>Повна історія змін</b><span>Кожне збереження — коміт. Хто, що і коли змінив — видно в git.</span>
+              </div>
+              <div class="perk">
+                <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+                <b>Токен лишається у вас</b><span>Зберігається в браузері й надсилається лише на api.github.com.</span>
+              </div>
+              <div class="perk">
+                <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></div>
+                <b>Можна правити руками</b><span>Прості файли: редагуйте в GitHub чи локально і пушіть як завжди.</span>
+              </div>
+              <div class="perk">
+                <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 20v-2a4 4 0 0 0-3-3.9"/></svg></div>
+                <b>Доступ — через GitHub</b><span>Хто має доступ до репозиторію, той бачить або редагує. Без окремих акаунтів.</span>
+              </div>
+            </div>
+          </div>
+          <div class="code" role="img" aria-label="Структура файлів даних у репозиторії"><div class="code-title"><i></i><i></i><i></i></div><span class="f">tracker.yaml</span>          <span class="c"># налаштування</span>
+<span class="f">stage-types.yaml</span>      <span class="c"># типи етапів</span>
+<span class="f">roles.yaml</span>            <span class="c"># ролі</span>
+<span class="f">people.yaml</span>           <span class="c"># люди</span>
+<span class="f">projects/&lt;id&gt;.yaml</span>    <span class="c"># файл на проєкт</span>
+<span class="f">notes/&lt;YYYY-MM&gt;.yaml</span>  <span class="c"># нотатки по місяцях</span>
+
+<span class="c"># stage-types.yaml</span>
+- { <span class="k">id</span>: <span class="s">discovery</span>,  <span class="k">name</span>: <span class="s">Discovery</span>,   <span class="k">color</span>: <span class="s">purple</span> }
+- { <span class="k">id</span>: <span class="s">dev</span>,        <span class="k">name</span>: <span class="s">Development</span>, <span class="k">color</span>: <span class="s">blue</span> }
+- { <span class="k">id</span>: <span class="s">acceptance</span>, <span class="k">name</span>: <span class="s">Acceptance</span>,  <span class="k">color</span>: <span class="s">orange</span> }</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROBUSTNESS -->
+    <section style="padding-top:24px">
+      <div class="wrap">
+        <div class="feature reveal">
+          <div class="feature-text">
+            <div class="eyebrow">Надійність</div>
+            <h3>Помилка у файлі не зламає трекер</h3>
+            <p>Файли правлять руками, тож одруківки трапляються. Трекер читає кожен файл настільки, наскільки це безпечно, і показує, що саме не так.</p>
+            <div class="kinds">
+              <div class="kind"><span class="dot" style="background:var(--warn)"></span><div><b>Дрібна помилка форматування</b><span>Виправлена під час читання — «Fix and commit» зберігає виправлення одним комітом.</span></div></div>
+              <div class="kind"><span class="dot" style="background:var(--bad)"></span><div><b>Деякі рядки не читаються</b><span>Решта показується, а збереження файлу на паузі — нічого не загубиться.</span></div></div>
+              <div class="kind"><span class="dot" style="background:var(--ok)"></span><div><b>Бот у GitHub Actions</b><span>Сам виправляє форматування, перевіряє зв'язки між файлами й веде issue з проблемами.</span></div></div>
+            </div>
+          </div>
+          <div class="stack">
+            <figure class="shot"><img src="images/14-data-problems.jpg" alt="Повідомлення про проблеми у файлах даних" loading="lazy"></figure>
+            <figure class="shot"><img src="images/16-data-problems-fixed.jpg" alt="Після Fix and commit" loading="lazy"></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOBILE -->
+    <section>
+      <div class="wrap feature rev reveal" style="padding:0">
+        <div class="feature-text">
+          <div class="eyebrow">Телефони та планшети</div>
+          <h3>Портфель завжди під рукою</h3>
+          <p>Увесь застосунок працює на малих екранах: меню стає шухлядою, таймлайн гортається пальцем, а стрічка нотаток свайпається.</p>
+          <ul class="checks">
+            <li>Перевірте, що сьогодні стартує, ще дорогою на роботу</li>
+            <li>Знайдіть контакт чи посилання на середовище прямо з телефона</li>
+          </ul>
+        </div>
+        <div class="phones">
+          <div class="phone"><img src="images/13-mobile-timeline.jpg" alt="Таймлайн на телефоні" loading="lazy"></div>
+          <div class="phone"><img src="images/12-mobile-notes.jpg" alt="Нотатки на телефоні" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIENCE -->
+    <section style="padding-top:96px">
+      <div class="wrap center">
+        <div class="eyebrow">Для кого</div>
+        <h2>Для команд, які ведуть багато проєктів одночасно</h2>
+        <div class="aud" style="text-align:left">
+          <div class="aud-card reveal"><div class="emoji">🧭</div><h4>Портфельні та delivery-менеджери</h4><p>Один погляд на всі проєкти, етапи й дедлайни замість зведених таблиць.</p></div>
+          <div class="aud-card reveal"><div class="emoji">🏢</div><h4>Агенції та аутсорс-команди</h4><p>Багато клієнтів, багато середовищ, люди переходять між проєктами — усе це видно на таймлайні.</p></div>
+          <div class="aud-card reveal"><div class="emoji">🛠️</div><h4>Інженерні команди</h4><p>Дані у Git, зміни комітами, ревʼю через pull request — звичний для розробників процес.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" style="padding-top:24px">
+      <div class="wrap">
+        <div class="center">
+          <div class="eyebrow">Питання</div>
+          <h2>Часті питання</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Чи потрібно щось встановлювати чи розгортати сервер?</summary>
+            <p>Ні. Projects Tracker працює в браузері і читає дані напряму з GitHub. Сервера й бази даних немає — достатньо репозиторію з YAML-файлами.</p>
+          </details>
+          <details>
+            <summary>Де зберігаються мої дані?</summary>
+            <p>У GitHub-репозиторії, яким володієте ви. Кожна зміна з трекера — це коміт, тож уся історія видна в git, а доступом керуєте через звичайні права GitHub.</p>
+          </details>
+          <details>
+            <summary>Чи можна подивитися без підключення свого репозиторію?</summary>
+            <p>Так. Live demo відкривається з публічними демо-даними в режимі лише для читання. Усі компанії, люди й посилання там вигадані.</p>
+          </details>
+          <details>
+            <summary>Як редагувати дані?</summary>
+            <p>Підключіться з GitHub-токеном з правом запису на репозиторій — і в трекері з'являться кнопки редагування. Або правте YAML-файли напряму в GitHub чи локально.</p>
+          </details>
+          <details>
+            <summary>Мої нотатки побачать колеги?</summary>
+            <p>Ні, якщо ви підключите окремий репозиторій для нотаток. Тоді проєкти й люди лишаються спільними, а нотатки читаються і пишуться лише у ваш приватний репозиторій.</p>
+          </details>
+          <details>
+            <summary>Чи є інтеграція з Jira?</summary>
+            <p>Вкажіть адресу своєї Jira в налаштуваннях — і ключі тікетів у нотатках стануть посиланнями. Логін чи токен Jira не потрібні: посилання відкриваються у вашій звичайній сесії, з SSO.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section>
+      <div class="wrap">
+        <div class="final reveal">
+          <h2>Подивіться на свій портфель по-новому</h2>
+          <p>Відкрийте live demo з прикладом портфеля на 18 проєктів — реєстрація не потрібна.</p>
+          <div class="cta">
+            <a class="btn btn-white" href="https://tracker.kosphere.com" target="_blank" rel="noopener">Відкрити live demo →</a>
+            <a class="btn btn-outline" href="https://github.com/kosphere-development/projects_tracker_demo" target="_blank" rel="noopener">Демо-дані на GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© <span id="year"></span> koSphere</span>
+      <a href="../../#products">← Усі продукти koSphere</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Theme toggle
+    const root = document.documentElement;
+    try { const t = localStorage.getItem("ks-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      root.dataset.theme = dark ? "light" : "dark";
+      try { localStorage.setItem("ks-theme", root.dataset.theme); } catch (e) {}
+    });
+
+    // Reveal on scroll
+    if ("IntersectionObserver" in window) {
+      root.classList.add("js");
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+    }
+  </script>
+  <script>window.I18N_EN={
+"Projects Tracker — koSphere": "Projects Tracker — koSphere",
+"Можливості": "Features",
+"Дані": "Data",
+"Спробувати": "Try it",
+"Перемкнути тему": "Toggle theme",
+"✦ Projects Tracker від koSphere": "✦ Projects Tracker by koSphere",
+"Весь портфель проєктів —": "Your whole project portfolio —",
+"на одному таймлайні": "on one timeline",
+"Хто над чим працює, на якому етапі кожен проєкт, що стартує чи завершується найближчими днями, де живе кожне середовище — і кого про що спитати сьогодні.": "Who works on what, which stage each project is in, what starts or ends in the coming days, where every environment lives — and whom to ask what today.",
+"Відкрити live demo →": "Open the live demo →",
+"Подивитися можливості": "See the features",
+"Без сервера": "No server",
+"Без бази даних": "No database",
+"Дані — у вашому GitHub": "Data lives in your GitHub",
+"Працює на телефоні": "Works on your phone",
+"Таймлайн Projects Tracker: кожен проєкт — рядок, кожен етап — кольорова смуга": "Projects Tracker timeline: every project a row, every stage a coloured bar",
+"Знайомо?": "Sound familiar?",
+"Коли проєктів десяток, усе розповзається": "With a dozen projects, everything drifts apart",
+"Дати — в одній таблиці, команди — в іншій, посилання на середовища — десь у wiki. Projects Tracker збирає це в одне місце.": "Dates in one spreadsheet, teams in another, environment links somewhere in the wiki. Projects Tracker brings it all into one place.",
+"«Коли в нас UAT на Atlas?»": "“When is UAT on Atlas?”",
+"Таблиця з датами застаріла ще минулого тижня, а календарі в кожного свої.": "The dates spreadsheet went stale last week, and everyone has their own calendar.",
+"Один таймлайн усіх етапів з лінією «сьогодні» і списком того, що стартує чи завершується за 14 днів.": "One timeline of every stage with a “today” line and a list of what starts or ends in the next 14 days.",
+"«Хто QA на цьому проєкті?»": "“Who's QA on this project?”",
+"Щоб дізнатися, хто за що відповідає, доводиться питати в чаті.": "To find out who's responsible for what, you have to ask in chat.",
+"Команда за ролями на кожному проєкті й навіть на окремому етапі, з контактами в один клік.": "The team by role on every project — even per stage — with contacts one click away.",
+"«Де той Grafana для PROD?»": "“Where's that Grafana for PROD?”",
+"Посилання на середовища, дашборди й пайплайни розкидані по закладках.": "Links to environments, dashboards and pipelines are scattered across bookmarks.",
+"DEV, UAT, PROD з усіма посиланнями на сторінці проєкту — і глобальний пошук по них.": "DEV, UAT and PROD with all their links on the project page — plus a global search across them.",
+"Усе, що потрібно для керування портфелем": "Everything you need to run a portfolio",
+"Таймлайн": "Timeline",
+"Бачите весь портфель з першого погляду": "See the whole portfolio at a glance",
+"Кожен проєкт — рядок, кожен етап — кольорова смуга на спільному календарі. Пройдена частина зафарбована, тож прогрес видно одразу.": "Every project is a row, every stage a coloured bar on one shared calendar. The part already behind us is drawn solid, so progress is visible instantly.",
+"Масштаб Місяць / Квартал / Рік, зум і прокрутка жестами": "Month / Quarter / Year views, zoom and scroll with gestures",
+"Перетягніть смугу, щоб змінити дати — одне збереження, один коміт": "Drag a bar to change dates — one save, one commit",
+"Фільтри за типом етапу (UAT, Go-live…) і за людиною": "Filter by stage type (UAT, Go-live…) and by person",
+"Блок «Наступні 14 днів»: що стартує й завершується найближчим часом": "“Next 14 days”: what starts and ends soon",
+"Картка етапу з датами, командою і посиланнями": "Stage card with dates, team and links",
+"Фільтр таймлайну за етапом": "Timeline filtered by stage",
+"Проєкти": "Projects",
+"Стан портфеля — у чотирьох числах": "Your portfolio in four numbers",
+"Всього проєктів, в активному етапі, стартують за 14 днів, завершуються за 14 днів. Клік по лічильнику — і таблиця показує тільки ці проєкти.": "Total projects, in an active stage, starting in 14 days, ending in 14 days. Click a counter and the table shows just those projects.",
+"Лідери проєкту — люди в основних ролях": "Project leads — the people in primary roles",
+"Поточний етап з датами і наступний етап": "Current stage with its dates, and the next one",
+"Список проєктів, відфільтрований лічильником": "Projects list filtered by a counter",
+"Сторінка проєкту": "Project page",
+"Усе про проєкт — на одній сторінці": "Everything about a project on one page",
+"Опис, власний таймлайн, етапи з коментарями, команда за ролями і середовища з усіма посиланнями — Grafana, Azure, GitHub, CI, дизайни, runbooks.": "Description, its own timeline, stages with comments, the team by role and environments with all their links — Grafana, Azure, GitHub, CI, designs, runbooks.",
+"Секції посилань, які ви називаєте самі: Jira, Knowledge, Design…": "Link sections you name yourself: Jira, Knowledge, Design…",
+"Окрема команда для етапу — наприклад, інші QA на UAT2": "A separate team per stage — say, other QA on UAT2",
+"Кнопка «Редагувати» для кожної частини; зміни не перезапишуть чужі": "An Edit button for each part; your changes never overwrite someone else's",
+"Сторінка проєкту з етапами, командою і середовищами": "Project page with stages, team and environments",
+"Секції посилань проєкту": "Project link sections",
+"Нотатки": "Notes",
+"Що кого спитати — по днях": "What to ask whom — day by day",
+"Стрічка днів показує, наскільки завантажений кожен день: від зеленого до червоного. Кожна нотатка прив'язана до людини й проєкту.": "A day strip shows how busy each day is, from green to red. Every note is tied to a person and a project.",
+"Ключі на кшталт ATLAS-131 автоматично стають посиланнями на Jira": "Keys like ATLAS-131 automatically become Jira links",
+"На сторінці людини — її відкриті нотатки: що спитати при зустрічі": "A person's page lists their open notes: what to ask next time you meet",
+"Особисті нотатки можна тримати в окремому приватному репозиторії": "Keep personal notes in a separate private repository",
+"Нотатки по днях зі стрічкою завантаженості": "Notes by day with the busyness strip",
+"Люди та пошук": "People & search",
+"Знайдіть людину, проєкт чи посилання за секунду": "Find a person, project or link in a second",
+"Сторінка людини показує її ролі, проєкти на таймлайні та контакти. Один пошук у шапці знаходить проєкти, людей і посилання — і відкриває їх одразу.": "A person's page shows their roles, their projects on a timeline and their contacts. One search box finds projects, people and links — and opens them right away.",
+"Пошук за назвою, URL, середовищем чи проєктом": "Search by name, URL, environment or project",
+"Працює з клавіатури: стрілки та Enter": "Keyboard friendly: arrows and Enter",
+"Сторінка людини з проєктами і таймлайном": "Person page with projects and timeline",
+"Глобальний пошук": "Global search",
+"Ваші дані — ваші": "Your data stays yours",
+"Без сервера. Без бази даних. Тільки ваш GitHub.": "No server. No database. Just your GitHub.",
+"Усі дані — звичайні YAML-файли у репозиторії, яким володієте ви. Застосунок читає їх і комітить зміни прямо з браузера.": "All data is plain YAML in a repository you own. The app reads it and commits changes straight from the browser.",
+"Повна історія змін": "Full change history",
+"Кожне збереження — коміт. Хто, що і коли змінив — видно в git.": "Every save is a commit. Who changed what and when is right there in git.",
+"Токен лишається у вас": "Your token stays with you",
+"Зберігається в браузері й надсилається лише на api.github.com.": "Stored in your browser and sent only to api.github.com.",
+"Можна правити руками": "Edit by hand",
+"Прості файли: редагуйте в GitHub чи локально і пушіть як завжди.": "Plain files: edit on GitHub or locally and push as usual.",
+"Доступ — через GitHub": "Access via GitHub",
+"Хто має доступ до репозиторію, той бачить або редагує. Без окремих акаунтів.": "Whoever has access to the repository can view or edit. No separate accounts.",
+"Структура файлів даних у репозиторії": "Data file layout in the repository",
+"# налаштування": "# settings",
+"# типи етапів": "# stage types",
+"# ролі": "# roles",
+"# люди": "# people",
+"# файл на проєкт": "# one file per project",
+"# нотатки по місяцях": "# notes by month",
+"Надійність": "Reliability",
+"Помилка у файлі не зламає трекер": "A typo in a file won't break the tracker",
+"Файли правлять руками, тож одруківки трапляються. Трекер читає кожен файл настільки, наскільки це безпечно, і показує, що саме не так.": "Files are edited by hand, so typos happen. The tracker reads each file as far as it safely can and shows exactly what's wrong.",
+"Дрібна помилка форматування": "A small formatting slip",
+"Виправлена під час читання — «Fix and commit» зберігає виправлення одним комітом.": "Repaired while reading — “Fix and commit” saves the fix in one commit.",
+"Деякі рядки не читаються": "Some lines can't be read",
+"Решта показується, а збереження файлу на паузі — нічого не загубиться.": "The rest is shown and saving that file is paused — nothing gets lost.",
+"Бот у GitHub Actions": "A GitHub Actions bot",
+"Сам виправляє форматування, перевіряє зв'язки між файлами й веде issue з проблемами.": "Fixes formatting by itself, checks references across files and keeps an issue listing the problems.",
+"Повідомлення про проблеми у файлах даних": "Notice about problems in data files",
+"Після Fix and commit": "After Fix and commit",
+"Телефони та планшети": "Phones & tablets",
+"Портфель завжди під рукою": "Your portfolio, always at hand",
+"Увесь застосунок працює на малих екранах: меню стає шухлядою, таймлайн гортається пальцем, а стрічка нотаток свайпається.": "The whole app works on small screens: the menu becomes a drawer, the timeline scrolls with a finger and the notes strip swipes.",
+"Перевірте, що сьогодні стартує, ще дорогою на роботу": "Check what starts today on your way to work",
+"Знайдіть контакт чи посилання на середовище прямо з телефона": "Find a contact or an environment link right from your phone",
+"Таймлайн на телефоні": "Timeline on a phone",
+"Нотатки на телефоні": "Notes on a phone",
+"Для кого": "Who it's for",
+"Для команд, які ведуть багато проєктів одночасно": "For teams running many projects at once",
+"Портфельні та delivery-менеджери": "Portfolio & delivery managers",
+"Один погляд на всі проєкти, етапи й дедлайни замість зведених таблиць.": "One view of every project, stage and deadline instead of roll-up spreadsheets.",
+"Агенції та аутсорс-команди": "Agencies & outsourcing teams",
+"Багато клієнтів, багато середовищ, люди переходять між проєктами — усе це видно на таймлайні.": "Many clients, many environments, people moving between projects — all visible on the timeline.",
+"Інженерні команди": "Engineering teams",
+"Дані у Git, зміни комітами, ревʼю через pull request — звичний для розробників процес.": "Data in Git, changes as commits, reviews via pull requests — a workflow developers already know.",
+"Питання": "Questions",
+"Часті питання": "FAQ",
+"Чи потрібно щось встановлювати чи розгортати сервер?": "Do I need to install anything or run a server?",
+"Ні. Projects Tracker працює в браузері і читає дані напряму з GitHub. Сервера й бази даних немає — достатньо репозиторію з YAML-файлами.": "No. Projects Tracker runs in the browser and reads data straight from GitHub. There's no server and no database — a repository of YAML files is all it needs.",
+"Де зберігаються мої дані?": "Where is my data stored?",
+"У GitHub-репозиторії, яким володієте ви. Кожна зміна з трекера — це коміт, тож уся історія видна в git, а доступом керуєте через звичайні права GitHub.": "In a GitHub repository you own. Every change from the tracker is a commit, so the full history is in git, and access is managed with ordinary GitHub permissions.",
+"Чи можна подивитися без підключення свого репозиторію?": "Can I try it without connecting my own repository?",
+"Так. Live demo відкривається з публічними демо-даними в режимі лише для читання. Усі компанії, люди й посилання там вигадані.": "Yes. The live demo opens with public demo data in read-only mode. All companies, people and links there are fictional.",
+"Як редагувати дані?": "How do I edit data?",
+"Підключіться з GitHub-токеном з правом запису на репозиторій — і в трекері з'являться кнопки редагування. Або правте YAML-файли напряму в GitHub чи локально.": "Connect with a GitHub token that can write to the repository and edit buttons appear in the tracker. Or edit the YAML files directly on GitHub or locally.",
+"Мої нотатки побачать колеги?": "Will my colleagues see my notes?",
+"Ні, якщо ви підключите окремий репозиторій для нотаток. Тоді проєкти й люди лишаються спільними, а нотатки читаються і пишуться лише у ваш приватний репозиторій.": "Not if you connect a separate notes repository. Projects and people stay shared, while notes are read from and written only to your private repository.",
+"Чи є інтеграція з Jira?": "Does it work with Jira?",
+"Вкажіть адресу своєї Jira в налаштуваннях — і ключі тікетів у нотатках стануть посиланнями. Логін чи токен Jira не потрібні: посилання відкриваються у вашій звичайній сесії, з SSO.": "Set your Jira address in Settings and ticket keys in notes become links. No Jira login or token is needed: links open in your usual browser session, SSO included.",
+"Подивіться на свій портфель по-новому": "See your portfolio in a new light",
+"Відкрийте live demo з прикладом портфеля на 18 проєктів — реєстрація не потрібна.": "Open the live demo with a sample portfolio of 18 projects — no sign-up needed.",
+"Демо-дані на GitHub": "Demo data on GitHub",
+"← Усі продукти koSphere": "← All koSphere products"
+};</script>
+  <script src="i18n.js"></script>
+</body>
+</html>
