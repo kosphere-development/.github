@@ -174,14 +174,47 @@
   .name-card strong { color: var(--ink); }
 
   /* products */
-  .product { display: grid; gap: 28px; }
-  @media (min-width: 900px) { .product { grid-template-columns: 1fr 1.4fr; align-items: start; } }
-  .modules { display: grid; gap: 12px; }
-  @media (min-width: 560px) { .modules { grid-template-columns: 1fr 1fr; } }
-  .module { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--bg); }
-  .module b { font-size: 16px; display: block; margin-bottom: 2px; }
-  .module span { color: var(--ink-soft); font-size: 15px; }
-  .module code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 12px; margin-top: -16px; }
+  .jump a {
+    display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--bg-elev);
+    text-decoration: none; font-weight: 700; font-size: 15px;
+  }
+  .jump a:hover { border-color: color-mix(in srgb, var(--blue) 50%, var(--line)); }
+  .jump img, .mini-tracker { width: 28px; height: 28px; border-radius: 8px; }
+  .mini-tracker { display: inline-block; background: var(--grad); }
+
+  .app-grid { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 900px) {
+    .app-grid { grid-template-columns: 1fr 1.5fr; gap: 64px; }
+    .app.flip .app-visual { order: 2; }
+  }
+  .app-visual {
+    position: relative; aspect-ratio: 1; max-width: 360px; width: 100%; justify-self: center;
+    display: grid; place-items: center; border-radius: 32px;
+    background: var(--bg-elev); border: 1px solid var(--line); box-shadow: var(--card-shadow); overflow: hidden;
+  }
+  .app-visual::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 25% 25%, var(--glow1), transparent 60%),
+                radial-gradient(circle at 80% 80%, var(--glow2), transparent 60%);
+  }
+  .app-icon {
+    position: relative; width: 52%; height: auto; aspect-ratio: 1; border-radius: 23%;
+    box-shadow: 0 18px 40px rgba(0,0,0,.28);
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tag {
+    font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--ink-soft);
+  }
+  .tag.live { color: #0f9d6b; border-color: rgba(15,157,107,.35); background: rgba(15,157,107,.08); }
+  .app-lead { font-size: 19px; color: var(--ink-soft); margin: 0 0 28px; max-width: 36em; }
+  .features { list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 12px; }
+  @media (min-width: 560px) { .features { grid-template-columns: 1fr 1fr; } }
+  .features li { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--bg-elev); }
+  .features b { display: block; font-size: 15px; margin-bottom: 2px; }
+  .features li > span { color: var(--ink-soft); font-size: 15px; }
 
   /* cta band */
   .band {
@@ -315,68 +348,156 @@
   <!-- PRODUCTS -->
   <section class="block" id="products">
     <div class="wrap">
-      <p class="kicker"><span lang="en">On the roadmap</span><span lang="uk">У планах</span></p>
+      <p class="kicker"><span lang="en">Our products</span><span lang="uk">Наші продукти</span></p>
       <h2>
-        <span lang="en">Products we are shaping.</span>
-        <span lang="uk">Продукти, які ми готуємо.</span>
+        <span lang="en">What we have shipped so far.</span>
+        <span lang="uk">Що ми вже створили.</span>
       </h2>
       <p class="sub">
-        <span lang="en">Early concepts. Follow us on GitHub to see them grow.</span>
-        <span lang="uk">Ранні концепції. Стежте за нами на GitHub, щоб бачити, як вони ростуть.</span>
+        <span lang="en">Two apps for Apple devices and one web service for teams.</span>
+        <span lang="uk">Два застосунки для пристроїв Apple і один вебсервіс для команд.</span>
       </p>
+      <nav class="jump" aria-label="Products">
+        <a href="#debit-credit"><img src="assets/apps/debit-credit.svg" alt="" width="28" height="28">Debit Credit</a>
+        <a href="#vocabulary"><img src="assets/apps/vocabulary.svg" alt="" width="28" height="28">Vocabulary</a>
+        <a href="#tracker"><span class="mini-tracker" aria-hidden="true"></span>Projects Tracker</a>
+      </nav>
+    </div>
+  </section>
 
-      <div class="card" style="margin-bottom:20px">
-        <div class="product">
-          <div>
-            <h3 style="font-size:28px">koViewer Suite</h3>
-            <p>
-              <span lang="en">A family of AI code review tools. Each module closes one specific pain for a developer or a business, together they act like a virtual CTO.</span>
-              <span lang="uk">Лінійка AI-інструментів для перевірки коду. Кожен модуль закриває конкретний біль розробника чи бізнесу, а разом вони працюють як віртуальний CTO.</span>
-            </p>
-          </div>
-          <div class="modules">
-            <div class="module"><b><code>ko secure</code></b>
-              <span lang="en">Finds leaked keys, SQL injections and vulnerable dependencies.</span>
-              <span lang="uk">Знаходить витоки ключів, SQL-ін'єкції та вразливі залежності.</span></div>
-            <div class="module"><b><code>ko speed</code></b>
-              <span lang="en">Spots heavy database queries, extra re-renders and memory leaks.</span>
-              <span lang="uk">Шукає важкі запити до БД, зайві ререндери та витоки пам'яті.</span></div>
-            <div class="module"><b><code>ko mentor</code></b>
-              <span lang="en">Explains to juniors <em>why</em> code is bad, with links to the docs.</span>
-              <span lang="uk">Пояснює джунам, <em>чому</em> код поганий, і дає посилання на документацію.</span></div>
-            <div class="module"><b><code>ko doc</code></b>
-              <span lang="en">Writes READMEs and API documentation from your code.</span>
-              <span lang="uk">Пише README та API-документацію на основі коду.</span></div>
-            <div class="module"><b><code>ko debt</code></b>
-              <span lang="en">Highlights code that has grown too complex to maintain.</span>
-              <span lang="uk">Підсвічує ділянки коду, що стали надто складними.</span></div>
-          </div>
+  <!-- DEBIT CREDIT -->
+  <section class="block app" id="debit-credit">
+    <div class="wrap app-grid">
+      <div class="app-visual" style="--glow1: rgba(50,215,75,.35); --glow2: rgba(255,107,107,.35)">
+        <img class="app-icon" src="assets/apps/debit-credit.svg" alt="Debit Credit app icon" width="200" height="200">
+      </div>
+      <div>
+        <div class="tags">
+          <span class="tag">iPhone · iPad · Mac</span>
+          <span class="tag live"><span lang="en">In TestFlight</span><span lang="uk">У TestFlight</span></span>
+        </div>
+        <h2>Debit Credit</h2>
+        <p class="app-lead">
+          <span lang="en">Budget and expenses with as little typing as possible. Expenses land in the right category, budgets keep an eye on your limits, and reports show where your money goes.</span>
+          <span lang="uk">Облік витрат і бюджети без зайвих рухів. Витрати потрапляють у потрібні категорії, бюджети стежать за лімітами, а звіти показують, куди йдуть гроші.</span>
+        </p>
+        <ul class="features">
+          <li><b><span lang="en">Apple Pay logs expenses for you</span><span lang="uk">Apple Pay записує витрати сам</span></b>
+            <span lang="en">Every payment adds its amount and payee, and payee rules pick the category.</span>
+            <span lang="uk">Кожна оплата додає суму й отримувача, а правила підставляють категорію.</span></li>
+          <li><b><span lang="en">Receipt scanning</span><span lang="uk">Сканування чеків</span></b>
+            <span lang="en">Recognised on your device, with a category for every item.</span>
+            <span lang="uk">Розпізнається на пристрої, кожна позиція отримує свою категорію.</span></li>
+          <li><b><span lang="en">Budgets that warn in time</span><span lang="uk">Бюджети з попередженнями</span></b>
+            <span lang="en">A notification at 80% and at 100% of the limit.</span>
+            <span lang="uk">Сповіщення на 80% і на 100% ліміту.</span></li>
+          <li><b><span lang="en">Any currency</span><span lang="uk">Будь-які валюти</span></b>
+            <span lang="en">Cards and cash in hryvnias, dollars, euros and more, with automatic rates.</span>
+            <span lang="uk">Картки й готівка в гривнях, доларах, євро та інших валютах з автоматичними курсами.</span></li>
+          <li><b><span lang="en">iCloud sync and shared accounts</span><span lang="uk">iCloud і спільні рахунки</span></b>
+            <span lang="en">The same data on every device, and accounts you can share with family.</span>
+            <span lang="uk">Однакові дані на всіх пристроях і рахунки, якими можна поділитися з родиною.</span></li>
+          <li><b><span lang="en">Private by design</span><span lang="uk">Приватність</span></b>
+            <span lang="en">No ads, no analytics, no tracking. Your records stay in your own iCloud.</span>
+            <span lang="uk">Без реклами, аналітики й відстеження. Записи лишаються у вашому iCloud.</span></li>
+        </ul>
+        <div class="cta">
+          <a class="btn" href="https://kosphere-development.github.io/ios_apps/debit-credit/" rel="noopener">
+            <span lang="en">App page</span><span lang="uk">Сторінка застосунку</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="card">
-        <div class="product">
-          <div>
-            <h3 style="font-size:28px">Orbit</h3>
-            <p>
-              <span lang="en">Project management where everything is a document.</span>
-              <span lang="uk">Керування проєктами, де все є документом.</span>
-            </p>
-          </div>
-          <div class="modules">
-            <div class="module"><b><span lang="en">Git-backed</span><span lang="uk">На основі git</span></b>
-              <span lang="en">Configuration lives in your private repository, so every change has a history.</span>
-              <span lang="uk">Конфігурація лежить у вашому приватному репозиторії, тож кожна зміна має історію.</span></div>
-            <div class="module"><b><span lang="en">Access control</span><span lang="uk">Права доступу</span></b>
-              <span lang="en">Hand out permissions to your team the way you already do in git.</span>
-              <span lang="uk">Роздавайте права команді так само, як ви вже робите це в git.</span></div>
-            <div class="module"><b>Timeline</b>
-              <span lang="en">Projects, milestones and risk status on one screen.</span>
-              <span lang="uk">Проєкти, етапи й ризики на одному екрані.</span></div>
-            <div class="module"><b><span lang="en">Environments</span><span lang="uk">Оточення</span></b>
-              <span lang="en">Staging and production, with links to code, docs, design and secrets.</span>
-              <span lang="uk">Staging і production з посиланнями на код, документи, дизайн і секрети.</span></div>
-          </div>
+  <!-- VOCABULARY -->
+  <section class="block app flip" id="vocabulary">
+    <div class="wrap app-grid">
+      <div class="app-visual" style="--glow1: rgba(255,226,122,.35); --glow2: rgba(35,68,92,.55)">
+        <img class="app-icon" src="assets/apps/vocabulary.svg" alt="Vocabulary app icon" width="200" height="200">
+      </div>
+      <div>
+        <div class="tags">
+          <span class="tag">iPhone · iPad · Mac</span>
+          <span class="tag"><span lang="en">In development</span><span lang="uk">У розробці</span></span>
+        </div>
+        <h2>Vocabulary</h2>
+        <p class="app-lead">
+          <span lang="en">A personal vocabulary for anyone learning a language. Meet a new word in a book, save it without leaving the page, and practise until you use it without thinking.</span>
+          <span lang="uk">Особистий словник для всіх, хто вчить мову. Зустріли нове слово в книжці — збережіть його, не виходячи зі сторінки, і тренуйте, доки не вживатимете його не замислюючись.</span>
+        </p>
+        <ul class="features">
+          <li><b><span lang="en">Save through Share</span><span lang="uk">Збереження через «Поділитися»</span></b>
+            <span lang="en">Select a word in any app and save it with its translation in one step.</span>
+            <span lang="uk">Виділіть слово в будь-якому застосунку і збережіть його з перекладом в один крок.</span></li>
+          <li><b><span lang="en">Translation on your device</span><span lang="uk">Переклад на пристрої</span></b>
+            <span lang="en">Apple Translation suggests a translation that you can always edit.</span>
+            <span lang="uk">Apple Translation пропонує переклад, який завжди можна змінити.</span></li>
+          <li><b><span lang="en">Examples with Apple Intelligence</span><span lang="uk">Приклади з Apple Intelligence</span></b>
+            <span lang="en">Simple sentences for each meaning of a word, where the device supports it.</span>
+            <span lang="uk">Прості речення для кожного значення слова, де пристрій це підтримує.</span></li>
+          <li><b><span lang="en">Practice towards real use</span><span lang="uk">Тренування до живого вжитку</span></b>
+            <span lang="en">Three steps, from meaning to word to your own phrases.</span>
+            <span lang="uk">Три кроки: від значення до слова і до власних фраз.</span></li>
+          <li><b><span lang="en">Any language</span><span lang="uk">Будь-яка мова</span></b>
+            <span lang="en">No ready-made course: you collect your own words in the languages you learn.</span>
+            <span lang="uk">Без готових курсів: ви збираєте власні слова мовами, які вчите.</span></li>
+          <li><b><span lang="en">Your words stay yours</span><span lang="uk">Ваші слова — лише ваші</span></b>
+            <span lang="en">No account, no server, no analytics.</span>
+            <span lang="uk">Без облікового запису, сервера й аналітики.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS TRACKER -->
+  <section class="block app" id="tracker">
+    <div class="wrap app-grid">
+      <div class="app-visual" style="--glow1: rgba(25,195,230,.35); --glow2: rgba(214,58,214,.35)">
+        <svg class="app-icon" viewBox="0 0 200 200" role="img" aria-label="Projects Tracker icon">
+          <defs><linearGradient id="trk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19c3e6"/><stop offset=".4" stop-color="#2f5bff"/><stop offset=".75" stop-color="#7b3cf0"/><stop offset="1" stop-color="#d63ad6"/></linearGradient></defs>
+          <rect width="200" height="200" rx="44" fill="url(#trk)"/>
+          <g fill="#fff"><rect x="40" y="56" width="74" height="18" rx="9"/><rect x="72" y="91" width="88" height="18" rx="9" opacity=".85"/><rect x="52" y="126" width="62" height="18" rx="9" opacity=".7"/></g>
+          <rect x="128" y="44" width="4" height="112" rx="2" fill="#fff" opacity=".55"/>
+        </svg>
+      </div>
+      <div>
+        <div class="tags">
+          <span class="tag">Web · SaaS</span>
+          <span class="tag live"><span lang="en">Live</span><span lang="uk">Працює</span></span>
+        </div>
+        <h2>Projects Tracker</h2>
+        <p class="app-lead">
+          <span lang="en">A project tracker with no server and no database. Dashboard, timeline, people and environments for your company, edited right in the browser.</span>
+          <span lang="uk">Трекер проєктів без сервера й бази даних. Дашборд, таймлайн, люди й оточення вашої компанії, які редагуються просто в браузері.</span>
+        </p>
+        <ul class="features">
+          <li><b><span lang="en">Everything is a document</span><span lang="uk">Усе є документом</span></b>
+            <span lang="en">Projects, people and roles are YAML files in a GitHub repository you own.</span>
+            <span lang="uk">Проєкти, люди й ролі — це YAML-файли у вашому власному репозиторії GitHub.</span></li>
+          <li><b><span lang="en">Full history</span><span lang="uk">Повна історія</span></b>
+            <span lang="en">Every edit is a commit, so you see who changed what and when.</span>
+            <span lang="uk">Кожна зміна — коміт, тож видно, хто, що й коли змінив.</span></li>
+          <li><b>Timeline</b>
+            <span lang="en">Drag stages to move them and drag edges to change dates.</span>
+            <span lang="uk">Перетягуйте етапи, щоб посунути їх, і краї, щоб змінити дати.</span></li>
+          <li><b><span lang="en">Access through GitHub</span><span lang="uk">Доступ через GitHub</span></b>
+            <span lang="en">Read-only or editing rights come from your repository permissions.</span>
+            <span lang="uk">Право читати чи редагувати визначають права на репозиторій.</span></li>
+          <li><b><span lang="en">Notes with Jira links</span><span lang="uk">Нотатки з посиланнями на Jira</span></b>
+            <span lang="en">Personal notes by day, where ticket keys become links.</span>
+            <span lang="uk">Особисті нотатки по днях, де ключі задач стають посиланнями.</span></li>
+          <li><b><span lang="en">Your token stays with you</span><span lang="uk">Токен лишається у вас</span></b>
+            <span lang="en">Stored only in your browser and sent only to GitHub.</span>
+            <span lang="uk">Зберігається лише у вашому браузері й надсилається лише до GitHub.</span></li>
+        </ul>
+        <div class="cta">
+          <a class="btn primary" href="https://tracker.kosphere.com/?repo=kosphere-development/projects_tracker_demo" rel="noopener">
+            <span lang="en">Try the demo</span><span lang="uk">Спробувати демо</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="btn" href="https://tracker.kosphere.com/" rel="noopener">tracker.kosphere.com</a>
         </div>
       </div>
     </div>
