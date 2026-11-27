@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Debit Credit — бюджет і витрати | koSphere</title>
+  <meta name="description" content="Debit Credit — облік витрат і бюджети для iPhone, iPad і Mac. Apple Pay записує витрати сам, чеки розкладаються по категоріях, бюджети попереджають вчасно.">
+  <meta property="og:title" content="Debit Credit — знайте, куди йдуть гроші">
+  <meta property="og:description" content="Покупки з Apple Pay записуються самі, чек розкладається по категоріях, а бюджет попереджає ще до перевитрати.">
+  <meta property="og:image" content="https://kosphere.com/apps/debitandcredit/screenshots/web/en/1.jpg">
+  <link rel="icon" href="icon/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f7fb;
+      --surface: #ffffff;
+      --surface-2: #f0f0f7;
+      --text: #12121a;
+      --muted: #5c5c70;
+      --border: #e4e4ee;
+      --accent: #16a34a;
+      --accent-2: #5b4fd8;
+      --accent-soft: rgba(22, 163, 74, .10);
+      --ok: #1f9d55;
+      --warn: #d97706;
+      --bad: #dc2626;
+      --code-bg: #12121c;
+      --code-text: #d8d8ec;
+      --shadow: 0 1px 2px rgba(18,18,26,.04), 0 12px 32px rgba(18,18,26,.08);
+      --glow: rgba(60, 120, 200, .18);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0d0d18; --surface: #16162a; --surface-2: #1d1d36; --text: #f0f0f7; --muted: #9a9ab0;
+        --border: #2a2a3a; --accent: #32d74b; --accent-2: #8b7bff; --accent-soft: rgba(50,215,75,.14);
+        --ok: #3ccf7f; --warn: #f59e0b; --bad: #f87171; --code-bg: #0a0a12; --code-text: #d8d8ec;
+        --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.4); --glow: rgba(90,140,255,.22);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0d0d18; --surface: #16162a; --surface-2: #1d1d36; --text: #f0f0f7; --muted: #9a9ab0;
+      --border: #2a2a3a; --accent: #32d74b; --accent-2: #8b7bff; --accent-soft: rgba(50,215,75,.14);
+      --ok: #3ccf7f; --warn: #f59e0b; --bad: #f87171; --code-bg: #0a0a12; --code-text: #d8d8ec;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.4); --glow: rgba(90,140,255,.22);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; text-decoration: none; white-space: nowrap; }
+    .logo-mark { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; color: #fff; font-size: 15px; }
+    .logo small { font-weight: 500; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .theme-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); width: 36px; height: 36px; border-radius: 10px; cursor: pointer; font-size: 16px; flex: none; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 15px;
+      text-decoration: none; border: 1px solid transparent; transition: transform .15s, box-shadow .15s; white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 8px 24px var(--glow); }
+    .btn-ghost { background: var(--surface); border-color: var(--border); }
+    .btn-sm { padding: 8px 14px; font-size: 14px; border-radius: 10px; }
+
+    /* Hero */
+    .hero { position: relative; padding: 80px 0 40px; text-align: center; }
+    .hero::before {
+      content: ""; position: absolute; inset: -120px 0 auto; height: 620px; z-index: -1;
+      background: radial-gradient(60% 50% at 50% 30%, var(--glow), transparent 70%);
+    }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; }
+    .hero h1 { font-size: clamp(36px, 6.4vw, 68px); line-height: 1.06; letter-spacing: -0.035em; margin: 20px auto 20px; max-width: 900px; font-weight: 800; }
+    .grad { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero .lead { font-size: clamp(16px, 2vw, 20px); color: var(--muted); max-width: 680px; margin: 0 auto 32px; }
+    .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-top: 28px; font-size: 14px; color: var(--muted); }
+    .chips span::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+
+    .browser {
+      margin: 56px auto 0; max-width: 1080px; border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--surface);
+      box-shadow: 0 30px 80px -20px var(--glow), var(--shadow);
+    }
+    .browser-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+    .browser-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--border); }
+    .browser-bar i:nth-child(1) { background: #ff5f57; } .browser-bar i:nth-child(2) { background: #febc2e; } .browser-bar i:nth-child(3) { background: #28c840; }
+    .browser-bar .url { margin-left: 12px; flex: 1; max-width: 340px; font-size: 12px; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 7px; padding: 3px 10px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .browser img { display: block; width: 100%; height: auto; }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .eyebrow { font-size: 13px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
+    h2 { font-size: clamp(28px, 4.2vw, 44px); letter-spacing: -0.025em; line-height: 1.12; margin: 10px 0 14px; }
+    .center { text-align: center; }
+    .sub { color: var(--muted); font-size: 17px; max-width: 640px; margin: 0; }
+    .center .sub { margin: 0 auto; }
+
+    /* Pains */
+    .pains { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; margin-top: 40px; }
+    .pain { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; }
+    .pain .q { font-weight: 700; font-size: 17px; margin: 12px 0 8px; }
+    .pain p { margin: 0; color: var(--muted); font-size: 15px; }
+    .pain .a { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border); color: var(--text); font-size: 15px; }
+    .pain .a b { color: var(--accent); }
+    .emoji { font-size: 26px; }
+
+    /* Feature rows */
+    .feature { display: grid; grid-template-columns: 1fr 1.35fr; gap: 56px; align-items: center; padding: 40px 0; }
+    .feature.rev { grid-template-columns: 1.35fr 1fr; }
+    .feature.rev .feature-text { order: 2; }
+    .feature h3 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.02em; line-height: 1.15; margin: 8px 0 12px; }
+    .feature-text > p { color: var(--muted); margin: 0 0 18px; font-size: 16.5px; }
+    .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 15px; }
+    .checks li { display: flex; gap: 12px; }
+    .checks li::before { content: ""; flex: none; margin-top: 3px; width: 18px; height: 18px; border-radius: 6px; background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322b35a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 12px no-repeat; }
+    .shot { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); background: var(--surface); }
+    .shot img { display: block; width: 100%; height: auto; }
+    .stack { position: relative; padding-bottom: 12%; }
+    .stack .shot:nth-child(2) { position: absolute; width: 58%; right: -4%; bottom: 0; box-shadow: 0 20px 50px -10px rgba(0,0,0,.35); }
+
+    /* Data section */
+    .data {
+      background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 10%, var(--surface)), var(--surface));
+      border: 1px solid var(--border); border-radius: 28px; padding: clamp(28px, 5vw, 56px);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+    }
+    .code {
+      background: var(--code-bg); color: var(--code-text); border-radius: 16px; padding: 22px 24px;
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: 13.5px; line-height: 1.75;
+      overflow-x: auto; box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,.06);
+      white-space: pre;
+    }
+    .code-title { white-space: normal; }
+    .code .c { color: #6f6f8f; }
+    .code .k { color: #a5a5ff; }
+    .code .s { color: #8be0b5; }
+    .code .f { color: #ffd38a; }
+    .code-title { display: flex; gap: 6px; margin-bottom: 14px; }
+    .code-title i { width: 10px; height: 10px; border-radius: 50%; background: #333348; }
+    .perks { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 28px; }
+    .perk b { display: block; margin-bottom: 4px; font-size: 15.5px; }
+    .perk span { color: var(--muted); font-size: 14.5px; }
+    .perk .ico { width: 38px; height: 38px; border-radius: 11px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 12px; }
+    .perk .ico svg { width: 20px; height: 20px; }
+
+    /* Problem kinds */
+    .kinds { display: grid; gap: 10px; margin-top: 20px; }
+    .kind { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 14.5px; }
+    .kind .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; margin-top: 7px; }
+    .kind b { display: block; }
+    .kind span { color: var(--muted); }
+
+    /* Mobile */
+    .phones { display: flex; gap: 22px; justify-content: center; }
+    .phone { width: min(42%, 240px); border-radius: 30px; padding: 8px; background: #0b0b10; box-shadow: 0 24px 60px -16px rgba(0,0,0,.45); border: 1px solid #2a2a36; }
+    .phone img { display: block; width: 100%; border-radius: 23px; }
+    .phone:nth-child(2) { transform: translateY(36px); }
+
+    /* Audience */
+    .aud { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px; margin-top: 40px; }
+    .aud-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 26px; }
+    .aud-card h4 { margin: 14px 0 8px; font-size: 18px; }
+    .aud-card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    /* FAQ */
+    .faq { max-width: 780px; margin: 36px auto 0; display: grid; gap: 12px; }
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 0 20px; }
+    summary { cursor: pointer; list-style: none; padding: 18px 0; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 22px; line-height: 1; transition: transform .2s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { margin: 0 0 18px; color: var(--muted); }
+
+    /* Final CTA */
+    .final {
+      position: relative; overflow: hidden; text-align: center; color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-radius: 28px;
+      padding: clamp(40px, 7vw, 72px) 24px;
+    }
+    .final::after { content: ""; position: absolute; inset: auto -10% -60% -10%; height: 120%; background: radial-gradient(closest-side, rgba(255,255,255,.18), transparent); pointer-events: none; }
+    .final h2 { color: #fff; margin-top: 0; }
+    .final p { opacity: .92; max-width: 560px; margin: 0 auto 28px; font-size: 17px; }
+    .final .btn-white { background: #fff; color: #2a2a6a; }
+    .final .btn-outline { border-color: rgba(255,255,255,.5); color: #fff; }
+
+    footer { padding: 36px 0 48px; color: var(--muted); font-size: 14px; }
+    .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 24px; }
+    .foot a { text-decoration: none; } .foot a:hover { color: var(--text); }
+
+    /* Reveal on scroll (only when JS adds .js) */
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+    @media (max-width: 900px) {
+      .feature, .feature.rev, .data { grid-template-columns: 1fr; gap: 28px; }
+      .feature.rev .feature-text { order: 0; }
+      .nav-links a:not(.btn) { display: none; }
+    }
+    @media (max-width: 520px) {
+      .perks { grid-template-columns: 1fr; }
+      .hero { padding-top: 48px; }
+      section { padding: 52px 0; }
+      .stack .shot:nth-child(2) { width: 70%; right: -2%; }
+    }
+  
+    /* Debit Credit additions */
+    .logo img { width: 30px; height: 30px; border-radius: 8px; }
+    .hero-phones { display: flex; justify-content: center; align-items: flex-end; gap: clamp(10px, 3vw, 28px); margin-top: 56px; }
+    .hero-phones .phone { width: min(28%, 190px); }
+    .hero-phones .phone:nth-child(2) { transform: translateY(-24px); width: min(32%, 220px); }
+    .phone { padding: 6px; }
+    .phone img { border-radius: 24px; }
+    .phone-solo { display: flex; justify-content: center; }
+    .phone-solo .phone { width: min(70%, 260px); transform: none; }
+    .phone-solo a { display: block; cursor: zoom-in; }
+    .feature { grid-template-columns: 1.2fr 1fr; }
+    .feature.rev { grid-template-columns: 1fr 1.2fr; }
+    .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 18px; margin-top: 40px; }
+    .more .perk { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; }
+    .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 860px; margin: 40px auto 0; text-align: left; }
+    .plan { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px; }
+    .plan.pro { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); box-shadow: 0 20px 60px -24px var(--glow); }
+    .plan h3 { margin: 0 0 4px; font-size: 22px; }
+    .plan .price { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+    .plan .checks { font-size: 15px; }
+    .note { color: var(--muted); font-size: 14.5px; max-width: 700px; margin: 24px auto 0; }
+    .policy { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    @media (max-width: 720px) { .plans { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .nav-links .btn { display: none; } }
+
+    /* Lightbox (lightbox.js) */
+    .lightbox { border: 0; padding: 0; margin: 0; max-width: none; max-height: none; width: 100vw; height: 100vh; height: 100dvh; background: rgba(0,0,0,.92); color: #fff; outline: none; }
+    .lightbox[open] { display: flex; align-items: center; justify-content: center; }
+    .lightbox::backdrop { background: rgba(0,0,0,.92); }
+    .lightbox figure { margin: 0; flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 8px 16px; min-width: 0; }
+    .lightbox img { display: block; width: auto; height: auto; object-fit: contain; border-radius: 16px; max-width: calc(100vw - 132px); max-height: calc(100dvh - 110px); }
+    .lightbox figcaption { margin-top: 10px; color: #d0d0d8; font-size: .95rem; text-align: center; white-space: pre; }
+    .lightbox button { background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 50%; width: 44px; height: 44px; font-size: 28px; line-height: 44px; padding: 0; cursor: pointer; flex: 0 0 auto; }
+    .lightbox button:hover { background: rgba(255,255,255,.24); }
+    .lightbox .lb-prev { margin-left: 8px; } .lightbox .lb-next { margin-right: 8px; }
+    .lightbox .lb-close { position: absolute; top: 12px; right: 12px; }
+    @media (max-width: 639px) { .lightbox img { max-width: calc(100vw - 16px); } .lightbox .lb-prev, .lightbox .lb-next { display: none; } }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="../../" class="logo"><img src="icon/icon.svg" alt="" width="30" height="30">Debit Credit</a>
+      <nav class="nav-links">
+        <a href="#features">Можливості</a>
+        <a href="#pro">Pro</a>
+        <a href="#privacy">Приватність</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="mailto:kosphere.development.debitcredit@gmail.com">Написати нам</a>
+        <button class="theme-btn" id="themeBtn" aria-label="Перемкнути тему">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <div class="hero">
+      <div class="wrap">
+        <span class="pill">✦ Debit Credit від koSphere · зараз у TestFlight</span>
+        <h1>Знайте, куди йдуть гроші, — <span class="grad">без ручного введення</span></h1>
+        <p class="lead">Покупки з Apple Pay записуються самі, чек розкладається по категоріях, а бюджет попереджає ще до перевитрати. Для iPhone, iPad і Mac.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#features">Подивитися можливості →</a>
+          <a class="btn btn-ghost" href="#pro">Безкоштовно і Pro</a>
+        </div>
+        <div class="chips">
+          <span>Записи з Apple Pay</span><span>Чеки на пристрої</span><span>Синхронізація через iCloud</span><span>Без реклами й відстеження</span>
+        </div>
+        <div class="hero-phones">
+          <div class="phone"><img src="screenshots/web/en/2.jpg" alt="Витрата з Apple Pay у списку транзакцій" width="660" height="1434"></div>
+          <div class="phone"><img src="screenshots/web/en/1.jpg" alt="Транзакції за категоріями" width="660" height="1434"></div>
+          <div class="phone"><img src="screenshots/web/en/4.jpg" alt="Бюджети з лімітами" width="660" height="1434"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAINS -->
+    <section>
+      <div class="wrap center">
+        <div class="eyebrow">Знайомо?</div>
+        <h2>Більшість застосунків для бюджету здаються, щойно ви забули записати каву</h2>
+        <p class="sub">Debit Credit записує за вас і нагадує вчасно, тож облік не розвалюється за тиждень.</p>
+        <div class="pains" style="text-align:left">
+          <div class="pain reveal">
+            <div class="emoji">☕️</div>
+            <div class="q">«Знову забув записати покупку»</div>
+            <p>Вносити кожну витрату вручну набридає вже на другий день.</p>
+            <div class="a"><b>→</b> Кожна оплата Apple Pay сама потрапляє в застосунок із сумою й отримувачем.</div>
+          </div>
+          <div class="pain reveal">
+            <div class="emoji">🧾</div>
+            <div class="q">«Один чек — п'ять категорій»</div>
+            <p>У супермаркеті ви купили продукти, корм і побутову хімію, а записали все як «Продукти».</p>
+            <div class="a"><b>→</b> Скануйте чек, і кожна позиція отримає свою категорію.</div>
+          </div>
+          <div class="pain reveal">
+            <div class="emoji">🎯</div>
+            <div class="q">«Бюджет скінчився, а я й не помітив»</div>
+            <p>Про перевитрату дізнаєтесь наприкінці місяця, коли вже пізно.</p>
+            <div class="a"><b>→</b> Сповіщення на 80% і на 100% ліміту, поки ще можна щось змінити.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" style="padding-top:24px">
+      <div class="wrap">
+        <div class="center">
+          <div class="eyebrow">Можливості</div>
+          <h2>Облік, який веде себе сам</h2>
+        </div>
+
+        <div class="feature reveal">
+          <div class="feature-text">
+            <div class="eyebrow">Apple Pay</div>
+            <h3>Витрати з Apple Pay записуються самі</h3>
+            <p>Один раз налаштуйте автоматизацію в «Командах», і далі кожна оплата Apple Pay потрапляє в застосунок із сумою та отримувачем.</p>
+            <ul class="checks">
+              <li>Правила для отримувачів самі підставляють категорію</li>
+              <li>Нічого не треба вводити вручну</li>
+              <li>Працює безкоштовно</li>
+            </ul>
+          </div>
+          <div class="phone-solo shots"><div class="phone"><a href="screenshots/iphone/en/2.png"><img src="screenshots/web/en/2.jpg" alt="Витрата з Apple Pay у списку транзакцій" loading="lazy" width="660" height="1434"></a></div></div>
+        </div>
+
+        <div class="feature rev reveal">
+          <div class="feature-text">
+            <div class="eyebrow">Чеки</div>
+            <h3>Один чек — кожна позиція на своєму місці</h3>
+            <p>Скануйте чек камерою або додайте з «Фото» чи «Файлів». Він розпізнається просто на пристрої, а кожна позиція отримує свою категорію.</p>
+            <ul class="checks">
+              <li>Одна покупка розділяється на продукти, товари для тварин і решту</li>
+              <li>Чек не залишає ваш пристрій</li>
+              <li>Одну транзакцію можна розділити на кілька категорій</li>
+            </ul>
+          </div>
+          <div class="phone-solo shots"><div class="phone"><a href="screenshots/iphone/en/3.png"><img src="screenshots/web/en/3.jpg" alt="Чек, розділений за категоріями" loading="lazy" width="660" height="1434"></a></div></div>
+        </div>
+
+        <div class="feature reveal">
+          <div class="feature-text">
+            <div class="eyebrow">Категорії</div>
+            <h3>Кожна покупка — у правильній категорії</h3>
+            <p>Готовий набір категорій і підкатегорій, який легко змінити під себе: назви, іконки, кольори.</p>
+            <ul class="checks">
+              <li>Підкатегорії для точного обліку</li>
+              <li>Пошук і фільтри за рахунком, категорією й періодом</li>
+            </ul>
+          </div>
+          <div class="phone-solo shots"><div class="phone"><a href="screenshots/iphone/en/1.png"><img src="screenshots/web/en/1.jpg" alt="Транзакції за категоріями" loading="lazy" width="660" height="1434"></a></div></div>
+        </div>
+
+        <div class="feature rev reveal">
+          <div class="feature-text">
+            <div class="eyebrow">Бюджети</div>
+            <h3>Бюджети, які попереджають вчасно</h3>
+            <p>Ліміти на тиждень, місяць, рік або власний період, для всіх витрат чи окремих категорій.</p>
+            <ul class="checks">
+              <li>Сповіщення на 80% і на 100% ліміту</li>
+              <li>Видно, скільки лишилося до кінця періоду</li>
+            </ul>
+          </div>
+          <div class="phone-solo shots"><div class="phone"><a href="screenshots/iphone/en/4.png"><img src="screenshots/web/en/4.jpg" alt="Бюджети з лімітами" loading="lazy" width="660" height="1434"></a></div></div>
+        </div>
+
+        <div class="feature reveal">
+          <div class="feature-text">
+            <div class="eyebrow">Звіти</div>
+            <h3>Видно, куди йдуть гроші</h3>
+            <p>Діаграми за категоріями, доходи проти витрат і динаміка за місяцями показують, на що йде найбільше і як змінюються звички.</p>
+            <ul class="checks">
+              <li>Звіт за будь-який період</li>
+              <li>«Динаміка» по місяцях у Pro</li>
+            </ul>
+          </div>
+          <div class="phone-solo shots"><div class="phone"><a href="screenshots/iphone/en/5.png"><img src="screenshots/web/en/5.jpg" alt="Звіт про витрати" loading="lazy" width="660" height="1434"></a></div></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MORE -->
+    <section style="padding-top:24px">
+      <div class="wrap center">
+        <div class="eyebrow">І ще</div>
+        <h2>Усе, що потрібно для особистих фінансів</h2>
+        <div class="more" style="text-align:left">
+          <div class="perk reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 1-3 2.2 0 3 6 1.6 6 4.6 0 1.2-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v1.5M12 16.5V18"/></svg></div><b>Будь-які валюти</b><span>Картки й готівка в гривнях, доларах, євро та інших валютах. Курси оновлюються самі: НБУ для гривні, ExchangeRate-API для інших.</span></div>
+          <div class="perk reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></div><b>Перекази</b><span>Перекази між власними рахунками, зокрема з обміном валют, не спотворюють ні доходи, ні витрати.</span></div>
+          <div class="perk reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-4M4 4v4h4M4 13a8 8 0 0 0 14.9 4M20 20v-4h-4"/></svg></div><b>Регулярні платежі</b><span>Підписки, оренда, зарплата. Нагадування в день платежу, підтвердження одним натисканням і сума на місяць та рік.</span></div>
+          <div class="perk reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h7l2 2h9v10H3z"/></svg></div><b>Свої категорії</b><span>Перейменовуйте, додавайте підкатегорії, обирайте іконки й кольори.</span></div>
+          <div class="perk reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.75 4.75 0 0 1-.5 9.5z"/></svg></div><b>Синхронізація через iCloud</b><span>Однакові дані на iPhone, iPad і Mac з тим самим обліковим записом Apple. Без реєстрації.</span></div>
+          <div class="perk reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 20v-2a4 4 0 0 0-3-3.9"/></svg></div><b>Спільні рахунки</b><span>З Pro можна поділитися рахунком з родиною через iCloud. Приєднатися до спільного рахунку можна безкоштовно.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRO -->
+    <section id="pro">
+      <div class="wrap center">
+        <div class="eyebrow">Ціни</div>
+        <h2>Безкоштовно і Pro</h2>
+        <p class="sub">Усе основне безкоштовне. Pro — необов'язкова підписка на місяць або на рік через App Store.</p>
+        <div class="plans">
+          <div class="plan reveal">
+            <h3>Безкоштовно</h3>
+            <p class="price">Назавжди</p>
+            <ul class="checks">
+              <li>Записи з Apple Pay, iCloud, категорії, перекази</li>
+              <li>2 власні рахунки</li>
+              <li>1 бюджет</li>
+              <li>3 регулярні платежі</li>
+              <li>5 збережених чеків на місяць на пристрій</li>
+              <li>Звіти за цей і минулий місяць</li>
+              <li>Приєднання до спільного рахунку</li>
+            </ul>
+          </div>
+          <div class="plan pro reveal">
+            <h3>Debit Credit Pro</h3>
+            <p class="price">Місяць або рік · 7 днів безкоштовно для нових підписників</p>
+            <ul class="checks">
+              <li>Усе з безкоштовної версії</li>
+              <li>Скільки завгодно рахунків, бюджетів і регулярних платежів</li>
+              <li>Сканування чеків без обмежень</li>
+              <li>Звіти за будь-який період і «Динаміка»</li>
+              <li>Спільний доступ до власних рахунків</li>
+              <li>Працює «Сімейний доступ»</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">Коли Pro завершується, нічого не видаляється: рахунки й бюджети понад обмеження лишаються видимими, але заблокованими.</p>
+      </div>
+    </section>
+
+    <!-- PRIVACY -->
+    <section id="privacy">
+      <div class="wrap">
+        <div class="data reveal">
+          <div>
+            <div class="eyebrow">Ваші дані — ваші</div>
+            <h2>Без реклами. Без аналітики. Без відстеження.</h2>
+            <p class="sub">Записи зберігаються на вашому пристрої та у вашому приватному iCloud, до якого розробник не має доступу.</p>
+            <div class="policy">
+              <a class="btn btn-ghost btn-sm" href="privacy.html">Політика конфіденційності</a>
+              <a class="btn btn-ghost btn-sm" href="privacy-en.html">Privacy Policy (English)</a>
+            </div>
+          </div>
+          <div class="perks">
+            <div class="perk reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 9-5.2M16 16l5 5M21 16l-5 5"/></svg></div><b>Без облікового запису</b><span>Не потрібно реєструватися чи придумувати пароль.</span></div>
+            <div class="perk reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></div><b>Без відстеження</b><span>Застосунок не збирає жодних даних про вас чи про те, як ви ним користуєтесь.</span></div>
+            <div class="perk reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><b>Ваш приватний iCloud</b><span>Синхронізація йде через вашу приватну базу CloudKit.</span></div>
+            <div class="perk reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><b>Мінімум мережі</b><span>Окрім iCloud — лише курси валют без особистих даних і перевірка Pro в App Store.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" style="padding-top:24px">
+      <div class="wrap">
+        <div class="center">
+          <div class="eyebrow">Питання</div>
+          <h2>Часті питання</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Як Apple Pay записує витрати автоматично?</summary>
+            <p>Через особисту автоматизацію в застосунку «Команди»: після кожної оплати Apple Pay вона передає суму й отримувача в Debit Credit. Налаштувати її потрібно один раз.</p>
+          </details>
+          <details>
+            <summary>Чи надсилаються мої чеки кудись?</summary>
+            <p>Ні. Чек розпізнається на вашому пристрої, а збережені чеки синхронізуються лише через ваш приватний iCloud.</p>
+          </details>
+          <details>
+            <summary>Чи потрібна реєстрація?</summary>
+            <p>Ні. Застосунок працює з вашим обліковим записом Apple, без окремих логінів і паролів.</p>
+          </details>
+          <details>
+            <summary>На яких пристроях працює?</summary>
+            <p>На iPhone, iPad і Mac. Дані синхронізуються між ними через iCloud. Інтерфейс українською та англійською.</p>
+          </details>
+          <details>
+            <summary>Що буде з даними, якщо Pro закінчиться?</summary>
+            <p>Нічого не видаляється. Рахунки й бюджети понад безкоштовні обмеження видно, але заблоковано, зайві регулярні платежі призупиняються, а ті, з ким ви поділилися рахунком, можуть лише переглядати його.</p>
+          </details>
+          <details>
+            <summary>Коли застосунок з'явиться в App Store?</summary>
+            <p>Зараз Debit Credit проходить тестування в TestFlight. Напишіть нам, якщо хочете долучитися до тестування.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section>
+      <div class="wrap">
+        <div class="final reveal">
+          <h2>Хочете спробувати першими?</h2>
+          <p>Debit Credit зараз у TestFlight. Напишіть нам, і ми надішлемо запрошення до тестування.</p>
+          <div class="cta">
+            <a class="btn btn-white" href="mailto:kosphere.development.debitcredit@gmail.com">Написати нам →</a>
+            <a class="btn btn-outline" href="#features">Подивитися можливості</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© <span id="year"></span> koSphere · <a href="mailto:kosphere.development.debitcredit@gmail.com">kosphere.development.debitcredit@gmail.com</a></span>
+      <a href="../../#products">← Усі продукти koSphere</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Theme toggle
+    const root = document.documentElement;
+    try { const t = localStorage.getItem("ks-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      root.dataset.theme = dark ? "light" : "dark";
+      try { localStorage.setItem("ks-theme", root.dataset.theme); } catch (e) {}
+    });
+
+    // Reveal on scroll
+    if ("IntersectionObserver" in window) {
+      root.classList.add("js");
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+    }
+  </script>
+  <script>window.I18N_EN={
+"Можливості": "Features",
+"Приватність": "Privacy",
+"Написати нам": "Contact us",
+"Перемкнути тему": "Toggle theme",
+"✦ Debit Credit від koSphere · зараз у TestFlight": "✦ Debit Credit by koSphere · now in TestFlight",
+"Знайте, куди йдуть гроші, —": "Know where your money goes, ",
+"без ручного введення": "without typing every purchase",
+"Покупки з Apple Pay записуються самі, чек розкладається по категоріях, а бюджет попереджає ще до перевитрати. Для iPhone, iPad і Mac.": "Apple Pay purchases log themselves, receipts sort into categories item by item, and budgets warn you before you overspend. For iPhone, iPad and Mac.",
+"Подивитися можливості →": "See the features →",
+"Безкоштовно і Pro": "Free and Pro",
+"Записи з Apple Pay": "Apple Pay logging",
+"Чеки на пристрої": "Receipts read on device",
+"Синхронізація через iCloud": "iCloud sync",
+"Без реклами й відстеження": "No ads, no tracking",
+"Витрата з Apple Pay у списку транзакцій": "An Apple Pay expense in the transactions list",
+"Транзакції за категоріями": "Transactions by category",
+"Бюджети з лімітами": "Budgets with limits",
+"Знайомо?": "Sound familiar?",
+"Більшість застосунків для бюджету здаються, щойно ви забули записати каву": "Most budgeting apps give up the moment you forget to log a coffee",
+"Debit Credit записує за вас і нагадує вчасно, тож облік не розвалюється за тиждень.": "Debit Credit does the logging for you and warns you in time, so your budget doesn't fall apart in a week.",
+"«Знову забув записати покупку»": "“I forgot to log it again”",
+"Вносити кожну витрату вручну набридає вже на другий день.": "Typing in every expense gets old by day two.",
+"Кожна оплата Apple Pay сама потрапляє в застосунок із сумою й отримувачем.": "Every Apple Pay payment lands in the app with its amount and payee.",
+"«Один чек — п'ять категорій»": "“One receipt, five categories”",
+"У супермаркеті ви купили продукти, корм і побутову хімію, а записали все як «Продукти».": "At the supermarket you bought groceries, pet food and cleaning stuff, and logged it all as groceries.",
+"Скануйте чек, і кожна позиція отримає свою категорію.": "Scan the receipt and every item gets its own category.",
+"«Бюджет скінчився, а я й не помітив»": "“The budget ran out and I didn't notice”",
+"Про перевитрату дізнаєтесь наприкінці місяця, коли вже пізно.": "You find out you overspent at the end of the month, when it's too late.",
+"Сповіщення на 80% і на 100% ліміту, поки ще можна щось змінити.": "A notification at 80% and at 100% of the limit, while you can still act.",
+"Облік, який веде себе сам": "Budgeting that keeps itself up to date",
+"Apple Pay": "Apple Pay",
+"Витрати з Apple Pay записуються самі": "Apple Pay logs your expenses",
+"Один раз налаштуйте автоматизацію в «Командах», і далі кожна оплата Apple Pay потрапляє в застосунок із сумою та отримувачем.": "Set up a Shortcuts automation once, and every Apple Pay payment lands in the app with its amount and payee.",
+"Правила для отримувачів самі підставляють категорію": "Payee rules fill in the category for you",
+"Нічого не треба вводити вручну": "Nothing to type by hand",
+"Працює безкоштовно": "Free for everyone",
+"Чеки": "Receipts",
+"Один чек — кожна позиція на своєму місці": "One receipt, every item sorted",
+"Скануйте чек камерою або додайте з «Фото» чи «Файлів». Він розпізнається просто на пристрої, а кожна позиція отримує свою категорію.": "Scan a receipt with the camera or add it from Photos or Files. It is read right on your device, and each line gets its own category.",
+"Одна покупка розділяється на продукти, товари для тварин і решту": "One trip splits into groceries, pet food and the rest",
+"Чек не залишає ваш пристрій": "The receipt never leaves your device",
+"Одну транзакцію можна розділити на кілька категорій": "Split one transaction across several categories",
+"Чек, розділений за категоріями": "A receipt split by category",
+"Категорії": "Categories",
+"Кожна покупка — у правильній категорії": "Every purchase in the right category",
+"Готовий набір категорій і підкатегорій, який легко змінити під себе: назви, іконки, кольори.": "A ready-made set of categories and subcategories that is easy to make your own: names, icons, colours.",
+"Підкатегорії для точного обліку": "Subcategories for precise tracking",
+"Пошук і фільтри за рахунком, категорією й періодом": "Search and filters by account, category and period",
+"Бюджети": "Budgets",
+"Бюджети, які попереджають вчасно": "Budgets that warn you in time",
+"Ліміти на тиждень, місяць, рік або власний період, для всіх витрат чи окремих категорій.": "Limits for a week, a month, a year or any period, for all spending or single categories.",
+"Сповіщення на 80% і на 100% ліміту": "Notifications at 80% and 100% of the limit",
+"Видно, скільки лишилося до кінця періоду": "See what is left until the end of the period",
+"Звіти": "Reports",
+"Видно, куди йдуть гроші": "See where the money goes",
+"Діаграми за категоріями, доходи проти витрат і динаміка за місяцями показують, на що йде найбільше і як змінюються звички.": "Charts by category, income against expenses and month-by-month trends show what costs you most and how your habits change.",
+"Звіт за будь-який період": "A report for any period",
+"«Динаміка» по місяцях у Pro": "Month-by-month Trends with Pro",
+"Звіт про витрати": "A spending report",
+"І ще": "And more",
+"Усе, що потрібно для особистих фінансів": "Everything personal finance needs",
+"Будь-які валюти": "Any currency",
+"Картки й готівка в гривнях, доларах, євро та інших валютах. Курси оновлюються самі: НБУ для гривні, ExchangeRate-API для інших.": "Cards and cash in hryvnias, dollars, euros and more. Rates update by themselves: the National Bank of Ukraine for the hryvnia, ExchangeRate-API for the rest.",
+"Перекази": "Transfers",
+"Перекази між власними рахунками, зокрема з обміном валют, не спотворюють ні доходи, ні витрати.": "Moving money between your own accounts, even with currency exchange, never distorts income or expenses.",
+"Регулярні платежі": "Recurring payments",
+"Підписки, оренда, зарплата. Нагадування в день платежу, підтвердження одним натисканням і сума на місяць та рік.": "Subscriptions, rent, salary. A reminder on the due date, one tap to confirm, and totals per month and year.",
+"Свої категорії": "Your own categories",
+"Перейменовуйте, додавайте підкатегорії, обирайте іконки й кольори.": "Rename, add subcategories, pick icons and colours.",
+"Однакові дані на iPhone, iPad і Mac з тим самим обліковим записом Apple. Без реєстрації.": "The same data on iPhone, iPad and Mac with your Apple account. No sign-up.",
+"Спільні рахунки": "Shared accounts",
+"З Pro можна поділитися рахунком з родиною через iCloud. Приєднатися до спільного рахунку можна безкоштовно.": "With Pro, share an account with your family through iCloud. Joining a shared account is free.",
+"Ціни": "Pricing",
+"Усе основне безкоштовне. Pro — необов'язкова підписка на місяць або на рік через App Store.": "All the essentials are free. Pro is an optional monthly or yearly subscription through the App Store.",
+"Безкоштовно": "Free",
+"Назавжди": "Forever",
+"Записи з Apple Pay, iCloud, категорії, перекази": "Apple Pay logging, iCloud, categories, transfers",
+"2 власні рахунки": "2 accounts of your own",
+"1 бюджет": "1 budget",
+"3 регулярні платежі": "3 recurring payments",
+"5 збережених чеків на місяць на пристрій": "5 saved receipts a month per device",
+"Звіти за цей і минулий місяць": "Reports for this and last month",
+"Приєднання до спільного рахунку": "Joining a shared account",
+"Місяць або рік · 7 днів безкоштовно для нових підписників": "Monthly or yearly · 7 days free for new subscribers",
+"Усе з безкоштовної версії": "Everything in Free",
+"Скільки завгодно рахунків, бюджетів і регулярних платежів": "Unlimited accounts, budgets and recurring payments",
+"Сканування чеків без обмежень": "Unlimited receipt scanning",
+"Звіти за будь-який період і «Динаміка»": "Reports for every period, and Trends",
+"Спільний доступ до власних рахунків": "Sharing your own accounts",
+"Працює «Сімейний доступ»": "Family Sharing",
+"Коли Pro завершується, нічого не видаляється: рахунки й бюджети понад обмеження лишаються видимими, але заблокованими.": "When Pro ends, nothing is deleted: accounts and budgets over the limits stay visible but locked.",
+"Ваші дані — ваші": "Your data stays yours",
+"Без реклами. Без аналітики. Без відстеження.": "No ads. No analytics. No tracking.",
+"Записи зберігаються на вашому пристрої та у вашому приватному iCloud, до якого розробник не має доступу.": "Your records live on your device and in your private iCloud, which the developer cannot access.",
+"Політика конфіденційності": "Privacy Policy (Ukrainian)",
+"Без облікового запису": "No account",
+"Не потрібно реєструватися чи придумувати пароль.": "No sign-up and no password to remember.",
+"Без відстеження": "No tracking",
+"Застосунок не збирає жодних даних про вас чи про те, як ви ним користуєтесь.": "The app collects no data about you or how you use it.",
+"Ваш приватний iCloud": "Your private iCloud",
+"Синхронізація йде через вашу приватну базу CloudKit.": "Sync runs through your own private CloudKit database.",
+"Мінімум мережі": "Barely online",
+"Окрім iCloud — лише курси валют без особистих даних і перевірка Pro в App Store.": "Besides iCloud, only exchange rates with no personal data, and a Pro check with the App Store.",
+"Питання": "Questions",
+"Часті питання": "Frequently asked questions",
+"Як Apple Pay записує витрати автоматично?": "How does Apple Pay log expenses automatically?",
+"Через особисту автоматизацію в застосунку «Команди»: після кожної оплати Apple Pay вона передає суму й отримувача в Debit Credit. Налаштувати її потрібно один раз.": "Through a personal automation in the Shortcuts app: after every Apple Pay payment it passes the amount and payee to Debit Credit. You set it up once.",
+"Чи надсилаються мої чеки кудись?": "Are my receipts sent anywhere?",
+"Ні. Чек розпізнається на вашому пристрої, а збережені чеки синхронізуються лише через ваш приватний iCloud.": "No. A receipt is read on your device, and saved receipts sync only through your private iCloud.",
+"Чи потрібна реєстрація?": "Do I need to sign up?",
+"Ні. Застосунок працює з вашим обліковим записом Apple, без окремих логінів і паролів.": "No. The app works with your Apple account, with no separate logins or passwords.",
+"На яких пристроях працює?": "Which devices does it run on?",
+"На iPhone, iPad і Mac. Дані синхронізуються між ними через iCloud. Інтерфейс українською та англійською.": "On iPhone, iPad and Mac, kept in sync through iCloud. The interface is in English and Ukrainian.",
+"Що буде з даними, якщо Pro закінчиться?": "What happens to my data if Pro ends?",
+"Нічого не видаляється. Рахунки й бюджети понад безкоштовні обмеження видно, але заблоковано, зайві регулярні платежі призупиняються, а ті, з ким ви поділилися рахунком, можуть лише переглядати його.": "Nothing is deleted. Accounts and budgets over the free limits stay visible but locked, extra recurring payments are paused, and people you share with can only view.",
+"Коли застосунок з'явиться в App Store?": "When will the app be in the App Store?",
+"Зараз Debit Credit проходить тестування в TestFlight. Напишіть нам, якщо хочете долучитися до тестування.": "Debit Credit is in TestFlight testing right now. Write to us if you'd like to join the test.",
+"Хочете спробувати першими?": "Want to try it first?",
+"Debit Credit зараз у TestFlight. Напишіть нам, і ми надішлемо запрошення до тестування.": "Debit Credit is in TestFlight now. Write to us and we'll send you an invitation to the test.",
+"Написати нам →": "Write to us →",
+"Подивитися можливості": "See the features",
+"← Усі продукти koSphere": "← All koSphere products",
+"Debit Credit — бюджет і витрати | koSphere": "Debit Credit — budget and expenses | koSphere"
+};</script>
+  <script src="i18n.js"></script>
+  <script src="lightbox.js"></script>
+</body>
+</html>
