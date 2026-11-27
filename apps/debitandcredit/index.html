@@ -230,19 +230,19 @@
     .home img { width: 24px; height: 24px; border-radius: 50%; display: block; }
     .home svg { width: 14px; height: 14px; }
     @media (max-width: 520px) { .home span { display: none; } .home { padding: 5px; } .home svg { display: none; } }
+    @media (max-width: 520px) { .nav-links .btn { display: none; } }
   
     /* Debit Credit additions */
     .logo img { width: 30px; height: 30px; border-radius: 8px; }
     .hero-phones { display: flex; justify-content: center; align-items: flex-end; gap: clamp(10px, 3vw, 28px); margin-top: 56px; }
-    .hero-phones .phone { width: min(28%, 190px); }
-    .hero-phones .phone:nth-child(2) { transform: translateY(-24px); width: min(32%, 220px); }
+    .hero-phones .phone { width: min(30%, 260px); }
+    .hero-phones .phone:nth-child(2) { transform: translateY(-32px); width: min(34%, 300px); }
     .phone { padding: 6px; }
     .phone img { border-radius: 24px; height: auto; }
     .phone-solo { display: flex; justify-content: center; }
-    .phone-solo .phone { width: min(70%, 260px); transform: none; }
+    .phone-solo .phone { width: min(88%, 380px); transform: none; }
     .phone-solo a { display: block; cursor: zoom-in; }
-    .feature { grid-template-columns: 1.2fr 1fr; }
-    .feature.rev { grid-template-columns: 1fr 1.2fr; }
+    @media (min-width: 901px) { .feature, .feature.rev { grid-template-columns: 1fr 1fr; gap: 48px; padding: 24px 0; } }
     .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 18px; margin-top: 40px; }
     .more .perk { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; }
     .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 860px; margin: 40px auto 0; text-align: left; }
