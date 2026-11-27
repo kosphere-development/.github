@@ -16,19 +16,47 @@
 - **ko** comes from the Latin *cum*, "together", as in *co-pilot* and *collaboration*. It stands for **Collaborative Intelligence** (we don't replace the developer, we work together) and **Knowledge-Oriented** (we focus on sharing knowledge inside the team).
 - **Sphere** stands for wholeness. A sphere is every point at the same distance from its centre. For us the centre is your source code, and the sphere is protection and support from every side.
 
-## What we build
+## Our products
 
-| Area | What it covers | Now |
-|---|---|---|
-| 📱 **iOS apps** | Apps for iPhone, iPad and Mac, plus our own Claude Code kit for building, testing and shipping them | **Debit Credit**, expense and budget tracking, in TestFlight |
-| 🤖 **AI skills** | Claude skills, MCP servers, agents and prompt sets for AI assistants | In progress |
-| 🐙 **GitHub apps** | GitHub Apps, Actions, code review bots, `gh` CLI extensions | In progress |
-| ☁️ **SaaS** | Subscription web services for development teams | **koViewer Suite** and **Orbit**, in concept |
+<table>
+<tr>
+<td width="96" valign="top"><img src="https://raw.githubusercontent.com/kosphere-development/.github/main/assets/apps/debit-credit.svg" width="80" alt="Debit Credit icon"></td>
+<td valign="top">
 
-### On the roadmap
+### Debit Credit
+**Budget and expenses** for iPhone, iPad and Mac · 🧪 *in TestFlight*
 
-- **koViewer Suite**: a family of AI code review tools. `ko secure` finds leaked keys, injections and vulnerable dependencies; `ko speed` finds heavy queries, extra re-renders and memory leaks; `ko mentor` explains to juniors *why* code is bad; `ko doc` writes READMEs and API docs from code; `ko debt` highlights code that has grown too complex.
-- **Orbit**: project management where everything is a document. Configuration lives in your private git repository, so you get the full change history and access control for free.
+Apple Pay logs expenses for you, receipts are scanned on your device and sorted item by item, and budgets warn you at 80% and 100% of the limit. Accounts in any currency with automatic rates, iCloud sync and shared family accounts. No ads, no analytics, no tracking.
+
+[App page](https://kosphere-development.github.io/ios_apps/debit-credit/)
+
+</td>
+</tr>
+<tr>
+<td width="96" valign="top"><img src="https://raw.githubusercontent.com/kosphere-development/.github/main/assets/apps/vocabulary.svg" width="80" alt="Vocabulary icon"></td>
+<td valign="top">
+
+### Vocabulary
+**A personal vocabulary for any language** for iPhone, iPad and Mac · 🛠 *in development*
+
+Meet a new word in a book and save it through Share without leaving the page. Apple Translation suggests a translation, Apple Intelligence adds simple examples, and three practice steps take you from meaning to your own phrases. No account, no server.
+
+</td>
+</tr>
+<tr>
+<td width="96" valign="top"><img src="https://raw.githubusercontent.com/kosphere-development/.github/main/assets/apps/projects-tracker.svg" width="80" alt="Projects Tracker icon"></td>
+<td valign="top">
+
+### Projects Tracker
+**A project tracker with no server and no database** for the web · ✅ *live*
+
+Projects, people and roles are YAML files in a GitHub repository you own, so every edit is a commit with full history. Dashboard, draggable timeline, environments and personal notes with Jira links. Your token stays in your browser.
+
+[Try the demo](https://tracker.kosphere.com/?repo=kosphere-development/projects_tracker_demo) · [tracker.kosphere.com](https://tracker.kosphere.com/)
+
+</td>
+</tr>
+</table>
 
 ## Get in touch
 
@@ -44,6 +72,9 @@ Follow this organization for updates, or open an issue in any of our public repo
 - **ko** — від латинського *cum*, «разом»: колаборативний інтелект і акцент на передачі знань у команді.
 - **Sphere** — символ цілісності: центр — це ваш код, а сфера — захист і підтримка з усіх боків.
 
-Напрями: iOS-застосунки (Debit Credit у TestFlight), AI-навички, застосунки для GitHub, SaaS-продукти (koViewer Suite і Orbit на етапі концепції).
+Продукти:
+- **Debit Credit** — облік витрат і бюджети для iPhone, iPad і Mac, у TestFlight.
+- **Vocabulary** — особистий словник для вивчення будь-якої мови, у розробці.
+- **Projects Tracker** — трекер проєктів без сервера й бази даних, працює на [tracker.kosphere.com](https://tracker.kosphere.com/).
 
 </details>
