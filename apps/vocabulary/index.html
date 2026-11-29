@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vocabulary — особистий словник для будь-якої мови | koSphere</title>
+  <meta name="description" content="Vocabulary — особистий словник для iPhone, iPad і Mac. Зберігайте нові слова просто з книжки, отримуйте переклад і приклади на пристрої та тренуйте їх, доки не вживатимете вільно.">
+  <meta property="og:title" content="Vocabulary — від слова в книжці до слова у вашому мовленні">
+  <meta property="og:description" content="Збережіть слово, не виходячи зі сторінки. Переклад і приклади — на пристрої. Тренування — до живого вжитку.">
+  <meta property="og:image" content="https://kosphere.com/assets/og-image.jpg">
+  <link rel="icon" href="../../assets/apps/vocabulary.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #e9edf0;
+      --surface: #fbfcfc;
+      --surface-2: #f1f4f6;
+      --text: #17242e;
+      --muted: #5b6b77;
+      --border: #d6dde2;
+      --accent: #23445c;
+      --accent-ink: #ffffff;
+      --marker: #ffe27a;
+      --marker-ink: #17242e;
+      --shadow: 0 1px 2px rgba(23,36,46,.05), 0 14px 36px rgba(23,36,46,.10);
+      --serif: "New York", ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #10181e; --surface: #18232b; --surface-2: #1e2b35; --text: #e8eef2; --muted: #9fb0bc;
+        --border: #2b3a45; --accent: #8fb8d6; --accent-ink: #10181e;
+        --shadow: 0 1px 2px rgba(0,0,0,.3), 0 14px 36px rgba(0,0,0,.4);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #10181e; --surface: #18232b; --surface-2: #1e2b35; --text: #e8eef2; --muted: #9fb0bc;
+      --border: #2b3a45; --accent: #8fb8d6; --accent-ink: #10181e;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 14px 36px rgba(0,0,0,.4);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    h1, h2, h3, .serif { font-family: var(--serif); font-weight: 700; letter-spacing: -.01em; }
+    mark { background: var(--marker); color: var(--marker-ink); padding: 0 .15em; border-radius: 3px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .home { display: inline-flex; align-items: center; gap: 8px; flex: none; padding: 5px 12px 5px 5px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); text-decoration: none; font-weight: 700; font-size: 14px; }
+    .home:hover { color: var(--text); }
+    .home img { width: 24px; height: 24px; border-radius: 50%; display: block; }
+    .home svg { width: 14px; height: 14px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 700; font-size: 19px; text-decoration: none; white-space: nowrap; }
+    .logo img { border-radius: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; color: var(--muted); }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .theme-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); width: 36px; height: 36px; border-radius: 10px; cursor: pointer; font-size: 16px; flex: none; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 15px;
+      text-decoration: none; border: 1px solid transparent; transition: transform .15s, box-shadow .15s; white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 8px 22px rgba(35,68,92,.25); }
+    .btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .btn-sm { padding: 8px 14px; font-size: 14px; }
+    .hide-sm { display: none; }
+    @media (max-width: 520px) {
+      .home span { display: none; }
+      .home { padding: 5px 9px 5px 5px; }
+      .nav-links { gap: 8px; }
+    }
+    @media (min-width: 860px) { .hide-sm { display: inline; } }
+
+    /* Hero */
+    .hero { display: grid; gap: 40px; padding: 56px 0 40px; align-items: center; }
+    @media (min-width: 920px) { .hero { grid-template-columns: 1.05fr .95fr; padding: 88px 0 64px; } }
+    .pill { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); font-size: 13px; font-weight: 600; }
+    .hero h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.08; margin: 18px 0 16px; }
+    .hero .lead { font-size: 1.12rem; color: var(--muted); max-width: 34em; margin: 0 0 26px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .meta { margin-top: 18px; color: var(--muted); font-size: 14px; }
+
+    /* Word card mock */
+    .mock { position: relative; max-width: 430px; margin: 0 auto; width: 100%; }
+    .sheet {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow);
+      padding: 14px 16px; font-size: 14px; margin: 0 0 -18px 28px; position: relative; z-index: 2; width: 78%;
+    }
+    .sheet .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .sheet .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+    .sheet .save { background: var(--accent); color: var(--accent-ink); border-radius: 8px; padding: 4px 12px; font-weight: 600; font-size: 13px; }
+    .sheet .ctx { margin: 8px 0 0; color: var(--muted); font-family: var(--serif); font-style: italic; }
+    .card {
+      position: relative; z-index: 1;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 6px; box-shadow: var(--shadow);
+      padding: 34px 26px 24px;
+    }
+    .word { font-family: var(--serif); font-size: 2rem; font-weight: 700; margin: 0; }
+    .ipa { color: var(--muted); font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .speak { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--border); font-size: 12px; }
+    .tr { font-size: 1.15rem; margin: 10px 0 14px; }
+    .meaning { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 12px; }
+    .pos { color: var(--muted); font-size: 13px; font-style: italic; }
+    .ex { font-family: var(--serif); margin: 6px 0 0; }
+    .badge { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--muted); border: 1px dashed var(--border); border-radius: 6px; padding: 2px 8px; }
+    .dots { display: flex; gap: 6px; align-items: center; margin-top: 16px; color: var(--muted); font-size: 13px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--border); }
+    .dot.on { background: var(--accent); }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .eyebrow { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
+    section h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.15; margin: 0 0 14px; }
+    .sub { color: var(--muted); font-size: 1.05rem; max-width: 40em; margin: 0 0 32px; }
+    .grid { display: grid; gap: 16px; }
+    @media (min-width: 720px) { .grid.c2 { grid-template-columns: 1fr 1fr; } .grid.c3 { grid-template-columns: repeat(3, 1fr); } }
+    .tile { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 22px; }
+    .tile h3 { font-size: 1.2rem; margin: 0 0 6px; }
+    .tile p { margin: 0; color: var(--muted); }
+    .num { font-family: var(--serif); font-size: 2.2rem; line-height: 1; color: var(--accent); margin-bottom: 10px; }
+    .pain { border-left: 4px solid var(--marker); }
+
+    /* Ladder */
+    .ladder { display: grid; gap: 12px; counter-reset: s; }
+    @media (min-width: 860px) { .ladder { grid-template-columns: repeat(4, 1fr); } }
+    .step { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 20px; }
+    .step .dots { margin: 0 0 12px; }
+    .step h3 { font-size: 1.15rem; margin: 0 0 4px; }
+    .step p { margin: 0; color: var(--muted); font-size: 15px; }
+    .note { color: var(--muted); font-size: 15px; margin-top: 18px; }
+
+    /* Privacy */
+    .privacy { background: var(--accent); color: var(--accent-ink); border-radius: 10px; padding: 40px 28px; }
+    .privacy .eyebrow { color: var(--marker); }
+    :root[data-theme="dark"] .privacy .eyebrow { color: var(--accent-ink); }
+    .privacy .sub { color: inherit; opacity: .85; }
+    .privacy .tile { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); color: inherit; }
+    .privacy .tile p { color: inherit; opacity: .82; }
+    .privacy a { color: inherit; font-weight: 600; }
+
+    /* FAQ */
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px 20px; margin: 0 0 10px; }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { color: var(--muted); margin: 10px 0 0; }
+
+    /* Final CTA */
+    .final { text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 44px 24px; }
+    .final p { color: var(--muted); max-width: 34em; margin: 0 auto 22px; }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+    .foot { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
+    .foot a { color: inherit; }
+
+    .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s, transform .5s; }
+    .js .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <a class="home" href="../../" title="На головну koSphere" aria-label="На головну koSphere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><img src="../../assets/favicon.png" alt="" width="24" height="24"><span>koSphere</span></a>
+        <a href="./" class="logo"><img src="../../assets/apps/vocabulary.svg" alt="" width="30" height="30">Vocabulary</a>
+      </div>
+      <nav class="nav-links">
+        <a class="hide-sm" href="#how">Як це працює</a>
+        <a class="hide-sm" href="#features">Можливості</a>
+        <a class="hide-sm" href="#privacy">Приватність</a>
+        <a class="hide-sm" href="#faq">FAQ</a>
+        <button class="theme-btn" id="themeBtn" aria-label="Перемкнути тему">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <div class="hero">
+      <div>
+        <span class="pill">✦ Vocabulary від koSphere · у розробці</span>
+        <h1>Від слова в книжці — до слова у вашому мовленні</h1>
+        <p class="lead">Особистий словник для тих, хто вчить будь-яку мову. Збережіть нове слово, не виходячи зі сторінки, отримайте переклад і прості приклади, а потім тренуйте його, доки не вживатимете не замислюючись.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:kosphere.development.vocabulary@gmail.com?subject=Vocabulary">Хочу спробувати першим</a>
+          <a class="btn btn-ghost" href="#how">Як це працює →</a>
+        </div>
+        <p class="meta">iPhone · iPad · Mac · перший випуск буде безкоштовним</p>
+      </div>
+
+      <div class="mock" aria-hidden="true">
+        <div class="sheet">
+          <div class="row"><span class="label">Зберегти у Vocabulary</span><span class="save">Зберегти</span></div>
+          <p class="ctx">“She agreed, though with obvious reluctance.”</p>
+        </div>
+        <div class="card">
+          <p class="word">reluctance</p>
+          <div class="ipa"><span class="speak">▶</span>/rɪˈlʌktəns/</div>
+          <p class="tr">небажання, неохота</p>
+          <div class="meaning">
+            <span class="pos">іменник</span>
+            <p class="ex">She agreed, though with obvious <mark>reluctance</mark>.</p>
+            <p class="ex">He left the party with some <mark>reluctance</mark>.</p>
+            <span class="badge">✦ Apple Intelligence · може помилятися</span>
+          </div>
+          <div class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span>Впізнаю</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROBLEM -->
+    <section>
+      <p class="eyebrow">Знайомо?</p>
+      <h2>Нові слова губляться між книжкою і словником</h2>
+      <p class="sub">Читаєте, зустрічаєте незнайоме слово — і мусите вийти з книжки, скопіювати його, відкрити інший застосунок і вставити. А потім збережений список просто перечитуєте час від часу.</p>
+      <div class="grid c3">
+        <div class="tile pain reveal"><h3>Вихід із книжки</h3><p>Кожне слово — це перерва в читанні й кілька зайвих дій.</p></div>
+        <div class="tile pain reveal"><h3>Слово без контексту</h3><p>За тиждень уже не пам'ятаєте, в якому значенні його зустріли.</p></div>
+        <div class="tile pain reveal"><h3>Впізнаєте, але не вживаєте</h3><p>Перечитування списку вчить впізнавати слово, а не говорити ним.</p></div>
+      </div>
+    </section>
+
+    <!-- HOW -->
+    <section id="how">
+      <p class="eyebrow">Як це працює</p>
+      <h2>Три кроки від нового слова до вашого</h2>
+      <p class="sub">Vocabulary не дає готового курсу. Ви збираєте власні слова з того, що справді читаєте.</p>
+      <div class="grid c3">
+        <div class="tile reveal"><div class="num">1</div><h3>Виділіть і збережіть</h3><p>Виділіть слово в книжці чи будь-якому застосунку і натисніть «Поділитися» або «Перекласти». Слово збережеться разом із реченням, де ви його зустріли.</p></div>
+        <div class="tile reveal"><div class="num">2</div><h3>Переклад і приклади</h3><p>Переклад пропонує Apple Translation, а прості речення для кожного значення — Apple Intelligence. Усе на вашому пристрої і все можна змінити.</p></div>
+        <div class="tile reveal"><div class="num">3</div><h3>Тренуйте до вжитку</h3><p>Короткі тренування на кілька хвилин ведуть від впізнавання слова до власних фраз із ним.</p></div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <p class="eyebrow">Можливості</p>
+      <h2>Усе, щоб слово стало вашим</h2>
+      <p class="sub">Нічого зайвого: ні серій, ні балів, ні готових списків. Лише ваші слова і шлях до живого мовлення.</p>
+      <div class="grid c2">
+        <div class="tile reveal"><h3>Збереження, не виходячи з книжки</h3><p>Через «Поділитися» або системне меню «Перекласти» на iPhone, iPad і Mac. Якщо читалка цього не вміє, є кнопка «Вставити».</p></div>
+        <div class="tile reveal"><h3>Переклад на пристрої</h3><p>Apple Translation пропонує переклад, де підтримується мовна пара. Його завжди можна виправити або написати свій.</p></div>
+        <div class="tile reveal"><h3>Значення і прості приклади</h3><p>Apple Intelligence пише по два речення для кожного значення слова. Такі приклади позначені: вони можуть помилятися, і ви вирішуєте, що лишити.</p></div>
+        <div class="tile reveal"><h3>Речення з книжки</h3><p>Речення, де ви зустріли слово, зберігається поруч. Так значення не загубиться.</p></div>
+        <div class="tile reveal"><h3>Вимова</h3><p>Послухайте слово голосом системи — для мов, які підтримує ваш пристрій.</p></div>
+        <div class="tile reveal"><h3>Тренування на три хвилини</h3><p>До десяти слів за раз. Після кожної відповіді — «Легко» чи «Важко», і слово повернеться саме тоді, коли варто.</p></div>
+        <div class="tile reveal"><h3>Будь-яка мова</h3><p>Вчіть одну мову чи кілька. Де автоматика недоступна, переклад і приклади можна додати вручну.</p></div>
+        <div class="tile reveal"><h3>Синхронізація через ваш iCloud</h3><p>Увімкніть у налаштуваннях — і слова будуть на всіх ваших iPhone, iPad і Mac.</p></div>
+        <div class="tile reveal"><h3>Нагадування, коли є що повторити</h3><p>Одне сповіщення на день у зручний час. Вимкнене, доки ви його не ввімкнете, і не приходить, коли повторювати нічого.</p></div>
+        <div class="tile reveal"><h3>Усе можна змінити</h3><p>Переклад, значення, приклади, нотатки. Ваші правки автоматика ніколи не перезапише.</p></div>
+      </div>
+    </section>
+
+    <!-- LADDER -->
+    <section>
+      <p class="eyebrow">Тренування</p>
+      <h2>Слово вивчене, коли ви вживаєте його не замислюючись</h2>
+      <p class="sub">Тому тренування не зупиняється на впізнаванні: воно веде від значення до слова і закінчується вашими власними фразами.</p>
+      <div class="ladder">
+        <div class="step reveal"><div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><h3>Нове</h3><p>Речення з пропуском і підказкою-значенням.</p></div>
+        <div class="step reveal"><div class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div><h3>Впізнаю</h3><p>Бачите значення — згадуєте саме слово.</p></div>
+        <div class="step reveal"><div class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div><h3>Згадую</h3><p>Складаєте з ним власну фразу вголос і порівнюєте з прикладами.</p></div>
+        <div class="step reveal"><div class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></div><h3>Вживаю вільно</h3><p>Ви самі позначаєте слово, коли воно вже ваше, і воно виходить із тренувань.</p></div>
+      </div>
+      <p class="note">Повторення розкладені в часі: через день, три дні, тиждень і далі, аж до кількох місяців.</p>
+    </section>
+
+    <!-- PRIVACY -->
+    <section id="privacy">
+      <div class="privacy">
+        <p class="eyebrow">Приватність</p>
+        <h2>Ваші слова — лише ваші</h2>
+        <p class="sub">Переклад, приклади і вимова працюють на вашому пристрої. Ми не бачимо, які слова ви зберігаєте.</p>
+        <div class="grid c2">
+          <div class="tile"><h3>Без облікового запису</h3><p>Не потрібно реєструватися чи давати пошту.</p></div>
+          <div class="tile"><h3>Без сервера й аналітики</h3><p>Ні реклами, ні відстеження, ні сторонніх SDK.</p></div>
+          <div class="tile"><h3>Все на пристрої</h3><p>Apple Translation та Apple Intelligence працюють локально.</p></div>
+          <div class="tile"><h3>Лише ваш iCloud</h3><p>Якщо ввімкнете синхронізацію, слова зберігаються у вашому приватному iCloud.</p></div>
+        </div>
+        <p class="note" style="color:inherit;opacity:.85">Докладно — у <a href="privacy.html">політиці конфіденційності</a>.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <p class="eyebrow">FAQ</p>
+      <h2>Часті запитання</h2>
+      <details><summary>Коли Vocabulary з'явиться в App Store?</summary><p>Застосунок зараз у розробці. Напишіть нам, і ми повідомимо, щойно його можна буде спробувати.</p></details>
+      <details><summary>Скільки він коштуватиме?</summary><p>Перший випуск буде безкоштовним.</p></details>
+      <details><summary>Які мови можна вчити?</summary><p>Будь-які. Переклад і приклади з'являються самі там, де мовну пару підтримують Apple Translation і Apple Intelligence; для інших мов їх можна додати вручну.</p></details>
+      <details><summary>Чи потрібен пристрій з Apple Intelligence?</summary><p>Ні. Без нього не буде лише автоматичних прикладів; збереження, переклад, вимова і тренування працюють.</p></details>
+      <details><summary>Які пристрої підтримуються?</summary><p>iPhone, iPad і Mac з iOS, iPadOS або macOS 26 і новіше.</p></details>
+      <details><summary>Чи бачите ви мої слова?</summary><p>Ні. Слова зберігаються на вашому пристрої і, якщо ви ввімкнете синхронізацію, у вашому приватному iCloud, куди ми не маємо доступу.</p></details>
+    </section>
+
+    <!-- CTA -->
+    <section>
+      <div class="final">
+        <h2>Хочете спробувати першими?</h2>
+        <p>Vocabulary ще в розробці. Напишіть нам, і ми надішлемо звістку, щойно застосунок можна буде встановити.</p>
+        <a class="btn btn-primary" href="mailto:kosphere.development.vocabulary@gmail.com?subject=Vocabulary">Написати нам</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© <span id="year"></span> koSphere · <a href="mailto:kosphere.development.vocabulary@gmail.com">kosphere.development.vocabulary@gmail.com</a></span>
+      <span><a href="privacy.html">Політика конфіденційності</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Умови використання (EULA)</a></span>
+      <a href="../../#products">← Усі продукти koSphere</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const root = document.documentElement;
+    try { const t = localStorage.getItem("ks-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      root.dataset.theme = dark ? "light" : "dark";
+      try { localStorage.setItem("ks-theme", root.dataset.theme); } catch (e) {}
+    });
+    if ("IntersectionObserver" in window) {
+      root.classList.add("js");
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+    }
+    // Privacy link follows the chosen language.
+    document.addEventListener("click", e => {
+      const a = e.target.closest('a[href="privacy.html"]');
+      if (a && root.lang === "en") { e.preventDefault(); location.href = "privacy-en.html"; }
+    });
+  </script>
+  <script>window.I18N_EN={
+"Vocabulary — особистий словник для будь-якої мови | koSphere": "Vocabulary — a personal vocabulary for any language | koSphere",
+"На головну koSphere": "koSphere home",
+"Як це працює": "How it works",
+"Можливості": "Features",
+"Приватність": "Privacy",
+"Перемкнути тему": "Toggle theme",
+"✦ Vocabulary від koSphere · у розробці": "✦ Vocabulary by koSphere · in development",
+"Від слова в книжці — до слова у вашому мовленні": "From a word in a book to a word you use",
+"Особистий словник для тих, хто вчить будь-яку мову. Збережіть нове слово, не виходячи зі сторінки, отримайте переклад і прості приклади, а потім тренуйте його, доки не вживатимете не замислюючись.": "A personal vocabulary for anyone learning any language. Save a new word without leaving the page, get a translation and simple examples, then practise it until you use it without thinking.",
+"Хочу спробувати першим": "I want to try it first",
+"Як це працює →": "How it works →",
+"iPhone · iPad · Mac · перший випуск буде безкоштовним": "iPhone · iPad · Mac · the first release will be free",
+"Зберегти у Vocabulary": "Save to Vocabulary",
+"Зберегти": "Save",
+"небажання, неохота": "unwillingness, hesitation",
+"іменник": "noun",
+"✦ Apple Intelligence · може помилятися": "✦ Apple Intelligence · may be wrong",
+"Впізнаю": "Recognize",
+"Знайомо?": "Sound familiar?",
+"Нові слова губляться між книжкою і словником": "New words get lost between the book and the dictionary",
+"Читаєте, зустрічаєте незнайоме слово — і мусите вийти з книжки, скопіювати його, відкрити інший застосунок і вставити. А потім збережений список просто перечитуєте час від часу.": "You're reading, you meet an unfamiliar word, and you have to leave the book, copy it, open another app and paste it. Then you just re-read the saved list now and then.",
+"Вихід із книжки": "Leaving the book",
+"Кожне слово — це перерва в читанні й кілька зайвих дій.": "Every word means a break in reading and a few extra steps.",
+"Слово без контексту": "A word without context",
+"За тиждень уже не пам'ятаєте, в якому значенні його зустріли.": "A week later you no longer remember which meaning you met.",
+"Впізнаєте, але не вживаєте": "You recognise it but never use it",
+"Перечитування списку вчить впізнавати слово, а не говорити ним.": "Re-reading a list teaches you to recognise a word, not to speak with it.",
+"Три кроки від нового слова до вашого": "Three steps from a new word to your word",
+"Vocabulary не дає готового курсу. Ви збираєте власні слова з того, що справді читаєте.": "Vocabulary has no ready-made course. You collect your own words from what you actually read.",
+"Виділіть і збережіть": "Select and save",
+"Виділіть слово в книжці чи будь-якому застосунку і натисніть «Поділитися» або «Перекласти». Слово збережеться разом із реченням, де ви його зустріли.": "Select a word in a book or any app and tap Share or Translate. The word is saved with the sentence you found it in.",
+"Переклад і приклади": "Translation and examples",
+"Переклад пропонує Apple Translation, а прості речення для кожного значення — Apple Intelligence. Усе на вашому пристрої і все можна змінити.": "Apple Translation suggests a translation and Apple Intelligence writes simple sentences for each meaning. All on your device, and all of it editable.",
+"Тренуйте до вжитку": "Practise until you use it",
+"Короткі тренування на кілька хвилин ведуть від впізнавання слова до власних фраз із ним.": "Short practice sessions of a few minutes take you from recognising a word to your own phrases with it.",
+"Усе, щоб слово стало вашим": "Everything to make a word yours",
+"Нічого зайвого: ні серій, ні балів, ні готових списків. Лише ваші слова і шлях до живого мовлення.": "Nothing extra: no streaks, no points, no ready-made lists. Just your words and the way to real speech.",
+"Збереження, не виходячи з книжки": "Save without leaving the book",
+"Через «Поділитися» або системне меню «Перекласти» на iPhone, iPad і Mac. Якщо читалка цього не вміє, є кнопка «Вставити».": "Through Share or the system Translate menu on iPhone, iPad and Mac. If your reader can't do that, there's a Paste button.",
+"Переклад на пристрої": "Translation on your device",
+"Apple Translation пропонує переклад, де підтримується мовна пара. Його завжди можна виправити або написати свій.": "Apple Translation suggests a translation where the language pair is supported. You can always correct it or write your own.",
+"Значення і прості приклади": "Meanings and simple examples",
+"Apple Intelligence пише по два речення для кожного значення слова. Такі приклади позначені: вони можуть помилятися, і ви вирішуєте, що лишити.": "Apple Intelligence writes two sentences for each meaning of a word. These examples are marked: they may be wrong, and you decide what to keep.",
+"Речення з книжки": "The sentence from the book",
+"Речення, де ви зустріли слово, зберігається поруч. Так значення не загубиться.": "The sentence where you met the word is kept next to it, so the meaning isn't lost.",
+"Вимова": "Pronunciation",
+"Послухайте слово голосом системи — для мов, які підтримує ваш пристрій.": "Hear the word in the system voice, for languages your device supports.",
+"Тренування на три хвилини": "Three-minute practice",
+"До десяти слів за раз. Після кожної відповіді — «Легко» чи «Важко», і слово повернеться саме тоді, коли варто.": "Up to ten words at a time. After each answer tap Easy or Hard, and the word comes back right when it should.",
+"Будь-яка мова": "Any language",
+"Вчіть одну мову чи кілька. Де автоматика недоступна, переклад і приклади можна додати вручну.": "Learn one language or several. Where automatic help isn't available, add the translation and examples yourself.",
+"Синхронізація через ваш iCloud": "Sync through your iCloud",
+"Увімкніть у налаштуваннях — і слова будуть на всіх ваших iPhone, iPad і Mac.": "Turn it on in Settings and your words are on all your iPhone, iPad and Mac.",
+"Нагадування, коли є що повторити": "A reminder when there's something to review",
+"Одне сповіщення на день у зручний час. Вимкнене, доки ви його не ввімкнете, і не приходить, коли повторювати нічого.": "One notification a day at a time you choose. Off until you turn it on, and never sent when there's nothing to review.",
+"Усе можна змінити": "Everything is editable",
+"Переклад, значення, приклади, нотатки. Ваші правки автоматика ніколи не перезапише.": "Translation, meanings, examples, notes. Automation never overwrites your edits.",
+"Тренування": "Practice",
+"Слово вивчене, коли ви вживаєте його не замислюючись": "A word is learned when you use it without thinking",
+"Тому тренування не зупиняється на впізнаванні: воно веде від значення до слова і закінчується вашими власними фразами.": "So practice doesn't stop at recognition: it goes from meaning to word and ends with your own phrases.",
+"Нове": "New",
+"Речення з пропуском і підказкою-значенням.": "A sentence with a gap and the meaning as a hint.",
+"Бачите значення — згадуєте саме слово.": "You see the meaning and recall the word itself.",
+"Згадую": "Recall",
+"Складаєте з ним власну фразу вголос і порівнюєте з прикладами.": "You say your own phrase with it aloud and compare it with the examples.",
+"Вживаю вільно": "Use freely",
+"Ви самі позначаєте слово, коли воно вже ваше, і воно виходить із тренувань.": "You mark the word yourself once it's yours, and it leaves practice.",
+"Повторення розкладені в часі: через день, три дні, тиждень і далі, аж до кількох місяців.": "Reviews are spaced out: after a day, three days, a week and on, up to several months.",
+"Ваші слова — лише ваші": "Your words stay yours",
+"Переклад, приклади і вимова працюють на вашому пристрої. Ми не бачимо, які слова ви зберігаєте.": "Translation, examples and pronunciation work on your device. We can't see which words you save.",
+"Без облікового запису": "No account",
+"Не потрібно реєструватися чи давати пошту.": "No sign-up and no e-mail needed.",
+"Без сервера й аналітики": "No server, no analytics",
+"Ні реклами, ні відстеження, ні сторонніх SDK.": "No ads, no tracking, no third-party SDKs.",
+"Все на пристрої": "All on your device",
+"Apple Translation та Apple Intelligence працюють локально.": "Apple Translation and Apple Intelligence run locally.",
+"Лише ваш iCloud": "Only your iCloud",
+"Якщо ввімкнете синхронізацію, слова зберігаються у вашому приватному iCloud.": "If you turn on sync, your words are kept in your private iCloud.",
+"Докладно — у": "Details in the",
+"політиці конфіденційності": "privacy policy",
+"Часті запитання": "Frequently asked questions",
+"Коли Vocabulary з'явиться в App Store?": "When will Vocabulary be in the App Store?",
+"Застосунок зараз у розробці. Напишіть нам, і ми повідомимо, щойно його можна буде спробувати.": "The app is in development. Write to us and we'll let you know as soon as you can try it.",
+"Скільки він коштуватиме?": "How much will it cost?",
+"Перший випуск буде безкоштовним.": "The first release will be free.",
+"Які мови можна вчити?": "Which languages can I learn?",
+"Будь-які. Переклад і приклади з'являються самі там, де мовну пару підтримують Apple Translation і Apple Intelligence; для інших мов їх можна додати вручну.": "Any. Translation and examples appear by themselves where Apple Translation and Apple Intelligence support the language pair; for other languages you can add them by hand.",
+"Чи потрібен пристрій з Apple Intelligence?": "Do I need a device with Apple Intelligence?",
+"Ні. Без нього не буде лише автоматичних прикладів; збереження, переклад, вимова і тренування працюють.": "No. Without it you only miss automatic examples; saving, translation, pronunciation and practice all work.",
+"Які пристрої підтримуються?": "Which devices are supported?",
+"iPhone, iPad і Mac з iOS, iPadOS або macOS 26 і новіше.": "iPhone, iPad and Mac with iOS, iPadOS or macOS 26 or later.",
+"Чи бачите ви мої слова?": "Can you see my words?",
+"Ні. Слова зберігаються на вашому пристрої і, якщо ви ввімкнете синхронізацію, у вашому приватному iCloud, куди ми не маємо доступу.": "No. Your words are stored on your device and, if you turn on sync, in your private iCloud, which we have no access to.",
+"Хочете спробувати першими?": "Want to try it first?",
+"Vocabulary ще в розробці. Напишіть нам, і ми надішлемо звістку, щойно застосунок можна буде встановити.": "Vocabulary is still in development. Write to us and we'll tell you as soon as the app can be installed.",
+"Написати нам": "Write to us",
+"Політика конфіденційності": "Privacy Policy",
+"Умови використання (EULA)": "Terms of Use (EULA)",
+"← Усі продукти koSphere": "← All koSphere products"
+};</script>
+  <script src="i18n.js"></script>
+</body>
+</html>
