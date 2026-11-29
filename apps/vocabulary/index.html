@@ -7,7 +7,7 @@
   <meta name="description" content="Vocabulary — особистий словник для iPhone, iPad і Mac. Зберігайте нові слова просто з книжки, отримуйте переклад і приклади на пристрої та тренуйте їх, доки не вживатимете вільно.">
   <meta property="og:title" content="Vocabulary — від слова в книжці до слова у вашому мовленні">
   <meta property="og:description" content="Збережіть слово, не виходячи зі сторінки. Переклад і приклади — на пристрої. Тренування — до живого вжитку.">
-  <meta property="og:image" content="https://kosphere.com/assets/og-image.jpg">
+  <meta property="og:image" content="https://kosphere.com/apps/vocabulary/screenshots/web/en/2.jpg">
   <link rel="icon" href="../../assets/apps/vocabulary.svg" type="image/svg+xml">
   <style>
     :root {
@@ -121,6 +121,31 @@
     .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--border); }
     .dot.on { background: var(--accent); }
 
+    /* Phones */
+    .hero-phones { display: flex; justify-content: center; align-items: flex-end; gap: clamp(10px, 3vw, 22px); }
+    .phone { border-radius: 30px; padding: 6px; background: #0b0b10; box-shadow: 0 24px 60px -16px rgba(23,36,46,.45); border: 1px solid #2a2a36; }
+    .phone img { display: block; width: 100%; height: auto; border-radius: 24px; }
+    .hero-phones .phone { width: min(31%, 220px); }
+    .hero-phones .phone:nth-child(2) { width: min(36%, 250px); transform: translateY(-28px); }
+    .gallery { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 4px 20px; margin: 0 -4px; }
+    .gallery figure { flex: 0 0 min(62%, 250px); margin: 0; scroll-snap-align: start; }
+    .gallery a { display: block; cursor: zoom-in; }
+    .gallery figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align: center; }
+    @media (min-width: 1000px) { .gallery { overflow: visible; justify-content: space-between; } .gallery figure { flex: 1 1 0; max-width: 250px; } }
+
+    /* Lightbox (lightbox.js) */
+    .lightbox { border: 0; padding: 0; margin: 0; max-width: none; max-height: none; width: 100vw; height: 100vh; height: 100dvh; background: rgba(0,0,0,.92); color: #fff; outline: none; }
+    .lightbox[open] { display: flex; align-items: center; justify-content: center; }
+    .lightbox::backdrop { background: rgba(0,0,0,.92); }
+    .lightbox figure { margin: 0; flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 8px 16px; min-width: 0; }
+    .lightbox img { display: block; width: auto; height: auto; object-fit: contain; border-radius: 16px; max-width: calc(100vw - 132px); max-height: calc(100dvh - 110px); }
+    .lightbox figcaption { margin-top: 10px; color: #d0d0d8; font-size: .95rem; text-align: center; white-space: pre; }
+    .lightbox button { background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 50%; width: 44px; height: 44px; font-size: 28px; line-height: 44px; padding: 0; cursor: pointer; flex: 0 0 auto; }
+    .lightbox button:hover { background: rgba(255,255,255,.24); }
+    .lightbox .lb-prev { margin-left: 8px; } .lightbox .lb-next { margin-right: 8px; }
+    .lightbox .lb-close { position: absolute; top: 12px; right: 12px; }
+    @media (max-width: 639px) { .lightbox img { max-width: calc(100vw - 16px); } .lightbox .lb-prev, .lightbox .lb-next { display: none; } }
+
     /* Sections */
     section { padding: 56px 0; }
     .eyebrow { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
@@ -201,23 +226,10 @@
         <p class="meta">iPhone · iPad · Mac · перший випуск буде безкоштовним</p>
       </div>
 
-      <div class="mock" aria-hidden="true">
-        <div class="sheet">
-          <div class="row"><span class="label">Зберегти у Vocabulary</span><span class="save">Зберегти</span></div>
-          <p class="ctx">“She agreed, though with obvious reluctance.”</p>
-        </div>
-        <div class="card">
-          <p class="word">reluctance</p>
-          <div class="ipa"><span class="speak">▶</span>/rɪˈlʌktəns/</div>
-          <p class="tr">небажання, неохота</p>
-          <div class="meaning">
-            <span class="pos">іменник</span>
-            <p class="ex">She agreed, though with obvious <mark>reluctance</mark>.</p>
-            <p class="ex">He left the party with some <mark>reluctance</mark>.</p>
-            <span class="badge">✦ Apple Intelligence · може помилятися</span>
-          </div>
-          <div class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span>Впізнаю</span></div>
-        </div>
+      <div class="hero-phones">
+        <div class="phone"><img src="screenshots/web/en/1.jpg" alt="Список ваших слів з перекладом і стадією" width="660" height="1434"></div>
+        <div class="phone"><img src="screenshots/web/en/2.jpg" alt="Картка слова зі значенням і прикладами" width="660" height="1434"></div>
+        <div class="phone"><img src="screenshots/web/en/3.jpg" alt="Слово з двома значеннями" width="660" height="1434"></div>
       </div>
     </div>
 
@@ -242,6 +254,19 @@
         <div class="tile reveal"><div class="num">1</div><h3>Виділіть і збережіть</h3><p>Виділіть слово в книжці чи будь-якому застосунку і натисніть «Поділитися» або «Перекласти». Слово збережеться разом із реченням, де ви його зустріли.</p></div>
         <div class="tile reveal"><div class="num">2</div><h3>Переклад і приклади</h3><p>Переклад пропонує Apple Translation, а прості речення для кожного значення — Apple Intelligence. Усе на вашому пристрої і все можна змінити.</p></div>
         <div class="tile reveal"><div class="num">3</div><h3>Тренуйте до вжитку</h3><p>Короткі тренування на кілька хвилин ведуть від впізнавання слова до власних фраз із ним.</p></div>
+      </div>
+    </section>
+
+    <!-- SCREENSHOTS -->
+    <section id="screens">
+      <p class="eyebrow">Як це виглядає</p>
+      <h2>Спокійний, книжковий інтерфейс</h2>
+      <p class="sub">Нічого не відволікає від слова: шрифт із засічками, папір і маркер, яким ви підкреслили б слово в книжці.</p>
+      <div class="gallery shots">
+        <figure><a href="screenshots/iphone/en/1.png"><div class="phone"><img src="screenshots/web/en/1.jpg" alt="Список ваших слів з перекладом і стадією" loading="lazy" width="660" height="1434"></div></a><figcaption>Ваші слова і стадія кожного</figcaption></figure>
+        <figure><a href="screenshots/iphone/en/2.png"><div class="phone"><img src="screenshots/web/en/2.jpg" alt="Картка слова зі значенням і прикладами" loading="lazy" width="660" height="1434"></div></a><figcaption>Значення, приклади і вимова</figcaption></figure>
+        <figure><a href="screenshots/iphone/en/3.png"><div class="phone"><img src="screenshots/web/en/3.jpg" alt="Слово з двома значеннями" loading="lazy" width="660" height="1434"></div></a><figcaption>Кожне значення — окремо</figcaption></figure>
+        <figure><a href="screenshots/iphone/en/4.png"><div class="phone"><img src="screenshots/web/en/4.jpg" alt="Екран тренування" loading="lazy" width="660" height="1434"></div></a><figcaption>Тренування на кілька хвилин</figcaption></figure>
       </div>
     </section>
 
@@ -359,11 +384,17 @@
 "Хочу спробувати першим": "I want to try it first",
 "Як це працює →": "How it works →",
 "iPhone · iPad · Mac · перший випуск буде безкоштовним": "iPhone · iPad · Mac · the first release will be free",
-"Зберегти у Vocabulary": "Save to Vocabulary",
-"Зберегти": "Save",
-"небажання, неохота": "unwillingness, hesitation",
-"іменник": "noun",
-"✦ Apple Intelligence · може помилятися": "✦ Apple Intelligence · may be wrong",
+"Список ваших слів з перекладом і стадією": "Your word list with translations and stages",
+"Картка слова зі значенням і прикладами": "A word card with its meaning and examples",
+"Слово з двома значеннями": "A word with two meanings",
+"Екран тренування": "The practice screen",
+"Як це виглядає": "What it looks like",
+"Спокійний, книжковий інтерфейс": "A calm, bookish interface",
+"Нічого не відволікає від слова: шрифт із засічками, папір і маркер, яким ви підкреслили б слово в книжці.": "Nothing distracts from the word: a serif font, paper and the marker you'd use to underline a word in a book.",
+"Ваші слова і стадія кожного": "Your words and the stage of each",
+"Значення, приклади і вимова": "Meanings, examples and pronunciation",
+"Кожне значення — окремо": "Each meaning on its own",
+"Тренування на кілька хвилин": "Practice in a few minutes",
 "Впізнаю": "Recognize",
 "Знайомо?": "Sound familiar?",
 "Нові слова губляться між книжкою і словником": "New words get lost between the book and the dictionary",
@@ -448,5 +479,6 @@
 "← Усі продукти koSphere": "← All koSphere products"
 };</script>
   <script src="i18n.js"></script>
+  <script src="lightbox.js"></script>
 </body>
 </html>
