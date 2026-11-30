@@ -125,8 +125,20 @@
     .hero-phones { display: flex; justify-content: center; align-items: flex-end; gap: clamp(10px, 3vw, 22px); }
     .phone { border-radius: 30px; padding: 6px; background: #0b0b10; box-shadow: 0 24px 60px -16px rgba(23,36,46,.45); border: 1px solid #2a2a36; }
     .phone img { display: block; width: 100%; height: auto; border-radius: 24px; }
-    .hero-phones .phone { width: min(31%, 220px); }
-    .hero-phones .phone:nth-child(2) { width: min(36%, 250px); transform: translateY(-28px); }
+    .hero-phones .phone { width: min(46%, 270px); }
+    .hero-phones .phone:nth-child(2) { width: min(50%, 300px); transform: translateY(-32px); }
+    .feature { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; padding: 28px 0; }
+    @media (min-width: 901px) { .feature { grid-template-columns: 1fr 1fr; gap: 56px; padding: 40px 0; } .feature.rev .feature-text { order: 2; } }
+    .feature h3 { font-size: clamp(24px, 3vw, 32px); line-height: 1.15; margin: 8px 0 12px; }
+    .feature-text > p { color: var(--muted); margin: 0 0 18px; font-size: 16.5px; }
+    .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .checks li { position: relative; padding-left: 30px; }
+    .checks li::before { content: ""; position: absolute; left: 0; top: .35em; width: 18px; height: 18px; border-radius: 50%; background: var(--marker); }
+    .checks li::after { content: ""; position: absolute; left: 6px; top: calc(.35em + 4px); width: 5px; height: 9px; border: solid var(--marker-ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    .setup { margin-top: 16px; font-size: 14.5px; color: var(--muted); background: var(--surface); border: 1px dashed var(--border); border-radius: 6px; padding: 10px 14px; }
+    .phone-solo { display: flex; justify-content: center; }
+    .phone-solo .phone { width: min(88%, 380px); }
+    .phone-solo a { display: block; cursor: zoom-in; }
     .gallery { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 4px 20px; margin: 0 -4px; }
     .gallery figure { flex: 0 0 min(62%, 230px); margin: 0; scroll-snap-align: start; }
     .gallery a { display: block; cursor: zoom-in; }
@@ -227,9 +239,8 @@
       </div>
 
       <div class="hero-phones">
-        <div class="phone"><img src="screenshots/web/en/1.jpg" alt="Список ваших слів з перекладом і стадією" width="660" height="1434"></div>
-        <div class="phone"><img src="screenshots/web/en/2.jpg" alt="Картка слова зі значенням і прикладами" width="660" height="1434"></div>
-        <div class="phone"><img src="screenshots/web/en/3.jpg" alt="Слово з двома значеннями" width="660" height="1434"></div>
+        <div class="phone"><img src="screenshots/web/en/1.jpg" alt="Виділене слово в книжці і меню з пунктом Translate" width="660" height="1434"></div>
+        <div class="phone"><img src="screenshots/web/en/2.jpg" alt="Vocabulary відкрився над книжкою з виділеним словом" width="660" height="1434"></div>
       </div>
     </div>
 
@@ -245,29 +256,65 @@
       </div>
     </section>
 
-    <!-- HOW -->
+    <!-- HOW: like the Debit Credit page, one big screen per step -->
     <section id="how">
       <p class="eyebrow">Як це працює</p>
-      <h2>Три кроки від нового слова до вашого</h2>
+      <h2>Слово з книжки — у словник за два дотики</h2>
       <p class="sub">Vocabulary не дає готового курсу. Ви збираєте власні слова з того, що справді читаєте.</p>
-      <div class="grid c3">
-        <div class="tile reveal"><div class="num">1</div><h3>Виділіть і збережіть</h3><p>Виділіть слово в книжці чи будь-якому застосунку і натисніть «Поділитися» або «Перекласти». Слово збережеться разом із реченням, де ви його зустріли.</p></div>
-        <div class="tile reveal"><div class="num">2</div><h3>Переклад і приклади</h3><p>Переклад пропонує Apple Translation, а прості речення для кожного значення — Apple Intelligence. Усе на вашому пристрої і все можна змінити.</p></div>
-        <div class="tile reveal"><div class="num">3</div><h3>Тренуйте до вжитку</h3><p>Короткі тренування на кілька хвилин ведуть від впізнавання слова до власних фраз із ним.</p></div>
-      </div>
-    </section>
 
-    <!-- SCREENSHOTS -->
-    <section id="screens">
-      <p class="eyebrow">Як це виглядає</p>
-      <h2>Спокійний, книжковий інтерфейс</h2>
-      <p class="sub">Нічого не відволікає від слова: шрифт із засічками, папір і маркер, яким ви підкреслили б слово в книжці.</p>
-      <div class="gallery shots">
-        <figure><a href="screenshots/iphone/en/1.png"><div class="phone"><img src="screenshots/web/en/1.jpg" alt="Список ваших слів з перекладом і стадією" loading="lazy" width="660" height="1434"></div></a><figcaption>Ваші слова і стадія кожного</figcaption></figure>
-        <figure><a href="screenshots/iphone/en/2.png"><div class="phone"><img src="screenshots/web/en/2.jpg" alt="Картка слова зі значенням і прикладами" loading="lazy" width="660" height="1434"></div></a><figcaption>Значення, приклади і вимова</figcaption></figure>
-        <figure><a href="screenshots/iphone/en/3.png"><div class="phone"><img src="screenshots/web/en/3.jpg" alt="Слово з двома значеннями" loading="lazy" width="660" height="1434"></div></a><figcaption>Кожне значення — окремо</figcaption></figure>
-        <figure><a href="screenshots/iphone/en/4.png"><div class="phone"><img src="screenshots/web/en/4.jpg" alt="Тренування: речення з пропуском" loading="lazy" width="660" height="1434"></div></a><figcaption>Тренування: згадайте слово</figcaption></figure>
-        <figure><a href="screenshots/iphone/en/5.png"><div class="phone"><img src="screenshots/web/en/5.jpg" alt="Тренування: відповідь і оцінка" loading="lazy" width="660" height="1434"></div></a><figcaption>Легко чи важко — і слово повернеться вчасно</figcaption></figure>
+      <div class="feature reveal">
+        <div class="feature-text">
+          <p class="eyebrow">Крок 1 · у книжці</p>
+          <h3>Виділіть слово і натисніть «Перекласти»</h3>
+          <p>Читаєте, бачите незнайоме слово — утримуйте на ньому палець і в меню виберіть «Перекласти». Виходити з книжки не треба.</p>
+          <ul class="checks">
+            <li>Працює в будь-якій читалці, браузері чи документі, де можна виділити текст</li>
+            <li>Так само через «Поділитися» або кнопку «Вставити» в застосунку</li>
+          </ul>
+          <p class="setup">Один раз: Параметри → Програми → Стандартні програми → Переклад → Vocabulary.</p>
+        </div>
+        <div class="phone-solo shots"><div class="phone"><a href="screenshots/iphone/en/1.png"><img src="screenshots/web/en/1.jpg" alt="Виділене слово в книжці і меню з пунктом Translate" loading="lazy" width="660" height="1434"></a></div></div>
+      </div>
+
+      <div class="feature rev reveal">
+        <div class="feature-text">
+          <p class="eyebrow">Крок 2 · просто над сторінкою</p>
+          <h3>Vocabulary відкривається поверх книжки</h3>
+          <p>Слово вже вписане, мова визначена. Перевірте переклад і натисніть «Save» — і читайте далі з того ж рядка.</p>
+          <ul class="checks">
+            <li>Переклад пропонує Apple Translation на вашому пристрої</li>
+            <li>Речення з книжки зберігається поруч зі словом</li>
+            <li>Усе можна виправити перед збереженням</li>
+          </ul>
+        </div>
+        <div class="phone-solo shots"><div class="phone"><a href="screenshots/iphone/en/2.png"><img src="screenshots/web/en/2.jpg" alt="Vocabulary відкрився над книжкою з виділеним словом" loading="lazy" width="660" height="1434"></a></div></div>
+      </div>
+
+      <div class="feature reveal">
+        <div class="feature-text">
+          <p class="eyebrow">Крок 3 · значення</p>
+          <h3>Значення і прості приклади до кожного слова</h3>
+          <p>Apple Intelligence пише по два речення для кожного значення, а слово в них підсвічене маркером, як у книжці.</p>
+          <ul class="checks">
+            <li>Кожне значення — окремо, зі своїм перекладом</li>
+            <li>Згенеровані приклади позначені: вони можуть помилятися</li>
+            <li>Вимова голосом системи</li>
+          </ul>
+        </div>
+        <div class="phone-solo shots"><div class="phone"><a href="screenshots/iphone/en/3.png"><img src="screenshots/web/en/3.jpg" alt="Картка слова зі значенням і прикладами" loading="lazy" width="660" height="1434"></a></div></div>
+      </div>
+
+      <div class="feature rev reveal">
+        <div class="feature-text">
+          <p class="eyebrow">Крок 4 · тренування</p>
+          <h3>Тренування, доки слово не стане вашим</h3>
+          <p>Кілька хвилин на день: речення з пропуском, далі згадування слова за значенням, а потім ваші власні фрази.</p>
+          <ul class="checks">
+            <li>До десяти слів за раз, приблизно три хвилини</li>
+            <li>«Легко» чи «Важко» — і слово повернеться саме тоді, коли варто</li>
+          </ul>
+        </div>
+        <div class="phone-solo shots"><div class="phone"><a href="screenshots/iphone/en/6.png"><img src="screenshots/web/en/6.jpg" alt="Тренування: відповідь і оцінка" loading="lazy" width="660" height="1434"></a></div></div>
       </div>
     </section>
 
@@ -373,6 +420,32 @@
     });
   </script>
   <script>window.I18N_EN={
+"Виділене слово в книжці і меню з пунктом Translate": "A word selected in a book and the menu with Translate",
+"Vocabulary відкрився над книжкою з виділеним словом": "Vocabulary opened over the book with the selected word",
+"Слово з книжки — у словник за два дотики": "From the book to your vocabulary in two taps",
+"Крок 1 · у книжці": "Step 1 · in the book",
+"Виділіть слово і натисніть «Перекласти»": "Select a word and tap Translate",
+"Читаєте, бачите незнайоме слово — утримуйте на ньому палець і в меню виберіть «Перекласти». Виходити з книжки не треба.": "You're reading and meet an unfamiliar word: hold your finger on it and choose Translate in the menu. No need to leave the book.",
+"Працює в будь-якій читалці, браузері чи документі, де можна виділити текст": "Works in any reader, browser or document where you can select text",
+"Так само через «Поділитися» або кнопку «Вставити» в застосунку": "Also through Share, or the Paste button in the app",
+"Один раз: Параметри → Програми → Стандартні програми → Переклад → Vocabulary.": "Once: Settings → Apps → Default Apps → Translation → Vocabulary.",
+"Крок 2 · просто над сторінкою": "Step 2 · right over the page",
+"Vocabulary відкривається поверх книжки": "Vocabulary opens on top of the book",
+"Слово вже вписане, мова визначена. Перевірте переклад і натисніть «Save» — і читайте далі з того ж рядка.": "The word is already filled in and its language set. Check the translation, tap Save, and read on from the same line.",
+"Переклад пропонує Apple Translation на вашому пристрої": "Apple Translation suggests the translation on your device",
+"Речення з книжки зберігається поруч зі словом": "The sentence from the book is saved with the word",
+"Усе можна виправити перед збереженням": "You can correct everything before saving",
+"Крок 3 · значення": "Step 3 · meanings",
+"Значення і прості приклади до кожного слова": "Meanings and simple examples for every word",
+"Apple Intelligence пише по два речення для кожного значення, а слово в них підсвічене маркером, як у книжці.": "Apple Intelligence writes two sentences for each meaning, with the word highlighted like a marker in a book.",
+"Кожне значення — окремо, зі своїм перекладом": "Each meaning on its own, with its own translation",
+"Згенеровані приклади позначені: вони можуть помилятися": "Generated examples are marked: they may be wrong",
+"Вимова голосом системи": "Pronunciation in the system voice",
+"Крок 4 · тренування": "Step 4 · practice",
+"Тренування, доки слово не стане вашим": "Practice until the word is yours",
+"Кілька хвилин на день: речення з пропуском, далі згадування слова за значенням, а потім ваші власні фрази.": "A few minutes a day: a sentence with a gap, then recalling the word from its meaning, then your own phrases.",
+"До десяти слів за раз, приблизно три хвилини": "Up to ten words at a time, about three minutes",
+"«Легко» чи «Важко» — і слово повернеться саме тоді, коли варто": "Easy or Hard, and the word comes back right when it should",
 "Vocabulary — особистий словник для будь-якої мови | koSphere": "Vocabulary — a personal vocabulary for any language | koSphere",
 "На головну koSphere": "koSphere home",
 "Як це працює": "How it works",
