@@ -2,7 +2,7 @@
  * Tiny UA/EN switcher.
  * The page is written in Ukrainian. Each page sets window.I18N_EN = { "<Ukrainian text>": "<English text>" }
  * before loading this script. Text nodes and alt / aria-label / title attributes whose (whitespace-normalised)
- * Ukrainian text is in the dictionary are swapped. Language: ?lang=en|uk, then the saved choice, then Ukrainian.
+ * Ukrainian text is in the dictionary are swapped. Language: ?lang=en|uk, then the saved choice, then English.
  */
 (function () {
   var EN = window.I18N_EN || {};
@@ -54,7 +54,7 @@
     var q = new URLSearchParams(location.search).get("lang");
     if (q === "en" || q === "uk") return q;
     try { var s = localStorage.getItem("ks-lang"); if (s === "en" || s === "uk") return s; } catch (e) {}
-    return "uk";
+    return "en";
   }
 
   collect();
