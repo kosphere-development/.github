@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Countdown — скільки днів до Ваших подій | koSphere</title>
+  <meta name="description" content="Countdown для iPhone, iPad і Mac: роки, місяці, дні, години, хвилини й секунди до подорожі, дня народження чи свята. Віджети на початковому й замкненому екрані.">
+  <meta property="og:title" content="Countdown — кожен день ближче">
+  <meta property="og:description" content="Скільки лишилося до подорожі, дня народження чи свята — у застосунку й на початковому екрані.">
+  <meta property="og:image" content="https://kosphere.com/apps/countdown/screenshots/web/en/1-list.jpg">
+  <link rel="icon" href="../../assets/apps/countdown.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #fff4f7; --bg-2: #f4efff; --surface: #ffffff; --text: #24132b; --muted: #6d5a73; --border: #f0dbe5;
+      --accent: #e0407a; --accent-2: #7b3fd0; --accent-ink: #ffffff;
+      --shadow: 0 1px 2px rgba(60,20,50,.05), 0 18px 40px rgba(120,40,90,.12);
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --bg: #160d1d; --bg-2: #0f0f1f; --surface: #221629; --text: #f6ecf4; --muted: #bba7bf; --border: #3a2843; --accent: #ff6f9d; --accent-ink: #160d1d; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 18px 40px rgba(0,0,0,.45); }
+    }
+    :root[data-theme="dark"] { --bg: #160d1d; --bg-2: #0f0f1f; --surface: #221629; --text: #f6ecf4; --muted: #bba7bf; --border: #3a2843; --accent: #ff6f9d; --accent-ink: #160d1d; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 18px 40px rgba(0,0,0,.45); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: linear-gradient(180deg, var(--bg), var(--bg-2)); color: var(--text); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: inherit; }
+    img { max-width: 100%; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 84%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; text-decoration: none; white-space: nowrap; }
+    .logo img { border-radius: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--muted); }
+    .nav-links a { text-decoration: none; }
+    .theme-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); width: 36px; height: 36px; border-radius: 10px; cursor: pointer; font-size: 16px; flex: none; }
+    .hide-sm { display: none; } @media (min-width: 760px) { .hide-sm { display: inline; } }
+    .hero { display: grid; gap: 40px; padding: 56px 0 32px; align-items: center; }
+    @media (min-width: 920px) { .hero { grid-template-columns: 1fr 1fr; padding: 88px 0 56px; } }
+    .pill { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); font-size: 13px; font-weight: 600; }
+    h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.02; margin: 18px 0 16px; font-weight: 900; letter-spacing: -.02em; }
+    h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { font-size: 1.15rem; color: var(--muted); max-width: 32em; margin: 0 0 22px; }
+    .meta { color: var(--muted); font-size: 14px; }
+    .phones { display: flex; justify-content: center; align-items: flex-end; gap: clamp(10px, 3vw, 22px); }
+    .phone { border-radius: 30px; padding: 6px; background: #0b0b10; box-shadow: 0 24px 60px -16px rgba(120,40,90,.45); border: 1px solid #2a2a36; width: min(46%, 270px); }
+    .phone:nth-child(2) { transform: translateY(-32px); }
+    .phone img { display: block; width: 100%; height: auto; border-radius: 24px; }
+    section { padding: 40px 0; }
+    h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.1; margin: 0 0 12px; font-weight: 850; letter-spacing: -.01em; }
+    .sub { color: var(--muted); margin: 0 0 28px; max-width: 40em; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
+    .card b { display: block; font-size: 1.05rem; margin-bottom: 6px; }
+    .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+    .feature { display: grid; gap: 28px; align-items: center; }
+    @media (min-width: 900px) { .feature { grid-template-columns: 1fr 1fr; gap: 56px; } }
+    .feature .phone { width: min(80%, 340px); margin: 0 auto; transform: none; }
+    .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .checks li { position: relative; padding-left: 30px; }
+    .checks li::before { content: "✦"; position: absolute; left: 4px; color: var(--accent); }
+    .support { text-align: center; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn { display: inline-flex; align-items: center; padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 15px; text-decoration: none; background: var(--surface); border: 1px solid var(--border); }
+    .btn.primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #fff; border: 0; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--muted); font-size: 14px; text-align: center; }
+    .lightbox { border: 0; padding: 0; margin: 0; max-width: none; max-height: none; width: 100vw; height: 100vh; height: 100dvh; background: rgba(0,0,0,.92); color: #fff; outline: none; }
+    .lightbox[open] { display: flex; align-items: center; justify-content: center; }
+    .lightbox::backdrop { background: rgba(0,0,0,.92); }
+    .lightbox figure { margin: 0; flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 8px 16px; min-width: 0; }
+    .lightbox img { display: block; width: auto; height: auto; object-fit: contain; border-radius: 16px; max-width: calc(100vw - 132px); max-height: calc(100dvh - 110px); }
+    .lightbox figcaption { margin-top: 10px; color: #d0d0d8; font-size: .95rem; text-align: center; white-space: pre; }
+    .lightbox button { background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 50%; width: 44px; height: 44px; font-size: 28px; line-height: 44px; padding: 0; cursor: pointer; flex: 0 0 auto; }
+    .lightbox .lb-prev { margin-left: 8px; } .lightbox .lb-next { margin-right: 8px; } .lightbox .lb-close { position: absolute; top: 12px; right: 12px; }
+    @media (max-width: 639px) { .lightbox img { max-width: calc(100vw - 16px); } .lightbox .lb-prev, .lightbox .lb-next { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top"><img src="../../assets/apps/countdown.svg" alt="" width="32" height="32">Countdown</a>
+      <nav class="nav-links">
+        <a class="hide-sm" href="../../">koSphere</a>
+        <a class="hide-sm" href="#widgets">Віджети</a>
+        <a class="hide-sm" href="#privacy">Приватність</a>
+        <a href="#support">Підтримка</a>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Перемкнути тему">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <span class="pill">✦ Countdown від koSphere · скоро в App Store</span>
+        <h1>Кожен день <em>ближче</em>.</h1>
+        <p class="lead">Додайте подорож, день народження, концерт чи свято — і бачте, скільки лишилося: роки, місяці, дні, години, хвилини й секунди. У застосунку й просто на початковому екрані.</p>
+        <p class="meta">iPhone · iPad · Mac · Безкоштовно, без покупок · Українська та англійська</p>
+      </div>
+      <div class="phones shots">
+        <div class="phone"><a href="screenshots/iphone/uk/1-list.png" data-shot="iphone/1-list.png"><img src="screenshots/web/uk/1-list.jpg" data-shot="web/1-list.jpg" alt="Список подій із кількістю днів" width="552" height="1200"></a></div>
+        <div class="phone"><a href="screenshots/iphone/uk/2-detail.png" data-shot="iphone/2-detail.png"><img src="screenshots/web/uk/2-detail.jpg" data-shot="web/2-detail.jpg" alt="Відлік до секунди: роки, місяці, дні, години, хвилини, секунди" width="552" height="1200"></a></div>
+      </div>
+    </div>
+
+    <section id="widgets">
+      <div class="wrap feature">
+        <div>
+          <h2>Віджети на початковому й замкненому екрані</h2>
+          <p class="sub">Найближча подія завжди перед очима — без відкриття застосунку.</p>
+          <ul class="checks">
+            <li>Малий і середній віджети: дні та живий таймер годин, хвилин і секунд</li>
+            <li>Круглий, прямокутний і рядковий віджети замкненого екрана</li>
+            <li>Для кожного віджета — своя подія або найближча автоматично</li>
+            <li>Торкніться віджета — відкриється його подія</li>
+          </ul>
+        </div>
+        <div class="shots"><div class="phone"><a href="screenshots/iphone/uk/3-widgets.png" data-shot="iphone/3-widgets.png"><img src="screenshots/web/uk/3-widgets.jpg" data-shot="web/3-widgets.jpg" alt="Віджети Countdown на початковому й замкненому екрані" loading="lazy" width="552" height="1200"></a></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Усе, що потрібно для очікування</h2>
+        <p class="sub">Просто, гарно й без зайвого.</p>
+        <div class="grid">
+          <div class="card"><b>До секунди</b><p>Повний відлік: роки, місяці, дні, години, хвилини й секунди.</p></div>
+          <div class="card"><b>Щорічні події</b><p>Дні народження й річниці самі починають відлік знову після свого дня.</p></div>
+          <div class="card"><b>У сам день</b><p>Countdown святкує разом із Вами, а після разової події показує, скільки минуло.</p></div>
+          <div class="card"><b>Ваші фото</b><p>Поставте фото на фон події: картка, сторінка й віджет стануть Вашими.</p></div>
+          <div class="card"><b>Кольори й символи</b><p>Шість тем і дванадцять символів, щоб кожна подія мала свій вигляд.</p></div>
+          <div class="card"><b>Для всіх</b><p>Світла й темна тема, великий текст і VoiceOver.</p></div>
+          <div class="card"><b>iPhone, iPad і Mac</b><p>Той самий застосунок на всіх пристроях, з віджетами на iPhone, iPad і робочому столі Mac.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="wrap feature">
+        <div class="shots"><div class="phone"><a href="screenshots/iphone/uk/4-editor.png" data-shot="iphone/4-editor.png"><img src="screenshots/web/uk/4-editor.jpg" data-shot="web/4-editor.jpg" alt="Нова подія: назва, дата, час, символ і колір" loading="lazy" width="552" height="1200"></a></div></div>
+        <div>
+          <h2>Ваші події — лише Ваші</h2>
+          <p class="sub">Без облікового запису, реклами, аналітики й сервера. Події зберігаються лише на Вашому пристрої, і нічого не надсилається ні нам, ні комусь іншому.</p>
+          <a class="btn" href="privacy.html">Політика приватності</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="support">
+      <div class="wrap">
+        <h2>Підтримка</h2>
+        <p class="sub" style="margin-left:auto;margin-right:auto">Питання, ідеї чи помилка? Напишіть нам — відповідаємо особисто.</p>
+        <div class="links">
+          <a class="btn primary" href="mailto:kosphere.development.countdown@gmail.com">kosphere.development.countdown@gmail.com</a>
+          <a class="btn" href="privacy.html">Політика приватності</a>
+          <a class="btn" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Умови використання</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> koSphere · <a href="../../">kosphere.com</a></footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const root = document.documentElement;
+    try { const t = localStorage.getItem("ks-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      root.dataset.theme = dark ? "light" : "dark";
+      try { localStorage.setItem("ks-theme", root.dataset.theme); } catch (e) {}
+    });
+    // Privacy link and screenshots follow the chosen language.
+    document.addEventListener("click", e => {
+      const a = e.target.closest('a[href="privacy.html"]');
+      if (a && root.lang === "en") { e.preventDefault(); location.href = "privacy-en.html"; }
+    });
+    function shots() {
+      const lang = root.lang === "en" ? "en" : "uk";
+      document.querySelectorAll("[data-shot]").forEach(el => {
+        const [kind, file] = el.dataset.shot.split("/");
+        el.setAttribute(el.tagName === "A" ? "href" : "src", "screenshots/" + kind + "/" + lang + "/" + file);
+      });
+    }
+    new MutationObserver(shots).observe(root, { attributes: true, attributeFilter: ["lang"] });
+  </script>
+  <script>window.I18N_EN={
+"Countdown — скільки днів до Ваших подій | koSphere": "Countdown — days left until your events | koSphere",
+"Віджети": "Widgets",
+"Приватність": "Privacy",
+"Підтримка": "Support",
+"Перемкнути тему": "Toggle theme",
+"✦ Countdown від koSphere · скоро в App Store": "✦ Countdown by koSphere · coming to the App Store",
+"Кожен день": "Every day",
+"ближче": "closer",
+"Додайте подорож, день народження, концерт чи свято — і бачте, скільки лишилося: роки, місяці, дні, години, хвилини й секунди. У застосунку й просто на початковому екрані.": "Add a trip, a birthday, a concert or a holiday and see how long is left: years, months, days, hours, minutes and seconds. In the app and right on your Home Screen.",
+"iPhone · iPad · Mac · Безкоштовно, без покупок · Українська та англійська": "iPhone · iPad · Mac · Free, no purchases · English and Ukrainian",
+"Список подій із кількістю днів": "A list of events with the days left",
+"Відлік до секунди: роки, місяці, дні, години, хвилини, секунди": "Counted to the second: years, months, days, hours, minutes, seconds",
+"Віджети на початковому й замкненому екрані": "Widgets on the Home Screen and the Lock Screen",
+"Найближча подія завжди перед очима — без відкриття застосунку.": "The next event is always in sight, without opening the app.",
+"Малий і середній віджети: дні та живий таймер годин, хвилин і секунд": "Small and medium widgets: the days and a live hours-minutes-seconds timer",
+"Круглий, прямокутний і рядковий віджети замкненого екрана": "Round, rectangular and inline Lock Screen widgets",
+"Для кожного віджета — своя подія або найближча автоматично": "An event of your choice for each widget, or the next one automatically",
+"Торкніться віджета — відкриється його подія": "Tap a widget to open its event",
+"Віджети Countdown на початковому й замкненому екрані": "Countdown widgets on the Home Screen and the Lock Screen",
+"Усе, що потрібно для очікування": "Everything you need while you wait",
+"Просто, гарно й без зайвого.": "Simple, good-looking, nothing extra.",
+"До секунди": "To the second",
+"Повний відлік: роки, місяці, дні, години, хвилини й секунди.": "The full countdown: years, months, days, hours, minutes and seconds.",
+"Щорічні події": "Yearly events",
+"Дні народження й річниці самі починають відлік знову після свого дня.": "Birthdays and anniversaries start counting again by themselves after their day.",
+"У сам день": "On the day",
+"Countdown святкує разом із Вами, а після разової події показує, скільки минуло.": "Countdown celebrates with you, and after a one-time event shows how long ago it was.",
+"Кольори й символи": "Colours and symbols",
+"Шість тем і дванадцять символів, щоб кожна подія мала свій вигляд.": "Six themes and twelve symbols, so every event has its own look.",
+"Для всіх": "For everyone",
+"Світла й темна тема, великий текст і VoiceOver.": "Light and dark appearance, larger text and VoiceOver.",
+"iPhone, iPad і Mac": "iPhone, iPad and Mac",
+"Той самий застосунок на всіх пристроях, з віджетами на iPhone, iPad і робочому столі Mac.": "The same app on all your devices, with widgets on iPhone, iPad and the Mac desktop.",
+"Ваші фото": "Your photos",
+"Поставте фото на фон події: картка, сторінка й віджет стануть Вашими.": "Put a photo behind an event: its card, page and widget become yours.",
+"Нова подія: назва, дата, час, символ і колір": "A new event: name, date, time, symbol and colour",
+"Ваші події — лише Ваші": "Your events stay yours",
+"Без облікового запису, реклами, аналітики й сервера. Події зберігаються лише на Вашому пристрої, і нічого не надсилається ні нам, ні комусь іншому.": "No account, ads, analytics or server. Your events are stored only on your device, and nothing is sent to us or to anyone else.",
+"Політика приватності": "Privacy Policy",
+"Питання, ідеї чи помилка? Напишіть нам — відповідаємо особисто.": "A question, an idea or a bug? Write to us; we answer personally.",
+"Умови використання": "Terms of Use"
+};</script>
+  <script src="i18n.js"></script>
+  <script src="lightbox.js"></script>
+</body>
+</html>
