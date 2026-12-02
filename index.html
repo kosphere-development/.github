@@ -590,8 +590,7 @@
       document.querySelectorAll('[data-lang-link]').forEach(function (a) { a.search = '?lang=' + l; });
     }
     var savedLang = store('ks-lang');
-    var navLang = (navigator.language || 'en').toLowerCase();
-    setLang(savedLang || (/^(uk|ru)/.test(navLang) ? 'uk' : 'en'));
+    setLang(savedLang === 'uk' ? 'uk' : 'en');
     document.getElementById('langBtn').addEventListener('click', function () {
       var next = root.getAttribute('data-lang') === 'en' ? 'uk' : 'en';
       setLang(next); store('ks-lang', next);
