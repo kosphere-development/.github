@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jarfill — накопичення на мрію | koSphere</title>
+  <meta name="description" content="Jarfill for iPhone: save for your dreams and watch each dream's picture develop as you put money aside. Plans, reminders, Home and Lock Screen widgets, and dreams you save for together with others.">
+  <meta property="og:title" content="Jarfill: save for your dream">
+  <meta property="og:description" content="Every amount you set aside develops your dream's picture, in the app and on your Home Screen.">
+  <meta property="og:image" content="https://kosphere.com/apps/savings-goals/screenshots/web/en/1-home.jpg">
+  <link rel="icon" href="../../assets/apps/savings-goals.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #f7f1e8; --bg-2: #f1e8da; --surface: #ffffff; --text: #2a1d10; --muted: #6f604f; --border: #eadbc6;
+      --accent: #9c5a00; --accent-2: #d08a1f; --accent-ink: #ffffff;
+      --shadow: 0 1px 2px rgba(60,40,10,.05), 0 18px 40px rgba(120,80,20,.12);
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --bg: #17120c; --bg-2: #100d09; --surface: #231b12; --text: #f5ede2; --muted: #c1b29e; --border: #3b2f20; --accent: #e8a540; --accent-ink: #17120c; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 18px 40px rgba(0,0,0,.45); }
+    }
+    :root[data-theme="dark"] { --bg: #17120c; --bg-2: #100d09; --surface: #231b12; --text: #f5ede2; --muted: #c1b29e; --border: #3b2f20; --accent: #e8a540; --accent-ink: #17120c; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 18px 40px rgba(0,0,0,.45); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: linear-gradient(180deg, var(--bg), var(--bg-2)); color: var(--text); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: inherit; }
+    img { max-width: 100%; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 84%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .home { display: inline-flex; align-items: center; gap: 8px; flex: none; padding: 5px 12px 5px 5px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); text-decoration: none; font-weight: 700; font-size: 14px; }
+    .home:hover { color: var(--text); }
+    .home img { width: 24px; height: 24px; border-radius: 50%; display: block; }
+    .home svg { width: 14px; height: 14px; }
+    @media (max-width: 520px) { .home span { display: none; } .home { padding: 5px 8px 5px 5px; } }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; text-decoration: none; white-space: nowrap; }
+    .logo img { border-radius: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--muted); }
+    .nav-links a { text-decoration: none; }
+    .theme-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); width: 36px; height: 36px; border-radius: 10px; cursor: pointer; font-size: 16px; flex: none; }
+    .hide-sm { display: none; } @media (min-width: 760px) { .hide-sm { display: inline; } }
+    .hero { display: grid; gap: 40px; padding: 56px 0 32px; align-items: center; }
+    @media (min-width: 920px) { .hero { grid-template-columns: 1fr 1fr; padding: 88px 0 56px; } }
+    .pill { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); font-size: 13px; font-weight: 600; }
+    h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.02; margin: 18px 0 16px; font-weight: 900; letter-spacing: -.02em; }
+    h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { font-size: 1.15rem; color: var(--muted); max-width: 32em; margin: 0 0 22px; }
+    .meta { color: var(--muted); font-size: 14px; }
+    .phones { display: flex; justify-content: center; align-items: flex-end; gap: clamp(10px, 3vw, 22px); }
+    .phone { border-radius: 30px; padding: 6px; background: #0b0b10; box-shadow: 0 24px 60px -16px rgba(120,80,20,.4); border: 1px solid #2a2a36; width: min(46%, 270px); }
+    .phone:nth-child(2) { transform: translateY(-32px); }
+    .phone img { display: block; width: 100%; height: auto; border-radius: 24px; }
+    section { padding: 40px 0; }
+    h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.1; margin: 0 0 12px; font-weight: 850; letter-spacing: -.01em; }
+    .sub { color: var(--muted); margin: 0 0 28px; max-width: 40em; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
+    .card b { display: block; font-size: 1.05rem; margin-bottom: 6px; }
+    .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+    .feature { display: grid; gap: 28px; align-items: center; }
+    @media (min-width: 900px) { .feature { grid-template-columns: 1fr 1fr; gap: 56px; } }
+    .feature .phone { width: min(80%, 340px); margin: 0 auto; transform: none; }
+    .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .checks li { position: relative; padding-left: 30px; }
+    .checks li::before { content: "✦"; position: absolute; left: 4px; color: var(--accent); }
+    .support { text-align: center; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn { display: inline-flex; align-items: center; padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 15px; text-decoration: none; background: var(--surface); border: 1px solid var(--border); }
+    .btn.primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #fff; border: 0; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--muted); font-size: 14px; text-align: center; }
+    .lightbox { border: 0; padding: 0; margin: 0; max-width: none; max-height: none; width: 100vw; height: 100vh; height: 100dvh; background: rgba(0,0,0,.92); color: #fff; outline: none; }
+    .lightbox[open] { display: flex; align-items: center; justify-content: center; }
+    .lightbox::backdrop { background: rgba(0,0,0,.92); }
+    .lightbox figure { margin: 0; flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 8px 16px; min-width: 0; }
+    .lightbox img { display: block; width: auto; height: auto; object-fit: contain; border-radius: 16px; max-width: calc(100vw - 132px); max-height: calc(100dvh - 110px); }
+    .lightbox figcaption { margin-top: 10px; color: #d0d0d8; font-size: .95rem; text-align: center; white-space: pre; }
+    .lightbox button { background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 50%; width: 44px; height: 44px; font-size: 28px; line-height: 44px; padding: 0; cursor: pointer; flex: 0 0 auto; }
+    .lightbox .lb-prev { margin-left: 8px; } .lightbox .lb-next { margin-right: 8px; } .lightbox .lb-close { position: absolute; top: 12px; right: 12px; }
+    @media (max-width: 639px) { .lightbox img { max-width: calc(100vw - 16px); } .lightbox .lb-prev, .lightbox .lb-next { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <a class="home" href="../../" title="На головну koSphere" aria-label="На головну koSphere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><img src="../../assets/favicon.png" alt="" width="24" height="24"><span>koSphere</span></a>
+        <a class="logo" href="#top"><img src="../../assets/apps/savings-goals.svg" alt="" width="32" height="32">Jarfill</a>
+      </div>
+      <nav class="nav-links">
+        <a class="hide-sm" href="#together">Разом</a>
+        <a class="hide-sm" href="#privacy">Приватність</a>
+        <a href="#support">Підтримка</a>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Перемкнути тему">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <span class="pill">✦ Jarfill від koSphere</span>
+        <h1>Мрія <em>проявляється</em>, поки Ви відкладаєте.</h1>
+        <p class="lead">Додайте мрію й картинку. Спочатку вона сіра, а кожна відкладена сума її проявляє. Видно, скільки зібрано, скільки лишилось і коли досягнете мети.</p>
+        <p class="meta">iPhone · Jarfill Pro · 11 мов</p>
+        <p><span class="btn primary">Скоро в App Store</span></p>
+      </div>
+      <div class="phones shots">
+        <div class="phone"><a href="screenshots/iphone/uk/1-home.png" data-shot="iphone/1-home.png"><img src="screenshots/web/uk/1-home.jpg" data-shot="web/1-home.jpg" alt="Мрії з картинками, що проявляються" width="552" height="1200"></a></div>
+        <div class="phone"><a href="screenshots/iphone/uk/2-dream.png" data-shot="iphone/2-dream.png"><img src="screenshots/web/uk/2-dream.jpg" data-shot="web/2-dream.jpg" alt="Сторінка мрії: зібрано, лишилось і план" width="552" height="1200"></a></div>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <h2>Усе для Вашої мрії</h2>
+        <p class="sub">Без банку: Ви самі записуєте, що відклали.</p>
+        <div class="grid">
+          <div class="card"><b>Картинка, що проявляється</b><p>Вбудована картинка або Ваше фото. Що більше відкладено, то яскравіша мрія.</p></div>
+          <div class="card"><b>План</b><p>Дата мети й Ваш ритм — план рахує, скільки відкладати щоразу.</p></div>
+          <div class="card"><b>Нагадування</b><p>Для кожної мрії своє нагадування; його пропущено, якщо за цей період уже відкладено.</p></div>
+          <div class="card"><b>Будь-яка валюта</b><p>Своя валюта для кожної мрії, з копійками.</p></div>
+          <div class="card"><b>Історія</b><p>Кожен внесок і зняття, архів і досягнуті мрії.</p></div>
+          <div class="card"><b>iCloud</b><p>Дані у Вашому iCloud і повертаються на новому iPhone.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="widgets">
+      <div class="wrap feature">
+        <div>
+          <h2>Віджети на початковому й замкненому екрані</h2>
+          <p class="sub">Мрія завжди перед очима.</p>
+          <ul class="checks">
+            <li>Додавайте гроші просто з віджета, не відкриваючи застосунок</li>
+            <li>Для кожного віджета — своя мрія</li>
+            <li>Віджети замкненого екрана</li>
+          </ul>
+        </div>
+        <div class="shots"><div class="phone"><a href="screenshots/iphone/uk/3-widgets.png" data-shot="iphone/3-widgets.png"><img src="screenshots/web/uk/3-widgets.jpg" data-shot="web/3-widgets.jpg" alt="Галерея віджетів Jarfill" loading="lazy" width="552" height="1200"></a></div></div>
+      </div>
+    </section>
+
+    <section id="together">
+      <div class="wrap feature">
+        <div class="shots"><div class="phone"><a href="screenshots/iphone/uk/4-invitation.png" data-shot="iphone/4-invitation.png"><img src="screenshots/web/uk/4-invitation.jpg" data-shot="web/4-invitation.jpg" alt="Запрошення відкладати разом на мрію" loading="lazy" width="552" height="1200"></a></div></div>
+        <div>
+          <h2>Відкладайте разом</h2>
+          <p class="sub">Поділіться мрією з тими, з ким збираєте: партнером, родиною чи друзями.</p>
+          <ul class="checks">
+            <li>Усі бачать суму, прогрес і хто скільки додав</li>
+            <li>Ви вирішуєте, чи можуть учасники додавати гроші, чи лише дивитися</li>
+            <li>Ціль, картинку й план змінює лише власник; нагадування в кожного свої</li>
+            <li>Ваші інші мрії лишаються приватними</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="pro">
+      <div class="wrap">
+        <h2>Jarfill Pro</h2>
+        <p class="sub">Jarfill Pro відкриває застосунок: мрії, плани, нагадування, віджети й спільні мрії. Учасникам спільної мрії теж потрібен Pro або Family.</p>
+        <div class="grid">
+          <div class="card"><b>Місячна</b><p>7 днів безкоштовно для тих, кому доступно, потім щомісяця.</p></div>
+          <div class="card"><b>Річна</b><p>7 днів безкоштовно для тих, кому доступно, потім щороку.</p></div>
+          <div class="card"><b>Family</b><p>Місячна, для родини: через Сімейний доступ Apple — до 5 членів родини.</p></div>
+          <div class="card"><b>Скасування</b><p>Будь-коли в налаштуваннях App Store. Нагадаємо за 2 дні до кінця пробного тижня.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="wrap">
+        <h2>Ваші гроші — лише Ваші</h2>
+        <p class="sub">Без облікового запису, реклами, аналітики й нашого сервера, без доступу до банку. Мрії зберігаються на Вашому iPhone і у Вашому власному iCloud. Спільну мрію бачать лише ті, кого Ви запросили. Ми не отримуємо Ваших даних.</p>
+        <a class="btn" href="privacy.html">Політика приватності</a>
+      </div>
+    </section>
+
+    <section id="support" class="support">
+      <div class="wrap">
+        <h2>Підтримка</h2>
+        <p class="sub" style="margin-left:auto;margin-right:auto">Питання, ідеї чи помилка? Напишіть нам — відповідаємо особисто.</p>
+        <div class="links">
+          <a class="btn" href="privacy.html">Політика приватності</a>
+          <a class="btn" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Умови використання</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> koSphere · <a href="../../">kosphere.com</a></footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const root = document.documentElement;
+    try { const t = localStorage.getItem("ks-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      root.dataset.theme = dark ? "light" : "dark";
+      try { localStorage.setItem("ks-theme", root.dataset.theme); } catch (e) {}
+    });
+    // Privacy link and screenshots follow the chosen language.
+    document.addEventListener("click", e => {
+      const a = e.target.closest('a[href="privacy.html"]');
+      if (a && root.lang === "en") { e.preventDefault(); location.href = "privacy-en.html"; }
+    });
+    function shots() {
+      const lang = root.lang === "en" ? "en" : "uk";
+      document.querySelectorAll("[data-shot]").forEach(el => {
+        const [kind, file] = el.dataset.shot.split("/");
+        el.setAttribute(el.tagName === "A" ? "href" : "src", "screenshots/" + kind + "/" + lang + "/" + file);
+      });
+    }
+    new MutationObserver(shots).observe(root, { attributes: true, attributeFilter: ["lang"] });
+  </script>
+  <script>window.I18N_EN={
+"На головну koSphere": "koSphere home",
+"Разом": "Together",
+"Приватність": "Privacy",
+"Підтримка": "Support",
+"Перемкнути тему": "Toggle theme",
+"✦ Jarfill від koSphere": "✦ Jarfill by koSphere",
+"Мрія": "Your dream",
+"проявляється": "develops",
+", поки Ви відкладаєте.": " as you save.",
+"Додайте мрію й картинку. Спочатку вона сіра, а кожна відкладена сума її проявляє. Видно, скільки зібрано, скільки лишилось і коли досягнете мети.": "Add a dream and a picture. It starts grey, and every amount you set aside develops it. See how much is saved, how much is left and when you'll get there.",
+"iPhone · Jarfill Pro · 11 мов": "iPhone · Jarfill Pro · 11 languages",
+"Скоро в App Store": "Coming soon to the App Store",
+"Мрії з картинками, що проявляються": "Dreams with pictures that develop",
+"Сторінка мрії: зібрано, лишилось і план": "A dream's page: saved, left and the plan",
+"Усе для Вашої мрії": "Everything for your dream",
+"Без банку: Ви самі записуєте, що відклали.": "No bank: you note what you put aside yourself.",
+"Картинка, що проявляється": "A picture that develops",
+"Вбудована картинка або Ваше фото. Що більше відкладено, то яскравіша мрія.": "A built-in picture or your own photo. The more you save, the brighter the dream.",
+"План": "A plan",
+"Дата мети й Ваш ритм — план рахує, скільки відкладати щоразу.": "A target date and your rhythm: the plan counts how much to put aside each time.",
+"Нагадування": "Reminders",
+"Для кожної мрії своє нагадування; його пропущено, якщо за цей період уже відкладено.": "Each dream has its own reminder; it's skipped when that period already has money put aside.",
+"Будь-яка валюта": "Any currency",
+"Своя валюта для кожної мрії, з копійками.": "Its own currency for every dream, with cents.",
+"Історія": "History",
+"Кожен внесок і зняття, архів і досягнуті мрії.": "Every deposit and withdrawal, the archive and the dreams you reached.",
+"iCloud": "iCloud",
+"Дані у Вашому iCloud і повертаються на новому iPhone.": "Your data is kept in your own iCloud and comes back on a new iPhone.",
+"Віджети на початковому й замкненому екрані": "Widgets on the Home Screen and the Lock Screen",
+"Мрія завжди перед очима.": "Your dream, always in sight.",
+"Додавайте гроші просто з віджета, не відкриваючи застосунок": "Add money right from the widget, no app to open",
+"Для кожного віджета — своя мрія": "A dream of your choice for each widget",
+"Віджети замкненого екрана": "Lock Screen widgets",
+"Галерея віджетів Jarfill": "Jarfill's widget gallery",
+"Запрошення відкладати разом на мрію": "An invitation to save together for a dream",
+"Відкладайте разом": "Save together",
+"Поділіться мрією з тими, з ким збираєте: партнером, родиною чи друзями.": "Share a dream with the people you save with: a partner, family or friends.",
+"Усі бачать суму, прогрес і хто скільки додав": "Everyone sees the total, the progress and who added how much",
+"Ви вирішуєте, чи можуть учасники додавати гроші, чи лише дивитися": "You decide whether participants can add money or only watch",
+"Ціль, картинку й план змінює лише власник; нагадування в кожного свої": "Only the owner changes the goal, the picture and the plan; reminders stay personal",
+"Ваші інші мрії лишаються приватними": "Your other dreams stay private",
+"Jarfill Pro відкриває застосунок: мрії, плани, нагадування, віджети й спільні мрії. Учасникам спільної мрії теж потрібен Pro або Family.": "Jarfill Pro opens the app: dreams, plans, reminders, widgets and shared dreams. People in a shared dream need Pro or Family too.",
+"Місячна": "Monthly",
+"7 днів безкоштовно для тих, кому доступно, потім щомісяця.": "A 7-day free trial for those eligible, then every month.",
+"Річна": "Yearly",
+"7 днів безкоштовно для тих, кому доступно, потім щороку.": "A 7-day free trial for those eligible, then every year.",
+"Family": "Family",
+"Місячна, для родини: через Сімейний доступ Apple — до 5 членів родини.": "Monthly, for the family: shared through Apple Family Sharing with up to 5 family members.",
+"Скасування": "Cancelling",
+"Будь-коли в налаштуваннях App Store. Нагадаємо за 2 дні до кінця пробного тижня.": "Any time in your App Store settings. We remind you 2 days before the free week ends.",
+"Ваші гроші — лише Ваші": "Your savings stay yours",
+"Без облікового запису, реклами, аналітики й нашого сервера, без доступу до банку. Мрії зберігаються на Вашому iPhone і у Вашому власному iCloud. Спільну мрію бачать лише ті, кого Ви запросили. Ми не отримуємо Ваших даних.": "No account, ads, analytics or server of ours, and no bank access. Your dreams are stored on your iPhone and in your own iCloud. A shared dream is seen only by the people you invited. We receive none of your data.",
+"Політика приватності": "Privacy Policy",
+"Питання, ідеї чи помилка? Напишіть нам — відповідаємо особисто.": "A question, an idea or a bug? Write to us; we answer personally.",
+"Умови використання": "Terms of Use",
+"Jarfill — накопичення на мрію | koSphere": "Jarfill — save for your dream | koSphere"
+};</script>
+  <script src="i18n.js"></script>
+  <script src="lightbox.js"></script>
+</body>
+</html>
