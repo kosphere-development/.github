@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects Tracker — koSphere</title>
-  <meta name="description" content="Projects Tracker is a project portfolio planner. The whole portfolio on one timeline, with no server or database: your data lives in your GitHub.">
+  <meta name="description" content="Projects Tracker is a project portfolio planner for teams of people and AI agents. The whole portfolio on one timeline, what needs attention today, and what every agent is doing, with no server or database: your data lives in your GitHub.">
   <meta property="og:title" content="Projects Tracker: your whole project portfolio on one timeline">
-  <meta property="og:description" content="Who works on what, which stage each project is at, what starts or ends soon. No server: the data is YAML in your GitHub.">
+  <meta property="og:description" content="Who works on what, which stage each project is at, what needs attention today and what your AI agents are doing. No server: the data is YAML in your GitHub.">
   <meta property="og:image" content="https://kosphere.com/apps/projects-tracker/images/01-timeline.jpg">
   <link rel="icon" type="image/png" href="../../assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -256,13 +256,13 @@
       <div class="wrap">
         <span class="pill">✦ Projects Tracker від koSphere</span>
         <h1>Весь портфель проєктів — <span class="grad">на одному таймлайні</span></h1>
-        <p class="lead">Хто над чим працює, на якому етапі кожен проєкт, що стартує чи завершується найближчими днями, де живе кожне середовище — і кого про що спитати сьогодні.</p>
+        <p class="lead">Хто над чим працює, на якому етапі кожен проєкт, що потребує уваги сьогодні і що роблять ваші AI-агенти — разом із командою, середовищами й нотатками.</p>
         <div class="cta">
           <a class="btn btn-primary" href="https://tracker.kosphere.com" target="_blank" rel="noopener">Відкрити live demo →</a>
           <a class="btn btn-ghost" href="#features">Подивитися можливості</a>
         </div>
         <div class="chips">
-          <span>Без сервера</span><span>Без бази даних</span><span>Дані — у вашому GitHub</span><span>Працює на телефоні</span>
+          <span>Без сервера</span><span>Без бази даних</span><span>Дані — у вашому GitHub</span><span>Працює на телефоні</span><span>Люди й AI-агенти разом</span>
         </div>
         <div class="browser">
           <div class="browser-bar"><i></i><i></i><i></i><span class="url">tracker.kosphere.com</span></div>
@@ -296,6 +296,12 @@
             <p>Посилання на середовища, дашборди й пайплайни розкидані по закладках.</p>
             <div class="a"><b>→</b> DEV, UAT, PROD з усіма посиланнями на сторінці проєкту — і глобальний пошук по них.</div>
           </div>
+          <div class="pain reveal">
+            <div class="emoji">🤖</div>
+            <div class="q">«Що зараз роблять наші AI-агенти?»</div>
+            <p>Claude і Copilot працюють у різних репозиторіях, а хто з них завис чи чекає на відповідь — невідомо.</p>
+            <div class="a"><b>→</b> Сторінка агентів: хто працює, хто впав, хто чекає на вас і чим закінчилася кожна робота.</div>
+          </div>
         </div>
       </div>
     </section>
@@ -310,23 +316,38 @@
 
         <div class="feature reveal">
           <div class="feature-text">
-            <div class="eyebrow">Таймлайн</div>
-            <h3>Бачите весь портфель з першого погляду</h3>
-            <p>Кожен проєкт — рядок, кожен етап — кольорова смуга на спільному календарі. Пройдена частина зафарбована, тож прогрес видно одразу.</p>
+            <div class="eyebrow">Red Flag</div>
+            <h3>Що потребує уваги — першою сторінкою</h3>
+            <p>Трекер сам знаходить проблеми в даних: етапи, що прострочені й не завершені, заблоковані кроки, дати, які ще не погоджені, агентів, що впали або чекають на відповідь, і відкриті нотатки за минулі дні.</p>
             <ul class="checks">
-              <li>Масштаб Місяць / Квартал / Рік, зум і прокрутка жестами</li>
-              <li>Перетягніть смугу, щоб змінити дати — одне збереження, один коміт</li>
-              <li>Фільтри за типом етапу (UAT, Go-live…) і за людиною</li>
-              <li>Блок «Наступні 14 днів»: що стартує й завершується найближчим часом</li>
+              <li>«Projects now»: лише проєкти, де щось не так, з причиною і посиланням</li>
+              <li>Агенти, що чекають на ваше рішення, — з питанням, на яке треба відповісти</li>
+              <li>Коли все гаразд — «Everything OK, relax man»</li>
             </ul>
           </div>
-          <div class="stack">
-            <figure class="shot"><img src="images/02-timeline-stage-details.jpg" alt="Картка етапу з датами, командою і посиланнями" loading="lazy"></figure>
-            <figure class="shot"><img src="images/03-timeline-filter.jpg" alt="Фільтр таймлайну за етапом" loading="lazy"></figure>
-          </div>
+          <figure class="shot"><img src="images/33-red-flag.jpg" alt="Red Flag: агенти, що потребують уваги, і проєкти з проблемами" loading="lazy"></figure>
         </div>
 
         <div class="feature rev reveal">
+          <div class="feature-text">
+            <div class="eyebrow">Таймлайн</div>
+            <h3>Бачите весь портфель з першого погляду</h3>
+            <p>Кожен проєкт — рядок, кожен етап — кольорова смуга на спільному календарі. Пройдена частина зафарбована, тож прогрес видно одразу, а червона лінія показує сьогодні.</p>
+            <ul class="checks">
+              <li>Масштаб Тиждень / Місяць / Квартал / Рік і «Fit», щоб побачити все</li>
+              <li>«Hide completed» і «Hide planned» лишають лише те, що триває</li>
+              <li>Перетягніть смугу, щоб змінити дати — одне збереження, один коміт</li>
+              <li>Етапи одного типу, що перекриваються, складаються в одну смугу</li>
+              <li>Фільтри за етапом, статусом і людиною — прямо в адресі, щоб поділитися</li>
+            </ul>
+          </div>
+          <div class="stack">
+            <figure class="shot"><img src="images/02-timeline-stage-details.jpg" alt="Картка етапу з датами, задачами і командою" loading="lazy"></figure>
+            <figure class="shot"><img src="images/03-timeline-filter.jpg" alt="Таймлайн, відфільтрований за статусом" loading="lazy"></figure>
+          </div>
+        </div>
+
+        <div class="feature reveal">
           <div class="feature-text">
             <div class="eyebrow">Проєкти</div>
             <h3>Стан портфеля — у чотирьох числах</h3>
@@ -339,45 +360,76 @@
           <figure class="shot"><img src="images/05-projects-counter-filter.jpg" alt="Список проєктів, відфільтрований лічильником" loading="lazy"></figure>
         </div>
 
-        <div class="feature reveal">
+        <div class="feature rev reveal">
           <div class="feature-text">
             <div class="eyebrow">Сторінка проєкту</div>
-            <h3>Усе про проєкт — на одній сторінці</h3>
-            <p>Опис, власний таймлайн, етапи з коментарями, команда за ролями і середовища з усіма посиланнями — Grafana, Azure, GitHub, CI, дизайни, runbooks.</p>
+            <h3>Усе про проєкт — і в тому порядку, як зручно вам</h3>
+            <p>Власний таймлайн, етапи із задачами, плани робіт, питання з нотаток і AI-агенти проєкту — ліворуч; команда за ролями, середовища й посилання — праворуч.</p>
             <ul class="checks">
+              <li>«Customize layout»: перетягуйте блоки, міняйте колонку й ширину, ховайте зайве</li>
+              <li>Розкладка ваша — і в репозиторії нотаток, тож вона з вами в будь-якому браузері</li>
               <li>Секції посилань, які ви називаєте самі: Jira, Knowledge, Design…</li>
               <li>Окрема команда для етапу — наприклад, інші QA на UAT2</li>
-              <li>Кнопка «Редагувати» для кожної частини; зміни не перезапишуть чужі</li>
             </ul>
           </div>
           <div class="stack">
-            <figure class="shot"><img src="images/06-project.jpg" alt="Сторінка проєкту з етапами, командою і середовищами" loading="lazy"></figure>
-            <figure class="shot"><img src="images/23-project-links.jpg" alt="Секції посилань проєкту" loading="lazy"></figure>
+            <figure class="shot"><img src="images/36-project-customize.jpg" alt="Сторінка проєкту в режимі налаштування розкладки" loading="lazy"></figure>
+            <figure class="shot"><img src="images/23-project-links.jpg" alt="Середовища і секції посилань проєкту" loading="lazy"></figure>
           </div>
+        </div>
+
+        <div class="feature reveal">
+          <div class="feature-text">
+            <div class="eyebrow">Плани робіт</div>
+            <h3>Нічний реліз — по хвилинах</h3>
+            <p>План — це кроки однієї події: реліз, міграція, cutover. У кожного кроку час, відповідальні і статус; кроки можуть чекати один на одного, а паралельна робота йде окремими доріжками.</p>
+            <ul class="checks">
+              <li>Червона лінія часу під час події: що триває і що далі</li>
+              <li>«Move plan» переносить усю ніч разом, зі збереженням інтервалів</li>
+              <li>Підсвітка кроків людини, ролі чи команди</li>
+              <li>Статус дати: погоджено, чекає погодження, заблоковано</li>
+            </ul>
+          </div>
+          <figure class="shot"><img src="images/26-activity-plan.jpg" alt="План нічного релізу з кроками на таймлайні" loading="lazy"></figure>
         </div>
 
         <div class="feature rev reveal">
           <div class="feature-text">
+            <div class="eyebrow">AI-агенти</div>
+            <h3>Агенти звітують самі — ви бачите, що відбувається</h3>
+            <p>Claude, Copilot чи будь-який агент запускає маленький скрипт на початку, у кінці і коли чекає на вас. Трекер показує картку на кожного агента й проєкт: працює, чекає, впав, зупинений чи готово — і чим закінчилася робота.</p>
+            <ul class="checks">
+              <li>«STUCK», якщо агент мовчить довше, ніж обіцяв</li>
+              <li>«Today’s changes»: кожен звіт за день з колонкою Result</li>
+              <li>Агенти у ваших робочих репозиторіях: Install ставить скіл одним кліком</li>
+              <li>Scrum Master у GitHub Actions відкриває issue, коли агент завис або впав</li>
+            </ul>
+          </div>
+          <figure class="shot"><img src="images/34-agents.jpg" alt="Сторінка агентів із колонкою Result" loading="lazy"></figure>
+        </div>
+
+        <div class="feature reveal">
+          <div class="feature-text">
             <div class="eyebrow">Нотатки</div>
             <h3>Що кого спитати — по днях</h3>
-            <p>Стрічка днів показує, наскільки завантажений кожен день: від зеленого до червоного. Кожна нотатка прив'язана до людини й проєкту.</p>
+            <p>Стрічка днів показує, наскільки завантажений кожен день: від зеленого до червоного. Кожна нотатка прив’язана до людини й проєкту, а сторінка проєкту показує питання про нього.</p>
             <ul class="checks">
               <li>Ключі на кшталт ATLAS-131 автоматично стають посиланнями на Jira</li>
-              <li>На сторінці людини — її відкриті нотатки: що спитати при зустрічі</li>
-              <li>Особисті нотатки можна тримати в окремому приватному репозиторії</li>
+              <li>Перетягніть нотатку на інший день, щоб перенести її</li>
+              <li>Особисті нотатки — в окремому приватному репозиторії</li>
             </ul>
           </div>
           <figure class="shot"><img src="images/09-notes.jpg" alt="Нотатки по днях зі стрічкою завантаженості" loading="lazy"></figure>
         </div>
 
-        <div class="feature reveal">
+        <div class="feature rev reveal">
           <div class="feature-text">
             <div class="eyebrow">Люди та пошук</div>
             <h3>Знайдіть людину, проєкт чи посилання за секунду</h3>
-            <p>Сторінка людини показує її ролі, проєкти на таймлайні та контакти. Один пошук у шапці знаходить проєкти, людей і посилання — і відкриває їх одразу.</p>
+            <p>Members — таблиця з роллю, командою, email і телефоном, з фільтрами за роллю, проєктом і командою. Один пошук у шапці знаходить проєкти, людей і посилання на середовища.</p>
             <ul class="checks">
-              <li>Пошук за назвою, URL, середовищем чи проєктом</li>
-              <li>Працює з клавіатури: стрілки та Enter</li>
+              <li>Сторінка людини: ролі, проєкти на таймлайні, контакти й відкриті питання до неї</li>
+              <li>Пошук працює з клавіатури: стрілки та Enter</li>
             </ul>
           </div>
           <div class="stack">
@@ -415,14 +467,14 @@
               </div>
             </div>
           </div>
-          <div class="code" role="img" aria-label="Структура файлів даних у репозиторії"><div class="code-title"><i></i><i></i><i></i></div><span class="f">tracker.yaml</span>          <span class="c"># налаштування</span>
-<span class="f">stage-types.yaml</span>      <span class="c"># типи етапів</span>
-<span class="f">roles.yaml</span>            <span class="c"># ролі</span>
-<span class="f">people.yaml</span>           <span class="c"># люди</span>
-<span class="f">projects/&lt;id&gt;.yaml</span>    <span class="c"># файл на проєкт</span>
-<span class="f">notes/&lt;YYYY-MM&gt;.yaml</span>  <span class="c"># нотатки по місяцях</span>
+          <div class="code" role="img" aria-label="Структура файлів даних у репозиторії"><div class="code-title"><i></i><i></i><i></i></div><span class="f">config/</span>                 <span class="c"># налаштування, ролі, команди, статуси</span>
+<span class="f">projects/&lt;id&gt;.yaml</span>      <span class="c"># файл на проєкт</span>
+<span class="f">activities/&lt;plan&gt;.yaml</span>  <span class="c"># плани робіт</span>
+<span class="f">notes/&lt;YYYY-MM&gt;.yaml</span>    <span class="c"># нотатки по місяцях</span>
+<span class="f">agents/&lt;role&gt;.yaml</span>      <span class="c"># стан AI-агентів</span>
+<span class="f">README-TRACKER.md</span>       <span class="c"># опис усіх файлів</span>
 
-<span class="c"># stage-types.yaml</span>
+<span class="c"># config/stage-types.yaml</span>
 - { <span class="k">id</span>: <span class="s">discovery</span>,  <span class="k">name</span>: <span class="s">Discovery</span>,   <span class="k">color</span>: <span class="s">purple</span> }
 - { <span class="k">id</span>: <span class="s">dev</span>,        <span class="k">name</span>: <span class="s">Development</span>, <span class="k">color</span>: <span class="s">blue</span> }
 - { <span class="k">id</span>: <span class="s">acceptance</span>, <span class="k">name</span>: <span class="s">Acceptance</span>,  <span class="k">color</span>: <span class="s">orange</span> }</div>
@@ -462,11 +514,12 @@
           <ul class="checks">
             <li>Перевірте, що сьогодні стартує, ще дорогою на роботу</li>
             <li>Знайдіть контакт чи посилання на середовище прямо з телефона</li>
+            <li>Дайте відповідь агенту, що чекає на вас, не відкриваючи ноутбук</li>
           </ul>
         </div>
         <div class="phones">
           <div class="phone"><img src="images/13-mobile-timeline.jpg" alt="Таймлайн на телефоні" loading="lazy"></div>
-          <div class="phone"><img src="images/12-mobile-notes.jpg" alt="Нотатки на телефоні" loading="lazy"></div>
+          <div class="phone"><img src="images/37-mobile-agents.jpg" alt="Агенти на телефоні" loading="lazy"></div>
         </div>
       </div>
     </section>
@@ -479,6 +532,7 @@
         <div class="aud" style="text-align:left">
           <div class="aud-card reveal"><div class="emoji">🧭</div><h4>Портфельні та delivery-менеджери</h4><p>Один погляд на всі проєкти, етапи й дедлайни замість зведених таблиць.</p></div>
           <div class="aud-card reveal"><div class="emoji">🏢</div><h4>Агенції та аутсорс-команди</h4><p>Багато клієнтів, багато середовищ, люди переходять між проєктами — усе це видно на таймлайні.</p></div>
+          <div class="aud-card reveal"><div class="emoji">🤖</div><h4>Команди з AI-агентами</h4><p>Claude, Copilot та інші агенти звітують у той самий трекер, що й люди: видно, хто завис, хто чекає на рішення і чим закінчилася робота.</p></div>
           <div class="aud-card reveal"><div class="emoji">🛠️</div><h4>Інженерні команди</h4><p>Дані у Git, зміни комітами, ревʼю через pull request — звичний для розробників процес.</p></div>
         </div>
       </div>
@@ -515,6 +569,14 @@
           <details>
             <summary>Чи є інтеграція з Jira?</summary>
             <p>Вкажіть адресу своєї Jira в налаштуваннях — і ключі тікетів у нотатках стануть посиланнями. Логін чи токен Jira не потрібні: посилання відкриваються у вашій звичайній сесії, з SSO.</p>
+          </details>
+          <details>
+            <summary>Як AI-агенти потрапляють у трекер?</summary>
+            <p>Агент запускає скрипт report.py зі скіла report-to-scrum-master: на початку роботи, коли чекає на вас і в кінці. У робочі репозиторії трекер ставить скіл кнопкою Install (Agents → Configure); агенти пишуть свій стан в окрему гілку свого ж репозиторію, а трекер читає її звідти.</p>
+          </details>
+          <details>
+            <summary>Це працює з GitHub Copilot?</summary>
+            <p>Так. Скіл лежить у .github/skills, тож його бачать і Claude Code, і Copilot coding agent на github.com. Звіт пише лише файл стану агента у свою гілку й ніколи не чіпає код.</p>
           </details>
         </div>
       </div>
@@ -572,7 +634,7 @@
 "✦ Projects Tracker від koSphere": "✦ Projects Tracker by koSphere",
 "Весь портфель проєктів —": "Your whole project portfolio —",
 "на одному таймлайні": "on one timeline",
-"Хто над чим працює, на якому етапі кожен проєкт, що стартує чи завершується найближчими днями, де живе кожне середовище — і кого про що спитати сьогодні.": "Who works on what, which stage each project is in, what starts or ends in the coming days, where every environment lives — and whom to ask what today.",
+"Хто над чим працює, на якому етапі кожен проєкт, що потребує уваги сьогодні і що роблять ваші AI-агенти — разом із командою, середовищами й нотатками.": "Who works on what, which stage each project is at, what needs attention today and what your AI agents are doing — together with the team, the environments and your notes.",
 "Відкрити live demo →": "Open the live demo →",
 "Подивитися можливості": "See the features",
 "Без сервера": "No server",
@@ -692,6 +754,66 @@
 "Відкрийте live demo з прикладом портфеля на 18 проєктів — реєстрація не потрібна.": "Open the live demo with a sample portfolio of 18 projects — no sign-up needed.",
 "Демо-дані на GitHub": "Demo data on GitHub",
 "← Усі продукти koSphere": "← All koSphere products",
+"Люди й AI-агенти разом": "People and AI agents together",
+"«Що зараз роблять наші AI-агенти?»": "“What are our AI agents doing right now?”",
+"Claude і Copilot працюють у різних репозиторіях, а хто з них завис чи чекає на відповідь — невідомо.": "Claude and Copilot work in different repositories, and nobody knows which one is stuck or waiting for an answer.",
+"Сторінка агентів: хто працює, хто впав, хто чекає на вас і чим закінчилася кожна робота.": "An Agents page: who is working, who failed, who waits for you and how each piece of work ended.",
+"«Projects now»: лише проєкти, де щось не так, з причиною і посиланням": "“Projects now”: only the projects with something wrong, with the reason and a link",
+"Агенти, що чекають на ваше рішення, — з питанням, на яке треба відповісти": "Agents waiting for your decision, with the question to answer",
+"Коли все гаразд — «Everything OK, relax man»": "When all is well: “Everything OK, relax man”",
+"Red Flag: агенти, що потребують уваги, і проєкти з проблемами": "Red Flag: agents that need attention and projects with a problem",
+"Red Flag": "Red Flag",
+"Що потребує уваги — першою сторінкою": "What needs attention, on the first page",
+"Трекер сам знаходить проблеми в даних: етапи, що прострочені й не завершені, заблоковані кроки, дати, які ще не погоджені, агентів, що впали або чекають на відповідь, і відкриті нотатки за минулі дні.": "The tracker finds the problems in the data by itself: stages past their end that are not completed, blocked steps, dates still awaiting approval, agents that failed or wait for an answer, and open notes from past days.",
+"Масштаб Тиждень / Місяць / Квартал / Рік і «Fit», щоб побачити все": "Week / Month / Quarter / Year zoom, and “Fit” to see everything",
+"«Hide completed» і «Hide planned» лишають лише те, що триває": "“Hide completed” and “Hide planned” leave only what is under way",
+"Етапи одного типу, що перекриваються, складаються в одну смугу": "Overlapping stages of one type fold into one bar",
+"Фільтри за етапом, статусом і людиною — прямо в адресі, щоб поділитися": "Filters by stage, status and person, kept in the address to share",
+"Картка етапу з датами, задачами і командою": "A stage card with its dates, tasks and team",
+"Таймлайн, відфільтрований за статусом": "The timeline filtered by status",
+"Кожен проєкт — рядок, кожен етап — кольорова смуга на спільному календарі. Пройдена частина зафарбована, тож прогрес видно одразу, а червона лінія показує сьогодні.": "Every project is a row and every stage a coloured bar on a shared calendar. The part already behind us is filled in, so progress shows at once, and a red line marks today.",
+"«Customize layout»: перетягуйте блоки, міняйте колонку й ширину, ховайте зайве": "“Customize layout”: drag blocks, switch their column and width, hide what you don’t need",
+"Розкладка ваша — і в репозиторії нотаток, тож вона з вами в будь-якому браузері": "The layout is yours, and kept in your notes repository, so it follows you to any browser",
+"Сторінка проєкту в режимі налаштування розкладки": "A project page while customizing its layout",
+"Середовища і секції посилань проєкту": "The project’s environments and link sections",
+"Усе про проєкт — і в тому порядку, як зручно вам": "Everything about a project, arranged the way you work",
+"Власний таймлайн, етапи із задачами, плани робіт, питання з нотаток і AI-агенти проєкту — ліворуч; команда за ролями, середовища й посилання — праворуч.": "Its own timeline, stages with their tasks, activity plans, questions from your notes and the project’s AI agents on the left; the team by role, environments and links on the right.",
+"Червона лінія часу під час події: що триває і що далі": "A red time line during the event: what is running and what comes next",
+"«Move plan» переносить усю ніч разом, зі збереженням інтервалів": "“Move plan” shifts the whole night at once, keeping every gap",
+"Підсвітка кроків людини, ролі чи команди": "Highlight the steps of a person, a role or a team",
+"Статус дати: погоджено, чекає погодження, заблоковано": "Date status: confirmed, awaiting approval, blocked",
+"План нічного релізу з кроками на таймлайні": "A release-night plan with its steps on a timeline",
+"Плани робіт": "Activity plans",
+"Нічний реліз — по хвилинах": "A release night, minute by minute",
+"План — це кроки однієї події: реліз, міграція, cutover. У кожного кроку час, відповідальні і статус; кроки можуть чекати один на одного, а паралельна робота йде окремими доріжками.": "A plan holds the steps of one event: a release, a migration, a cutover. Each step has its time, owners and status; steps can wait for each other, and parallel work runs on its own lanes.",
+"«STUCK», якщо агент мовчить довше, ніж обіцяв": "“STUCK” when an agent stays silent longer than it said it would",
+"«Today’s changes»: кожен звіт за день з колонкою Result": "“Today’s changes”: every report of the day, with a Result column",
+"Агенти у ваших робочих репозиторіях: Install ставить скіл одним кліком": "Agents in your work repositories: Install adds the skill in one click",
+"Scrum Master у GitHub Actions відкриває issue, коли агент завис або впав": "Scrum Master in GitHub Actions opens an issue when an agent is stuck or failed",
+"Сторінка агентів із колонкою Result": "The Agents page with its Result column",
+"AI-агенти": "AI agents",
+"Агенти звітують самі — ви бачите, що відбувається": "Agents report on their own, so you see what is going on",
+"Claude, Copilot чи будь-який агент запускає маленький скрипт на початку, у кінці і коли чекає на вас. Трекер показує картку на кожного агента й проєкт: працює, чекає, впав, зупинений чи готово — і чим закінчилася робота.": "Claude, Copilot or any agent runs a small script when it starts, ends, or waits for you. The tracker shows a card per agent and project: working, waiting, failed, stopped or done, and how the work ended.",
+"Перетягніть нотатку на інший день, щоб перенести її": "Drag a note onto another day to move it",
+"Особисті нотатки — в окремому приватному репозиторії": "Personal notes live in a private repository of your own",
+"Стрічка днів показує, наскільки завантажений кожен день: від зеленого до червоного. Кожна нотатка прив’язана до людини й проєкту, а сторінка проєкту показує питання про нього.": "A strip of days shows how busy each day is, from green to red. Every note links to a person and a project, and a project page lists the questions about it.",
+"Сторінка людини: ролі, проєкти на таймлайні, контакти й відкриті питання до неї": "A person’s page: roles, projects on a timeline, contacts and open questions for them",
+"Пошук працює з клавіатури: стрілки та Enter": "Search works from the keyboard: arrows and Enter",
+"Members — таблиця з роллю, командою, email і телефоном, з фільтрами за роллю, проєктом і командою. Один пошук у шапці знаходить проєкти, людей і посилання на середовища.": "Members is a table with role, team, email and phone, filtered by role, project or team. One search box in the header finds projects, people and environment links.",
+"файл на проєкт": "one file per project",
+"нотатки по місяцях": "notes by month",
+"Агенти на телефоні": "Agents on a phone",
+"Дайте відповідь агенту, що чекає на вас, не відкриваючи ноутбук": "Answer an agent that waits for you without opening a laptop",
+"Команди з AI-агентами": "Teams with AI agents",
+"Claude, Copilot та інші агенти звітують у той самий трекер, що й люди: видно, хто завис, хто чекає на рішення і чим закінчилася робота.": "Claude, Copilot and other agents report to the same tracker as people do: you see who is stuck, who waits for a decision and how the work ended.",
+"Як AI-агенти потрапляють у трекер?": "How do AI agents get into the tracker?",
+"Агент запускає скрипт report.py зі скіла report-to-scrum-master: на початку роботи, коли чекає на вас і в кінці. У робочі репозиторії трекер ставить скіл кнопкою Install (Agents → Configure); агенти пишуть свій стан в окрему гілку свого ж репозиторію, а трекер читає її звідти.": "The agent runs report.py from the report-to-scrum-master skill: when it starts, when it waits for you and when it ends. The tracker adds the skill to your work repositories with one Install button (Agents → Configure); agents write their state to a branch of their own repository, and the tracker reads it from there.",
+"Це працює з GitHub Copilot?": "Does it work with GitHub Copilot?",
+"Так. Скіл лежить у .github/skills, тож його бачать і Claude Code, і Copilot coding agent на github.com. Звіт пише лише файл стану агента у свою гілку й ніколи не чіпає код.": "Yes. The skill lives in .github/skills, so both Claude Code and the Copilot coding agent on github.com see it. A report writes only the agent’s state file to its own branch and never touches the code.",
+"# налаштування, ролі, команди, статуси": "# settings, roles, teams, statuses",
+"# плани робіт": "# activity plans",
+"# стан AI-агентів": "# state of the AI agents",
+"# опис усіх файлів": "# what every file is",
 "На головну koSphere": "koSphere home"
 };</script>
   <script src="i18n.js"></script>
