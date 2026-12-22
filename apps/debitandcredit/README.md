@@ -66,7 +66,7 @@ Your iPhone and iPad stay in sync through your own iCloud. No sign-up, no passwo
 | Join an account someone shares | ✅ | ✅ |
 | Share your own accounts | — | ✅ |
 
-Pro is an optional App Store subscription: monthly, yearly or Family. New subscribers may get 7 days free. When Pro ends, nothing is deleted.
+Pro is an optional App Store subscription: monthly, yearly or a monthly Family plan. New subscribers may get 7 days free. When Pro ends, nothing is deleted.
 
 ## Your data stays yours
 
