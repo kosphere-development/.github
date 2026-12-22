@@ -33,7 +33,7 @@ Most budgeting apps give up on you the moment you forget to log a coffee. In Deb
 ## Why people like it
 
 ### 🧾 The receipt stays with the expense
-Scan a receipt or choose a photo on iPhone or iPad. The photo is kept with its expense, opens full screen and syncs through iCloud.
+Scan a receipt or choose a photo on iPhone or iPad. The photo is kept with its expense, you can open it and zoom in, and it syncs through iCloud.
 
 ### 🎯 Budgets that warn you in time
 Set a limit for a week, a month, a year or any period, for everything or a single category. You get a heads-up at 80% and again at 100%.
@@ -51,7 +51,7 @@ Cards and cash in hryvnias, dollars, euros and more. Exchange rates update by th
 With Pro, share an account with your partner or family through iCloud. They see it, can add to it if you allow it, and your other accounts stay private. Joining a shared account is free.
 
 ### ☁️ On your iPhone and iPad
-Your iPhone and iPad stay in sync through your own iCloud. No sign-up, no passwords. The Mac version is still in Apple’s review.
+Your iPhone and iPad stay in sync through iCloud. No sign-up, no passwords. The Mac version is still in Apple’s review.
 
 ## Free and Pro
 
