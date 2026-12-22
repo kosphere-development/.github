@@ -37,9 +37,11 @@ The receipt photo stays with its expense, and budgets warn you at 80% and 100% o
 <td valign="top">
 
 ### Vocabulary
-**A personal vocabulary for any language** for iPhone, iPad and Mac · 🛠 *in development*
+**A personal vocabulary for any language** for iPhone, iPad and Mac · ✅ *on the App Store*
 
-Meet a new word in a book and save it through Share without leaving the page. Apple Translation suggests a translation, Apple Intelligence adds simple examples, and three practice steps take you from meaning to your own phrases. No account, no server.
+Meet a new word in a book and save it through Share without leaving the page. Apple Translation suggests a translation, Apple Intelligence adds simple examples, and three practice steps take you from meaning to your own phrases. No account, no ads, no tracking; we receive only usage events, never your words.
+
+[App Store](https://apps.apple.com/app/id6839228872) · [App page](https://kosphere.com/apps/vocabulary/)
 
 </td>
 </tr>
@@ -74,7 +76,7 @@ Follow this organization for updates, or open an issue in any of our public repo
 
 Продукти:
 - **Debit Credit** — облік витрат і бюджети для iPhone і iPad, [в App Store](https://apps.apple.com/app/id6838307605).
-- **Vocabulary** — особистий словник для вивчення будь-якої мови, у розробці.
+- **Vocabulary** — особистий словник для вивчення будь-якої мови для iPhone, iPad і Mac, [в App Store](https://apps.apple.com/app/id6839228872).
 - **Projects Tracker** — трекер проєктів без сервера й бази даних, працює на [tracker.kosphere.com](https://tracker.kosphere.com/).
 
 </details>
