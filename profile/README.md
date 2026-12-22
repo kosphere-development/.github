@@ -24,11 +24,11 @@
 <td valign="top">
 
 ### Debit Credit
-**Budget and expenses** for iPhone, iPad and Mac · 🧪 *in TestFlight*
+**Budget and expenses** for iPhone and iPad · ✅ *on the App Store*
 
-Apple Pay logs expenses for you, receipts are scanned on your device and sorted item by item, and budgets warn you at 80% and 100% of the limit. Accounts in any currency with automatic rates, iCloud sync and shared family accounts. No ads, no analytics, no tracking.
+The receipt photo stays with its expense, and budgets warn you at 80% and 100% of the limit. Accounts in any currency with automatic rates, iCloud sync and shared family accounts. No ads, no tracking; usage events only with your consent.
 
-[App page](https://kosphere-development.github.io/ios_apps/debit-credit/)
+[App Store](https://apps.apple.com/app/id6838307605) · [App page](https://kosphere.com/apps/debitandcredit/)
 
 </td>
 </tr>
@@ -73,7 +73,7 @@ Follow this organization for updates, or open an issue in any of our public repo
 - **Sphere** — символ цілісності: центр — це ваш код, а сфера — захист і підтримка з усіх боків.
 
 Продукти:
-- **Debit Credit** — облік витрат і бюджети для iPhone, iPad і Mac, у TestFlight.
+- **Debit Credit** — облік витрат і бюджети для iPhone і iPad, [в App Store](https://apps.apple.com/app/id6838307605).
 - **Vocabulary** — особистий словник для вивчення будь-якої мови, у розробці.
 - **Projects Tracker** — трекер проєктів без сервера й бази даних, працює на [tracker.kosphere.com](https://tracker.kosphere.com/).
 
